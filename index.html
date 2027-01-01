@@ -1052,7 +1052,162 @@ body.ui-mobile #diagramView>div:has(#toggleLegendBtn)>div{max-height:40dvh;overf
 #mobileTopHeader #mobileClearSearchBtn{min-width:38px}
 #mobileTopHeader #mobileSearchResults{max-height:min(48dvh,360px)}
 @media(max-height:480px){body.ui-mobile #diagramView div:has(>#zoomInBtn){flex-direction:row}body.ui-mobile #diagramView>div:has(#toggleLegendBtn){max-width:calc(100% - 245px)}}
-</style></head>
+</style><style>
+.family-suspended body{visibility:hidden!important}
+#accessTabs,.phGuide{display:none!important}
+#familySessionMessage[hidden],#familyWarning[hidden]{display:none!important}
+#familySessionMessage:not([hidden]){grid-column:1/-1;border-inline-start:4px solid #bc904d;background:var(--muted);color:var(--foreground);font-size:15px;padding:12px;margin:0}
+@media(min-width:741px){#gateGuestPanel:has(#familySessionMessage:not([hidden]))>div:last-child{grid-row:2/4}#gateGuestPanel:has(#familySessionMessage:not([hidden]))>.familyOrchard{grid-row:3}}
+#familyWarning{position:fixed;z-index:2147483646;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94vw,480px);display:flex;align-items:center;gap:12px;background:#103e35;color:white;border:1px solid #cfa76a;box-shadow:0 10px 35px #10221950;padding:12px 16px;font-size:15px;border-radius:18px;line-height:1.6}
+#familyWarning button{margin-inline-start:auto;flex:none;color:#103e35;background:#ffdf9e;padding:10px 12px;border-radius:12px;font-weight:700;min-height:48px}
+body.ui-mobile #familyWarning{bottom:calc(var(--mob-bottom-h) + 8px)}
+body.ui-mobile{--forest:#0a493e;--dune:#f6d899;--dock:0 4px 20px #102d241f;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.ui-mobile button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .16s,box-shadow .16s}
+.ui-mobile button:active{filter:brightness(.88)}
+.ui-mobile .phIcon{flex:none;display:block;pointer-events:none}
+body.ui-mobile #mobileTopHeader{background:linear-gradient(115deg,#073b34,#136452);color:white;padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left));border:0;box-shadow:0 4px 16px #16322c22}
+#mobileTopHeader>div:first-child>div:first-child>div:first-child{background:#ffffff12;color:var(--dune);border:1px solid #ffffff36;border-radius:15px;width:44px;height:46px}
+#mobileTopHeader #mobileActiveTreeTitle{font-size:17px;line-height:1.45;color:white}
+#mobileTopHeader #mobileStatTotal{color:#c7e9db;font-size:13px;line-height:1.5}
+#mobileTopHeader :is(#mobAuthBtn,#mobToggleFiltersBtn){display:grid;place-items:center;height:50px;min-width:50px;background:#ffffff12;border:1px solid #ffffff45;color:white;border-radius:16px;position:relative;padding:0}
+#mobileTopHeader #mobAuthBtnIcon{display:none}
+#mobileTopHeader #mobAuthBadge{position:absolute;top:-3px;left:-3px}
+.mob-filters-open #mobileTopHeader #mobToggleFiltersBtn{background:var(--dune);color:var(--forest)}
+body.ui-mobile #mobileSearchInput{background:var(--card);color:var(--foreground);border:0;padding:8px 43px 8px 46px;min-height:50px;border-radius:16px;text-overflow:ellipsis}
+#mobileTopHeader input+.phIcon{position:absolute;top:50%;transform:translateY(-50%);right:13px;color:var(--muted-foreground);width:22px}
+body.ui-mobile #mobileClearSearchBtn{width:46px;min-height:48px;left:0}
+body.ui-mobile #mobileTreeSwitcher{min-height:50px;max-width:33%!important;color:var(--foreground);background:var(--card)}
+body.ui-mobile #mobileSearchResults{color:var(--foreground);position:fixed;top:calc(var(--mob-top-h) - 8px);right:10px;left:10px;max-height:min(48dvh,380px);overscroll-behavior:contain}
+#mobileSearchResults button{min-height:60px;padding:12px 16px}
+body.ui-mobile #mobileBottomNav{padding:8px max(7px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left))!important;border:0;box-shadow:0 -4px 19px #18312818}
+#mobileBottomNav #mobileBottomNavGrid{gap:3px}
+#mobileBottomNav #mobileBottomNavGrid button{color:var(--muted-foreground);min-height:66px;border-radius:18px;font-weight:700;font-size:14px;line-height:1.3;gap:4px;padding:6px 0;min-width:0}
+#mobileBottomNav #mobileBottomNavGrid button[aria-current=page]{background:var(--forest);color:white}
+#mobileBottomNavGrid button[aria-current=page] .phIcon{color:var(--dune)}
+#mobileBottomNavGrid button .phIcon{width:27px;height:27px}
+body.ui-mobile #mobileMoreSheet{background:#041e1bb0}
+body.ui-mobile #mobileMoreSheet>div{border-radius:26px 26px 0 0;border:0;max-height:88dvh!important;overflow:hidden}
+#mobileMoreSheet>div>div:first-child{background:var(--forest);color:white;padding:12px 18px}
+#mobileMoreSheet strong{font-size:18px}
+#mobileMoreSheet #closeMobileMoreBtn{color:var(--foreground);min-width:52px}
+#mobileMoreSheet>div>div:last-child{padding:16px 15px calc(22px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+#mobileMoreSheet .grid{gap:10px}
+#mobileMoreSheet .grid button{min-height:62px!important;font-size:15px!important;line-height:1.55;padding:10px 6px;border-radius:16px;box-shadow:0 2px 4px #18312809}
+#mobileMoreSheet .space-y-2>div:first-child{font-size:15px;margin-bottom:10px}
+body.ui-mobile #diagramView>div:has(>#zoomInBtn),body.ui-mobile #diagramView>div:has(#zoomInBtn){left:max(10px,env(safe-area-inset-left));bottom:12px}
+body.ui-mobile #diagramView div:has(>#zoomInBtn){display:flex;flex-direction:row;align-items:center;background:var(--card);border:1px solid var(--rim);padding:4px;box-shadow:var(--dock);border-radius:20px;gap:2px}
+body.ui-mobile #diagramView div:has(>#zoomInBtn)>button{min-width:51px;min-height:53px;padding:0 5px;border:0;border-radius:16px;font-size:15px;font-weight:bold}
+body.ui-mobile #diagramView div:has(>#zoomInBtn)>:is(#zoomInBtn,#zoomOutBtn){font-size:29px;background:var(--muted)}
+body.ui-mobile #diagramView>div:has(#toggleLegendBtn){bottom:12px;right:max(10px,env(safe-area-inset-right));max-width:calc(100% - 20px)}
+body.ui-mobile #diagramView>div:has(#toggleLegendBtn)>div{padding:4px;border-radius:20px;box-shadow:var(--dock);max-height:calc(100% - 14px);overflow:visible}
+body.ui-mobile #toggleLegendBtn{width:53px;min-height:53px;justify-content:center;color:var(--primary)}
+body.ui-mobile #toggleLegendBtn .phGuide{display:block!important}
+body.ui-mobile #toggleLegendBtn span:not(.phGuide){display:none}
+body.ui-mobile #legendBody{position:absolute;bottom:69px;right:0;width:min(340px,calc(100vw - 24px));padding:14px;background:var(--card);border:1px solid var(--rim);border-radius:18px;overflow:auto;max-height:calc(100dvh - var(--mob-top-h) - var(--mob-bottom-h) - 98px);box-shadow:var(--dock)}
+body.ui-mobile #legendBody:before{content:'دليل الأوراق والرموز';display:block;font-size:16px;font-weight:700;margin-bottom:10px}
+body.ui-mobile #mainTreeFilterBar{border-radius:18px;box-shadow:var(--dock);padding:12px;gap:10px;background:var(--card);max-height:calc(100% - 18px)}
+body.ui-mobile #mainTreeFilterBar>div{flex-wrap:wrap;max-width:100%;gap:5px}
+body.ui-mobile #mainTreeFilterBar button{min-height:48px;min-width:53px;font-size:15px;padding:6px 10px}
+body.ui-mobile #diagramView :is(#mainCanvasBackBtn,#floatingNotesBtn){min-height:48px;font-size:14px;padding:8px 13px;border-radius:15px;background:var(--card);color:var(--foreground);box-shadow:var(--dock)}
+body.ui-mobile #editLayoutBar,body.ui-mobile #ptEditLayoutBar{max-height:48dvh;overflow:auto;flex-wrap:wrap}
+body.ui-mobile :is(#detailDrawer,#mobileMoreSheet,#mainWorkspaceWrap,#treeAccessGate,[id$="Modal"]) button:not([hidden]):not(.hidden){min-height:48px!important;min-width:46px!important;line-height:1.4;overflow-wrap:anywhere}
+body.ui-mobile :is(#detailDrawer,#mainWorkspaceWrap,#mobileMoreSheet,[id$="Modal"]) :is(button,label):not(.hidden){font-size:15px!important}
+body.ui-mobile :is(#detailDrawer,#mainWorkspaceWrap,[id$="Modal"]) :is(input:not([type=radio],[type=checkbox],[type=range],[type=hidden]),select,textarea){min-height:48px!important;font-size:16px!important}
+body.ui-mobile :is(input[type=radio],input[type=checkbox]){width:22px;height:22px;flex-shrink:0;accent-color:var(--primary)}
+body.ui-mobile :is(#detailDrawer,[id$="Modal"]) .flex:has(>button+button):not(.flex-col){flex-wrap:wrap}
+body.ui-mobile :is(#detailDrawer,[id$="Modal"]) :is(.text-xs,.text-sm){font-size:14px;line-height:1.55}
+body.ui-mobile #treeAccessGate{background:linear-gradient(155deg,#083f37 0%,#125c4e 38%,#d2b375 140%)!important;padding:calc(14px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important}
+body.ui-mobile #treeAccessGate>div{border:0;border-radius:28px;background:var(--card);margin-block:auto}
+body.ui-mobile #treeAccessGate>div>div:first-child{display:block;background:linear-gradient(120deg,#0a423a,#126453);padding:20px 16px;text-align:center;border-bottom:3px solid #dfba77}
+body.ui-mobile #treeAccessGate>div>div:first-child>div{flex-direction:column;gap:6px}
+body.ui-mobile #treeAccessGate>div>div:first-child>div>div:first-child{font-size:30px;background:#ffffff12;border:1px solid #e6c78166;width:58px;height:58px;border-radius:20px;color:#f5d697}
+body.ui-mobile #treeAccessGate>div>div:first-child>span{display:inline-block;margin-top:10px;font-size:13px}
+body.ui-mobile #treeAccessGate h2{font-size:19px;line-height:1.55}
+body.ui-mobile #treeAccessGate>div>div:nth-child(2){padding:14px 14px 0}
+body.ui-mobile #gateGuestPanel{padding:14px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:16px}
+body.ui-mobile #gateGuestPanel>*{grid-column:auto;grid-row:auto}
+body.ui-mobile #gateGuestPanel>.familyOrchard,body.ui-mobile #gateGuestPanel.phone-join #gateLoginForm,body.ui-mobile #gateGuestPanel:not(.phone-join)>div:last-child{display:none}
+body.ui-mobile #gateGuestPanel #accessTabs{display:grid!important;grid-template-columns:1fr 1fr;gap:4px;background:var(--muted);border:0;border-radius:17px;padding:5px}
+body.ui-mobile #accessTabs button{background:transparent;color:var(--foreground);font-weight:bold;font-size:15px!important;border-radius:13px;padding:4px}
+body.ui-mobile #accessTabs button[aria-pressed=true]{background:var(--forest);color:white;box-shadow:0 2px 6px #052b231a}
+body.ui-mobile #gateGuestPanel>#gateLoginForm,body.ui-mobile #gateGuestPanel>div:last-child{background:none;border:none;padding:0 3px 5px;box-shadow:none}
+body.ui-mobile #gateGuestPanel label{font-size:15px}
+body.ui-mobile #gateGuestPanel :is(input,select,button[type=submit]){min-height:53px!important;font-size:16px!important;border-radius:15px}
+body.ui-mobile #gateGuestPanel button[type=submit]{background:var(--forest);font-size:17px!important}
+body.ui-mobile #gateGuestPanel input{background:var(--background)}
+body.ui-mobile #gateRegisterForm .grid{grid-template-columns:minmax(0,1fr)}
+@media(max-width:360px){
+#mobileBottomNav #mobileBottomNavGrid button{font-size:13px}
+body.ui-mobile #mobileTopHeader{padding-inline:8px}
+#mobileTopHeader #mobileActiveTreeTitle{font-size:15px}
+body.ui-mobile #diagramView div:has(>#zoomInBtn)>button{min-width:47px;padding-inline:3px;font-size:14px}
+}
+@media(orientation:landscape) and (max-height:540px){
+body.ui-mobile #mobileTopHeader{display:flex;gap:12px;align-items:center;padding-block:5px}
+body.ui-mobile #mobileTopHeader>div{flex:1;min-width:0;margin:0}
+body.ui-mobile #mobileBottomNav{padding-block:4px max(4px,env(safe-area-inset-bottom))!important}
+#mobileBottomNav #mobileBottomNavGrid button{min-height:49px;flex-direction:row;gap:8px}
+body.ui-mobile #mobileMoreSheet>div{max-height:96dvh!important}
+}
+body.ui-mobile #calendarModal>div{overflow-y:auto!important;overscroll-behavior:contain}
+body.ui-mobile #calendarModal>div>div:last-child{flex:none;overflow:visible;padding:10px 5px}
+body.ui-mobile #calendarModal>div>div:has(.cal-view-btn){display:grid;grid-template-columns:minmax(0,1fr);padding:9px}
+body.ui-mobile #calendarModal>div>div:has(.cal-view-btn)>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+body.ui-mobile #calendarModal button:is(.cal-view-btn,.cal-type-btn){padding:5px;white-space:normal;font-size:14px!important}
+body.ui-mobile #calMonthView>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+body.ui-mobile #calMonthView>div:first-child>div:nth-child(2){grid-area:1/1/2/3;justify-content:center}
+body.ui-mobile #calMonthView>div:first-child>div>button{flex:1;padding-inline:3px}
+body.ui-mobile #calMonthView #calMonthTitle{font-size:18px}
+body.ui-mobile #calMonthView #calTodayBtn{flex:none;padding-inline:20px}
+body.ui-mobile #calMonthView .grid-cols-7{gap:2px;font-size:12px}
+body.ui-mobile #calendarModal #calMonthGrid button[data-cal-day]{padding:4px 2px;min-width:0!important;align-items:center;min-height:52px!important}
+body.ui-mobile :is(#settingsModal,#personModal,#authModal,#treesManagerModal,#personalTreeModal,#documentedMarriagesModal,#kinshipModal)>div{overflow-y:auto!important;overscroll-behavior:contain}
+body.ui-mobile :is(#kinshipModal,#personalTreeModal)>div>div.flex-1{min-height:245px}
+body.ui-mobile :is(#settingsModal,#personModal,#authModal,#treesManagerModal,#documentedMarriagesModal)>div>.flex-1{min-height:min(300px,50dvh)}
+body.ui-mobile #settingsModal div:has(>.settings-tab-btn){overflow-x:auto;flex-wrap:nowrap!important;padding:8px}
+body.ui-mobile #settingsModal .settings-tab-btn{flex:none;white-space:nowrap}
+body.ui-mobile #detailDrawer>div:first-child{padding:7px 12px;background:var(--muted)}
+body.ui-mobile #detailDrawer #closeDetailBtn{border-radius:12px;background:var(--forest);color:#fff}
+body.ui-mobile #detailDrawer :is(button,select,input){border-radius:12px}
+body.ui-mobile #mainWorkspaceWrap #diagramView :is(#zoomInBtn,#zoomOutBtn):not(.hidden){font-size:27px!important}
+body.ui-mobile #mainWorkspaceWrap #diagramView #canopyDensity:not(.hidden){font-size:14px!important}
+body.ui-mobile #mobileTopHeader #mobileSearchResults button{white-space:normal}
+body.ui-mobile #mobileTopHeader #mobileSearchResults button>div:last-child{font-size:14px}
+body.ui-mobile #treeAccessGate #gateGuestPanel #familySessionMessage:not([hidden]){grid-column:1/-1;grid-row:auto}
+@media(max-width:359px){
+body.ui-mobile #mainWorkspaceWrap #diagramView div:has(>#zoomInBtn)>button:not(.hidden){font-size:13px!important}
+body.ui-mobile #mainWorkspaceWrap #diagramView div:has(>#zoomInBtn)>button:is(#zoomInBtn,#zoomOutBtn):not(.hidden){font-size:25px!important}
+body.ui-mobile #calMonthView .grid-cols-7{font-size:11px}
+}
+#phoneRead{display:none}
+body.ui-mobile #phoneRead{display:flex;align-items:center;justify-content:center;gap:6px;min-width:82px;min-height:48px;padding:6px 11px;border-radius:15px;box-shadow:var(--dock);color:white;background:var(--forest);font-size:15px}
+body.ui-mobile #phoneRead .phIcon{width:21px}
+body.ui-mobile #diagramView>div:has(>#phoneRead){left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));flex-wrap:wrap;pointer-events:none}
+body.ui-mobile #diagramView>div:has(>#phoneRead)>button{pointer-events:auto}
+body.ui-mobile #phoneRead{margin-inline-start:auto}
+body.ui-mobile #kinshipModal #kinModeToolbar{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:4px}
+body.ui-mobile #kinshipModal #kinModeToolbar button{white-space:normal!important;padding:4px!important;font-size:14px!important}
+body.ui-mobile #kinshipModal>div>div:first-child>div:last-child{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}
+body.ui-mobile #kinshipModal #kinModeToolbar{grid-column:1/-1}
+body.ui-mobile #kinshipModal>div>div:first-child>div:last-child>button{white-space:normal;padding-inline:3px}
+body.ui-mobile #mainWorkspaceWrap #diagramView #mainTreeFilterBar{z-index:30}
+body.ui-mobile #detailDrawer>div:first-child>div:first-child{flex:1}
+body.ui-mobile #detailDrawer #detailName{white-space:normal;line-height:1.4}
+body.ui-mobile #detailDrawer #detailGenBadge{min-width:fit-content}
+body.ui-mobile #diagramView>div:has(>#phoneRead){top:9px}
+body.ui-mobile #mobileTopHeader #mobileStatTotal{max-width:100%}
+@media(orientation:landscape) and (max-height:540px){
+body.ui-mobile:not(.tree-access-locked) #mobileTopHeader:not(.hidden){display:flex!important}
+body.ui-mobile #diagramView>div:has(>#phoneRead){top:5px}
+body.ui-mobile #diagramView>div:has(#zoomInBtn),body.ui-mobile #diagramView>div:has(#toggleLegendBtn){bottom:6px}
+}
+body.ui-mobile #toastNotice{bottom:calc(var(--mob-bottom-h) + 87px)!important;pointer-events:none;width:max-content;max-width:88vw;font-size:14px;text-align:center;line-height:1.55}
+body.ui-mobile #mainWorkspaceWrap #diagramView #mainTreeFilterBar>div:has(#mainVitalAllBtn){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+body.ui-mobile #mainTreeFilterBar button:not(.hidden){padding-inline:6px}
+body.ui-mobile #mobileBottomNavGrid button:focus-visible{outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){body.ui-mobile button{transition:none}}
+</style>
+</head>
 <body class="tree-access-locked ui-desktop anim-enabled bg-[var(--background)] text-[var(--foreground)] antialiased h-screen flex flex-col overflow-hidden">
 
   <!-- Unified Full-Screen Desktop Top Taskbar (شريط المهام العلوي للحاسوب) -->
@@ -1253,16 +1408,17 @@ body.ui-mobile #diagramView>div:has(#toggleLegendBtn)>div{max-height:40dvh;overf
   <div id="mobileTopHeader" class="hidden bg-[var(--card)] border-b border-[var(--border)] px-2.5 py-2 shrink-0 z-30 shadow-sm space-y-2 text-xs">
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <div class="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center text-base shrink-0 shadow-sm">🌳</div>
+        <div class="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center text-base shrink-0 shadow-sm"><svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V10m0 6-5-5m5 3 5-5M7 17a5 5 0 0 1-1-9 6 6 0 0 1 12 0 5 5 0 0 1-1 9M8 21h8"/></svg></div>
         <div class="min-w-0 leading-tight">
           <div id="mobileActiveTreeTitle" class="font-bold text-sm truncate">شجرة عائلة آل محمد</div>
           <div id="mobileStatTotal" class="text-xs text-[var(--muted-foreground)] whitespace-nowrap">1,138 فرد</div>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="mobToggleFiltersBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-bold whitespace-nowrap" title="إظهار أو إخفاء فلاتر الشجرة">🎛️ فلتر</button>
-        <button id="mobAuthBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-emerald-700/40 bg-emerald-700/10 text-emerald-800 hover:bg-emerald-700/20 font-bold flex items-center gap-1 whitespace-nowrap" title="حسابي">
-          <span id="mobAuthBtnIcon">🔐</span>
+        <button id="mobToggleFiltersBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-bold whitespace-nowrap" title="إظهار أو إخفاء فلاتر الشجرة" aria-label="تصفية الشجرة" aria-expanded="false"><svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0m6 10a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg></button>
+        <button id="mobAuthBtn" aria-label="حسابي" type="button" class="px-2.5 py-1.5 rounded-lg border border-emerald-700/40 bg-emerald-700/10 text-emerald-800 hover:bg-emerald-700/20 font-bold flex items-center gap-1 whitespace-nowrap" title="حسابي">
+          <svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-2a8 6 0 0 1 16 0v2z"/></svg>
+<span id="mobAuthBtnIcon">🔐</span>
           <span id="mobAuthBadge" class="hidden px-1.5 py-0.5 rounded-full bg-red-600 text-white text-xs font-extrabold leading-none">0</span>
         </button>
       </div>
@@ -1270,12 +1426,13 @@ body.ui-mobile #diagramView>div:has(#toggleLegendBtn)>div{max-height:40dvh;overf
     <div class="flex items-center gap-1.5">
       <div class="relative flex-1 min-w-0">
         <input
-          id="mobileSearchInput"
+          id="mobileSearchInput" aria-label="البحث بالاسم أو النسب"
           type="text"
           placeholder="ابحث بالاسم الكامل والنسب..."
           class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-emerald-600"
         />
-        <button id="mobileClearSearchBtn" type="button" title="مسح البحث" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-sm text-[var(--muted-foreground)] font-bold">✕</button>
+        <svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0m-2 6 6 6"/></svg>
+<button id="mobileClearSearchBtn" type="button" title="مسح البحث" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-sm text-[var(--muted-foreground)] font-bold">✕</button>
         <div id="mobileSearchResults" class="hidden absolute right-0 left-0 top-full mt-1 bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl overflow-y-auto z-50 divide-y divide-[var(--border)]"></div>
       </div>
       <select id="mobileTreeSwitcher" class="hidden bg-[var(--background)] border border-emerald-700/40 text-emerald-900 rounded-xl px-2 py-2 text-xs font-bold shrink-0 max-w-[130px]" title="تبديل الشجرة"></select>
@@ -1362,6 +1519,7 @@ body.ui-mobile #diagramView>div:has(#toggleLegendBtn)>div{max-height:40dvh;overf
           <span>📝</span>
           <span id="floatingNotesBtnLabel">إخفاء الملاحظات</span>
         </button>
+        <button id="phoneRead" type="button" title="تكبير الأسماء حول مركز الشاشة"><svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></svg>قراءة</button>
       </div>
 
       <!-- Floating Edit Layout Bar (Top Center of Canvas, shown when Edit Mode is active) -->
@@ -1381,17 +1539,18 @@ body.ui-mobile #diagramView>div:has(#toggleLegendBtn)>div{max-height:40dvh;overf
       <div class="absolute bottom-3 left-3 flex flex-col gap-1.5 z-10">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg shadow-sm flex flex-col overflow-hidden text-xs">
           <button type="button" id="canopyDensity">تقارب</button>
-          <button id="zoomInBtn" class="px-2.5 py-2 hover:bg-[var(--secondary)] font-bold border-b border-[var(--border)]" title="تكبير">+</button>
-          <button id="zoomFitBtn" class="px-2.5 py-1.5 hover:bg-[var(--secondary)] text-xs border-b border-[var(--border)]" title="احتواء كامل الشجرة">احتواء</button>
-          <button id="zoomOutBtn" class="px-2.5 py-2 hover:bg-[var(--secondary)] font-bold" title="تصغير">−</button>
+          <button id="zoomInBtn" aria-label="تكبير" class="px-2.5 py-2 hover:bg-[var(--secondary)] font-bold border-b border-[var(--border)]" title="تكبير">+</button>
+          <button id="zoomFitBtn" aria-label="عرض كامل الشجرة" class="px-2.5 py-1.5 hover:bg-[var(--secondary)] text-xs border-b border-[var(--border)]" title="احتواء كامل الشجرة">احتواء</button>
+          <button id="zoomOutBtn" aria-label="تصغير" class="px-2.5 py-2 hover:bg-[var(--secondary)] font-bold" title="تصغير">−</button>
         </div>
       </div>
 
       <!-- Floating Collapsible Legend (Bottom Right) -->
       <div class="absolute bottom-3 right-3 z-10 max-w-[270px]">
         <div class="bg-[var(--card)]/95 border border-[var(--border)] rounded-lg shadow-sm px-3 py-2 text-xs">
-          <button id="toggleLegendBtn" class="flex items-center justify-between gap-3 w-full font-semibold">
-            <span>دليل الأوراق والرموز</span>
+          <button id="toggleLegendBtn" aria-label="دليل الأوراق والرموز" class="flex items-center justify-between gap-3 w-full font-semibold">
+            <span class="phGuide"><svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6m0-10v.3"/></svg></span>
+<span>دليل الأوراق والرموز</span>
             <span id="legendArrow">▴</span>
           </button>
           <div id="legendBody" class="hidden mt-2 pt-2 border-t border-[var(--border)] space-y-2">
@@ -1974,27 +2133,27 @@ body.ui-mobile #diagramView>div:has(#toggleLegendBtn)>div{max-height:40dvh;overf
   </div>
 
   <!-- Dedicated Mobile Bottom Navigation Bar -->
-  <nav id="mobileBottomNav" class="hidden bg-[var(--card)] border-t border-[var(--border)] px-2 pt-1.5 shrink-0 z-30 shadow-lg text-xs">
+  <nav id="mobileBottomNav" aria-label="التنقل الرئيسي" class="hidden bg-[var(--card)] border-t border-[var(--border)] px-2 pt-1.5 shrink-0 z-30 shadow-lg text-xs">
     <div id="mobileBottomNavGrid">
       <button id="mobNavDiagram" type="button" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl font-bold bg-emerald-700/15 text-emerald-800">
-        <span class="text-base leading-none">🌳</span>
+        <svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V10m0 6-5-5m5 3 5-5M7 17a5 5 0 0 1-1-9 6 6 0 0 1 12 0 5 5 0 0 1-1 9M8 21h8"/></svg>
         <span>الشجرة</span>
       </button>
       <button id="mobNavDirectory" type="button" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl font-semibold text-[var(--muted-foreground)] hover:bg-[var(--secondary)]">
-        <span class="text-base leading-none">🔍</span>
-        <span>الفلترة</span>
+        <svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M3 21v-2a6 5 0 0 1 6-5h4a6 5 0 0 1 6 5v2M18 4q5 3 0 7m2 4q3 1 3 5"/></svg>
+        <span>الأفراد</span>
       </button>
       <button id="mobNavKinship" type="button" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl font-semibold text-[var(--muted-foreground)] hover:bg-[var(--secondary)]">
-        <span class="text-base leading-none">🔗</span>
+        <svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4m-7 4v-4h14v4"/></svg>
         <span>القرابة</span>
       </button>
       <button id="mobNavCalendar" type="button" class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl font-semibold text-[var(--muted-foreground)] hover:bg-[var(--secondary)]">
-        <span class="text-base leading-none">📅</span>
+        <svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M8 3v4m8-4v4M3 10h18M8 14h1m3 0h1m3 0h.1M8 17h1m3 0h1"/></svg>
         <span>التقويم</span>
         <span id="mobCalTodayBadge" class="hidden absolute top-0.5 left-1 px-1 py-0.5 rounded-full bg-amber-600 text-white text-xs font-extrabold leading-none">0</span>
       </button>
       <button id="mobNavMore" type="button" class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl font-semibold text-[var(--muted-foreground)] hover:bg-[var(--secondary)]">
-        <span class="text-base leading-none">☰</span>
+        <svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm13 0v6m-3-3h6"/></svg>
         <span>المزيد</span>
         <span id="mobMorePendingBadge" class="hidden absolute top-0.5 left-1 px-1 py-0.5 rounded-full bg-red-600 text-white text-xs font-extrabold leading-none">0</span>
       </button>
@@ -3137,7 +3296,7 @@ body.ui-mobile #diagramView>div:has(#toggleLegendBtn)>div{max-height:40dvh;overf
       <!-- Gate Header -->
       <div class="px-5 py-4 border-b border-[var(--border)] bg-[var(--background)] flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-xl bg-emerald-700 text-white flex items-center justify-center text-2xl shrink-0 shadow-sm">🌳</div>
+          <div class="w-11 h-11 rounded-xl bg-emerald-700 text-white flex items-center justify-center text-2xl shrink-0 shadow-sm"><svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V10m0 6-5-5m5 3 5-5M7 17a5 5 0 0 1-1-9 6 6 0 0 1 12 0 5 5 0 0 1-1 9M8 21h8"/></svg></div>
           <div class="min-w-0">
             <h2 class="font-bold text-base sm:text-lg truncate">شجرة العائلة — دخول مقيّد للأفراد والمصرّح لهم</h2>
             <p class="text-[var(--muted-foreground)] mt-0.5">نظام حماية خصوصية الأنساب لجميع الشجرات العائلية</p>
@@ -3156,7 +3315,12 @@ body.ui-mobile #diagramView>div:has(#toggleLegendBtn)>div{max-height:40dvh;overf
       <!-- Guest Panel: Login & Access Request -->
       <div id="gateGuestPanel" class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
         <!-- Login Form -->
-        <form id="gateLoginForm" class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div id="accessTabs" role="group" aria-label="خيارات الوصول">
+<button id="accessTabsLogin" type="button" aria-pressed="true">تسجيل الدخول</button>
+<button id="accessTabsJoin" type="button" aria-pressed="false">طلب حساب</button>
+</div>
+<div id="familySessionMessage" role="status" hidden></div>
+<form id="gateLoginForm" class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-3">
           <div class="space-y-0.5">
             <div class="font-bold text-sm">🔑 تسجيل الدخول إلى حسابك</div>
             <p class="text-[var(--muted-foreground)]">للأدمن وأفراد العائلة المعتمدين ومن لديهم صلاحية مطالعة.</p>
@@ -3459,7 +3623,8 @@ body.ui-mobile #diagramView>div:has(#toggleLegendBtn)>div{max-height:40dvh;overf
     </div>
   </div>
 
-  <script>
+  <aside id="familyWarning" role="alert" hidden><span>ستُغلق الجلسة خلال دقيقة لعدم النشاط.</span><button type="button">متابعة الجلسة</button></aside>
+<script>
 function validFamilyPassword(value) {
   return Array.from(value.trim()).length >= 8 && new TextEncoder().encode(value).length <= 72;
 }
@@ -12653,6 +12818,7 @@ function validFamilyPassword(value) {
       const btn = e.target.closest('[data-search-pick]');
       if (!btn) return;
       const uid = Number(btn.dataset.searchPick);
+      if(btn.closest('#mobileSearchResults'))mobileSearchInput.blur();
       searchResults.classList.add('hidden');
       mobileSearchResults.classList.add('hidden');
       selectPerson(uid, true);
@@ -12818,6 +12984,16 @@ function validFamilyPassword(value) {
       cam.y = my - ((my - cam.y) / cam.k) * nk;
       cam.k = nk;
       applyCameraTransform();
+    });
+    document.getElementById('phoneRead').addEventListener('click',()=>{
+      const rect=document.getElementById('treeSvg').getBoundingClientRect();
+      let target=null, nearest=Infinity;
+      for(const [id,p] of layoutPositions){
+        const x=cam.x+p.cx*cam.k-rect.width/2, y=cam.y+p.cy*cam.k-rect.height/2;
+        const distance=x*x+y*y;
+        if(distance<nearest){target=id;nearest=distance;}
+      }
+      if(target!==null)centerOnNode(target,Math.max(cam.k,1.55));
     });
     document.getElementById('zoomFitBtn').addEventListener('click', fitTreeToViewport);
 
@@ -23088,6 +23264,7 @@ function validFamilyPassword(value) {
       const setMobTabCls = (id, on) => {
         const el = document.getElementById(id);
         if (!el) return;
+        el.setAttribute('aria-current',on?'page':'false');
         el.className = on
           ? 'relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl font-bold bg-emerald-700/15 text-emerald-800'
           : 'relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl font-semibold text-[var(--muted-foreground)] hover:bg-[var(--secondary)]';
@@ -23183,7 +23360,9 @@ function validFamilyPassword(value) {
 
     // Mobile Top Header Controls
     document.getElementById('mobToggleFiltersBtn').addEventListener('click', () => {
-      document.body.classList.toggle('mob-filters-open');
+      if(activeTab!=='diagram')switchTab('diagram');
+      const opened=document.body.classList.toggle('mob-filters-open');
+      document.getElementById('mobToggleFiltersBtn').setAttribute('aria-expanded',String(opened));
     });
     document.getElementById('mobAuthBtn').addEventListener('click', () => openAuthModal());
     document.getElementById('mobileTreeSwitcher').addEventListener('change', (e) => {
@@ -23270,6 +23449,125 @@ function validFamilyPassword(value) {
     let cloudPrefsSaveTimer = null;
     let cloudLastSyncAt = 0;
 
+    const guestArea=document.getElementById('gateGuestPanel');
+    for (const button of document.querySelectorAll('#accessTabs button')){
+      button.addEventListener('click',()=>{
+        guestArea.classList.toggle('phone-join',button.id==='accessTabsJoin');
+        for(const tab of document.querySelectorAll('#accessTabs button'))tab.setAttribute('aria-pressed',String(tab===button));
+      });
+    }
+    // A login has one shared inactivity deadline across tabs. Background sync never extends it.
+    const familyIdle = (() => {
+      const limit = 600000, warning = 60000, prefix = CLOUD_JWT_STORAGE_KEY + ':activity:';
+      const notice = document.getElementById('familyWarning');
+      let sid='', last=0, timer=0, persistent=false, moveAt=0;
+      function stop(){
+        clearTimeout(timer);
+        notice.hidden=true;
+        sid=''; last=0; persistent=false;
+      }
+      function readTime(){
+        if(!persistent) return last;
+        try { return Number(localStorage.getItem(prefix+sid)); } catch { return last; }
+      }
+      function lock(expired, keepOther=false){
+        const session=cloudJwtSession;
+        if(!session) return;
+        const id=sid;
+        if(persistent && cloudReadSavedJwt()?.idleId!==id)keepOther=true;
+        stop();
+        if(expired && !keepOther && session.access_token){
+          fetch(CLOUD_SUPABASE_URL+'/auth/v1/logout?scope=local',{
+            method:'POST',keepalive:true,headers:{apikey:CLOUD_PUBLISHABLE_KEY,Authorization:'Bearer '+session.access_token}
+          }).catch(()=>{});
+        }
+        document.body.classList.add('tree-access-locked');
+        document.body.classList.remove('mob-filters-open');
+        document.getElementById('treeAccessGate').classList.remove('hidden');
+        clearTimeout(cloudTreeSaveTimer); clearTimeout(cloudPrefsSaveTimer);
+        cloudTreeSavePendingIds.clear();
+        document.querySelectorAll('body > div.fixed:not(#treeAccessGate):not(#mobileTopHeader)').forEach(el=>{
+          if(el.id!=='mainWorkspaceWrap') el.classList.add('hidden');
+        });
+        document.querySelectorAll('input[type=password],#gateLoginPassword,#searchInput,#mobileSearchInput').forEach(el=>el.value='');
+        byId.clear(); childrenMap.clear(); layoutPositions.clear(); notePositions.clear();
+        document.getElementById('accessTabsLogin').click();
+        cloudClearLocalMemoryAndLock(false,keepOther);
+        const message=document.getElementById('familySessionMessage');
+        message.textContent=expired?'انتهت جلستك بعد 10 دقائق من عدم النشاط. سجّل الدخول مجددًا.':'انتهت هذه الجلسة. سجّل الدخول مجددًا.';
+        message.hidden=false;
+        document.getElementById('treeAccessGate').scrollTop=0;
+        if(id)try{localStorage.removeItem(prefix+id)}catch{}
+      }
+      function valid(){
+        if(!sid||!cloudJwtSession)return false;
+        if(persistent && !readTime()){lock(false,cloudReadSavedJwt()?.idleId!==sid);return false;}
+        const now=Date.now();
+        last=Math.max(last,readTime());
+        if(!Number.isFinite(last)||last<=0||last>now+1000||now-last>=limit){lock(true);return false;}
+        return true;
+      }
+      function schedule(){
+        clearTimeout(timer);
+        if(!valid())return;
+        const left=limit-(Date.now()-last);
+        notice.hidden=left>warning;
+        timer=setTimeout(schedule,Math.max(1,left>warning?left-warning:left));
+      }
+      function start(saved){
+        stop();
+        sid=cloudJwtSession.idleId;
+        if(!sid){lock(false);return false;}
+        if(saved){
+          persistent=true;
+          last=readTime();
+        }else{
+          last=Date.now();
+          try{localStorage.setItem(prefix+sid,String(last));persistent=true;}catch{}
+        }
+        schedule();
+        return !!sid;
+      }
+      function activity(e){
+        if(!sid||!e.isTrusted||document.hidden)return;
+        if(e.target instanceof Node && notice.contains(e.target) && e.type!=="click")return;
+        const now=Date.now();
+        if((e.type==='pointermove'||e.type==='touchmove'||e.type==='wheel') && now-moveAt<500 && now-last<limit)return;
+        if(!valid()){
+          if(e.cancelable)e.preventDefault();
+          e.stopImmediatePropagation();return;
+        }
+        moveAt=last=now;
+        if(persistent)try{localStorage.setItem(prefix+sid,String(last))}catch{}
+        schedule();
+      }
+      for(const event of ['pointerdown','pointermove','touchstart','touchmove','keydown','wheel','input','click']){
+        window.addEventListener(event,activity,{capture:true,passive:!['keydown','click','pointerdown'].includes(event)});
+      }
+      window.addEventListener('storage',e=>{
+        if(!sid||!persistent)return;
+        if(e.key===CLOUD_JWT_STORAGE_KEY||e.key===null){
+          const current=cloudReadSavedJwt();
+          if(current?.idleId!==sid){lock(false,true);return;}
+          cloudJwtSession=current;
+        }
+        if(e.key===prefix+sid)schedule();
+      });
+      function resume(){
+        if(sid){
+          if(persistent && cloudReadSavedJwt()?.idleId!==sid)lock(false,true);
+          else schedule();
+        }
+        document.documentElement.classList.remove('family-suspended');
+      }
+      function suspend(){if(sid)document.documentElement.classList.add('family-suspended');}
+      window.addEventListener('pagehide',suspend);
+      window.addEventListener('pageshow',resume);
+      window.addEventListener('focus',()=>{if(!document.hidden)resume()});
+      document.addEventListener('visibilitychange',()=>document.hidden?suspend():resume(),true);
+      return {start,valid,stop};
+    })();
+
     function cloudReadSavedJwt() {
       try {
         const raw = window.localStorage.getItem(CLOUD_JWT_STORAGE_KEY);
@@ -23280,7 +23578,12 @@ function validFamilyPassword(value) {
       return null;
     }
 
-    function cloudWriteSavedJwt(sess) {
+    function cloudWriteSavedJwt(sess,keepOther=false) {
+      if(!sess){
+        familyIdle.stop();
+        if(keepOther){cloudJwtSession=null;return;}
+        if(cloudJwtSession?.idleId)try{localStorage.removeItem(CLOUD_JWT_STORAGE_KEY+':activity:'+cloudJwtSession.idleId)}catch{}
+      }
       cloudJwtSession = sess || null;
       try {
         if (sess && sess.access_token) {
@@ -23300,6 +23603,8 @@ function validFamilyPassword(value) {
     }
 
     async function cloudRefreshJwtIfNeeded(force = false) {
+      if(!familyIdle.valid())return false;
+      const originalSession=cloudJwtSession;
       if (!cloudJwtSession || !cloudJwtSession.refresh_token) return false;
       const nowSec = Math.floor(Date.now() / 1000);
       const exp = Number(cloudJwtSession.expires_at || 0);
@@ -23313,13 +23618,16 @@ function validFamilyPassword(value) {
           },
           body: JSON.stringify({ refresh_token: cloudJwtSession.refresh_token })
         });
+        if(originalSession!==cloudJwtSession || !familyIdle.valid())return false;
         if (!r.ok) {
-          cloudWriteSavedJwt(null);
+          cloudClearLocalMemoryAndLock(false);
           return false;
         }
         const data = await r.json();
         if (data && data.access_token) {
+          if(originalSession!==cloudJwtSession || !familyIdle.valid())return false;
           cloudWriteSavedJwt({
+            idleId:originalSession.idleId,
             access_token: data.access_token,
             refresh_token: data.refresh_token || cloudJwtSession.refresh_token,
             expires_at: data.expires_at || (nowSec + (data.expires_in || 3600))
@@ -23473,8 +23781,8 @@ function validFamilyPassword(value) {
       } catch (e) {}
     }
 
-    function cloudClearLocalMemoryAndLock(showMsg = false) {
-      cloudWriteSavedJwt(null);
+    function cloudClearLocalMemoryAndLock(showMsg = false, keepOther=false) {
+      cloudWriteSavedJwt(null,keepOther);
       cloudKnownTreeIds.clear();
       cloudKnownSnapIds.clear();
       cloudKnownEventIds.clear();
@@ -23503,6 +23811,7 @@ function validFamilyPassword(value) {
     }
 
     async function hydrateCloudWorkspace(options = {}) {
+      const activeLogin=cloudJwtSession?.idleId;
       const { silent = false, preferredUserProfile = null } = options;
       if (cloudIsHydrating) return false;
       cloudIsHydrating = true;
@@ -23526,6 +23835,7 @@ function validFamilyPassword(value) {
         const eventRows = eventsRes.ok ? await eventsRes.json() : [];
         const settingsRows = settingsRes.ok ? await settingsRes.json() : [];
 
+        if(!activeLogin||cloudJwtSession?.idleId!==activeLogin||!familyIdle.valid())return false;
         const mappedUsers = Array.isArray(profRows) ? profRows.map(mapDbProfileToUser) : [];
         let myProfile = null;
         if (preferredUserProfile && preferredUserProfile.id) {
@@ -23617,6 +23927,7 @@ function validFamilyPassword(value) {
             const snapRes = await cloudRest('/rest/v1/tree_snapshots?select=*&order=saved_at.desc');
             if (snapRes.ok) {
               const snapRows = await snapRes.json();
+              if(cloudJwtSession?.idleId!==activeLogin)return false;
               snapshotsCache.clear();
               cloudKnownSnapIds.clear();
               for (const sRow of (Array.isArray(snapRows) ? snapRows : [])) {
@@ -23638,6 +23949,7 @@ function validFamilyPassword(value) {
           } catch (e) {}
         }
 
+        if(cloudJwtSession?.idleId!==activeLogin||!familyIdle.valid())return false;
         if (!silent) {
           if (typeof syncActiveAccountPreferences === 'function') syncActiveAccountPreferences(false);
           if (metaArr.length > 0) {
@@ -23677,7 +23989,7 @@ function validFamilyPassword(value) {
         cloudLastSyncAt = Date.now();
         return true;
       } catch (e) {
-        if (!silent) cloudClearLocalMemoryAndLock(false);
+        if (!silent && cloudJwtSession?.idleId===activeLogin) cloudClearLocalMemoryAndLock(false);
         return false;
       } finally {
         cloudIsHydrating = false;
@@ -24066,7 +24378,9 @@ function validFamilyPassword(value) {
               errEl.classList.remove('hidden');
               return;
             }
-            cloudWriteSavedJwt(res.session);
+            cloudWriteSavedJwt({...res.session,idleId:Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-")});
+            familyIdle.start(false);
+            document.getElementById('familySessionMessage').hidden=true;
             document.getElementById('gateLoginPassword').value = '';
             const ok = await hydrateCloudWorkspace({ silent: false, preferredUserProfile: res.profile });
             if (ok && canViewActiveTree()) {
@@ -24182,7 +24496,7 @@ function validFamilyPassword(value) {
             msg.className = 'rounded-lg bg-red-500/10 border border-red-600/40 text-red-700 px-3 py-1.5 font-bold';
             return;
           }
-          if (res.session) cloudWriteSavedJwt(res.session);
+          if (res.session && familyIdle.valid()) cloudWriteSavedJwt({...res.session,idleId:cloudJwtSession.idleId});
           chgPwdForm.reset();
           msg.textContent = '✅ تم تحديث كلمة المرور سحابياً بنجاح.';
           msg.className = 'rounded-lg bg-emerald-700/15 border border-emerald-700/40 text-emerald-900 px-3 py-1.5 font-bold';
@@ -24434,6 +24748,7 @@ function validFamilyPassword(value) {
       const saved = cloudReadSavedJwt();
       if (saved) {
         cloudJwtSession = saved;
+        if(!familyIdle.start(true))return;
         const ok = await cloudRefreshJwtIfNeeded(false);
         if (ok) {
           await hydrateCloudWorkspace({ silent: false });
