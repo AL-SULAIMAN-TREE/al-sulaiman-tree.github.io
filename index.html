@@ -3141,11 +3141,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div class="space-y-1">
                 <label for="gateRegPassword" class="block font-semibold">5. كلمة المرور:</label>
-                <input id="gateRegPassword" type="password" dir="ltr" required minlength="4" placeholder="4 أحرف+" class="w-full bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-emerald-600" />
+                <input id="gateRegPassword" type="password" dir="ltr" required minlength="15" autocomplete="new-password" placeholder="15 حرفًا على الأقل وبحد أقصى 72 بايت" class="w-full bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-emerald-600" />
               </div>
               <div class="space-y-1">
                 <label for="gateRegPasswordConfirm" class="block font-semibold">تأكيد كلمة المرور:</label>
-                <input id="gateRegPasswordConfirm" type="password" dir="ltr" required minlength="4" placeholder="أعد كتابتها" class="w-full bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-emerald-600" />
+                <input id="gateRegPasswordConfirm" type="password" dir="ltr" required minlength="15" autocomplete="new-password" placeholder="أعد كتابتها" class="w-full bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-emerald-600" />
               </div>
             </div>
             <div class="space-y-1">
@@ -3298,7 +3298,7 @@
                 </div>
                 <div class="space-y-1">
                   <label for="newUserPassword" class="block font-semibold">كلمة المرور:</label>
-                  <input id="newUserPassword" type="password" dir="ltr" required minlength="4" placeholder="6 أحرف على الأقل" class="w-full bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs" />
+                  <input id="newUserPassword" type="password" dir="ltr" required minlength="15" autocomplete="new-password" placeholder="15 حرفًا على الأقل وبحد أقصى 72 بايت" class="w-full bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs" />
                 </div>
                 <div class="space-y-1">
                   <label for="newUserRole" class="block font-semibold">الصلاحية:</label>
@@ -3370,11 +3370,11 @@
                 </div>
                 <div class="space-y-1">
                   <label for="changePwdNew" class="block font-semibold">كلمة المرور الجديدة:</label>
-                  <input id="changePwdNew" type="password" dir="ltr" required minlength="4" class="w-full bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs" />
+                  <input id="changePwdNew" type="password" dir="ltr" required minlength="15" autocomplete="new-password" class="w-full bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs" />
                 </div>
                 <div class="space-y-1">
                   <label for="changePwdConfirm" class="block font-semibold">تأكيد الجديدة:</label>
-                  <input id="changePwdConfirm" type="password" dir="ltr" required minlength="4" class="w-full bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs" />
+                  <input id="changePwdConfirm" type="password" dir="ltr" required minlength="15" autocomplete="new-password" class="w-full bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs" />
                 </div>
               </div>
               <div id="changePwdMsg" class="hidden rounded-lg px-3 py-1.5 font-bold"></div>
@@ -3389,6 +3389,10 @@
   </div>
 
   <script>
+function validFamilyPassword(value) {
+  return Array.from(value.trim()).length >= 15 && new TextEncoder().encode(value).length <= 72;
+}
+
     // =========================================================================
     // In-Memory App Storage (ZERO family data is ever persisted in localStorage)
     // =========================================================================
@@ -21525,7 +21529,7 @@
         showErr('هذا البريد الإلكتروني مسجّل مسبقاً أو له طلب قيد المراجعة.');
         return;
       }
-      if (pwd.length < 4) { showErr('كلمة المرور يجب أن تكون 6 أحرف على الأقل.'); return; }
+      if (!validFamilyPassword(pwd)) { showErr('كلمة المرور يجب أن تكون 15 حرفًا على الأقل وبحد أقصى 72 بايت.'); return; }
       if (pwd !== cfm) { showErr('كلمتا المرور غير متطابقتين.'); return; }
 
       const newUser = {
@@ -21794,8 +21798,8 @@
       const role = document.getElementById('newUserRole').value;
       const canAll = Boolean(document.getElementById('newUserCanViewAllTrees').checked || role === 'admin');
       const allowTids = [...document.querySelectorAll('#newUserAllowedTreesBox input[data-newuser-allow-tid]:checked')].map(el => el.getAttribute('data-newuser-allow-tid')).filter(Boolean);
-      if (!name || !email || !pwd || pwd.length < 4) {
-        showToast('يرجى إدخال الاسم والبريد وكلمة مرور (6 أحرف على الأقل)', true);
+      if (!name || !email || !pwd || !validFamilyPassword(pwd)) {
+        showToast('يرجى إدخال الاسم والبريد وكلمة مرور (15 حرفًا على الأقل وبحد أقصى 72 بايت)', true);
         return;
       }
       if (authStore.users.some(u => normalizeEmail(u.email) === email)) {
@@ -21912,10 +21916,10 @@
       if (rp) {
         const usr = authStore.users.find(u => u.id === rp.getAttribute('data-user-resetpwd-id'));
         if (!usr || usr.isPrimary) return;
-        const nextPwd = window.prompt(`أدخل كلمة المرور الجديدة لحساب «${usr.name}» (6 أحرف على الأقل):`);
+        const nextPwd = window.prompt(`أدخل كلمة المرور الجديدة لحساب «${usr.name}» (15 حرفًا على الأقل وبحد أقصى 72 بايت):`);
         if (nextPwd === null) return;
-        if (String(nextPwd).length < 4) {
-          showToast('كلمة المرور يجب أن تكون 6 أحرف على الأقل', true);
+        if (!validFamilyPassword(String(nextPwd))) {
+          showToast('كلمة المرور يجب أن تكون 15 حرفًا على الأقل وبحد أقصى 72 بايت', true);
           return;
         }
         usr.passwordHash = hashUserPassword(usr.email, nextPwd);
@@ -21944,8 +21948,8 @@
         msg.className = 'rounded-lg bg-red-500/10 border border-red-600/40 text-red-700 px-3 py-1.5 font-bold';
         return;
       }
-      if (nxt !== cfm || nxt.length < 4) {
-        msg.textContent = 'كلمتا المرور الجديدتان غير متطابقتين أو أقل من 6 أحرف.';
+      if (nxt !== cfm || !validFamilyPassword(nxt)) {
+        msg.textContent = 'كلمتا المرور الجديدتان غير متطابقتين أو خارج الحدود المسموحة (15 حرفًا على الأقل وبحد أقصى 72 بايت).';
         msg.className = 'rounded-lg bg-red-500/10 border border-red-600/40 text-red-700 px-3 py-1.5 font-bold';
         return;
       }
@@ -23965,7 +23969,7 @@
           const note = document.getElementById('gateRegNote').value.trim();
           if (!fullName) { showErr('يرجى كتابة الاسم الكامل والنسب.'); return; }
           if (!email) { showErr('يرجى إدخال بريد إلكتروني صحيح.'); return; }
-          if (pwd.length < 6) { showErr('كلمة المرور يجب أن تكون 6 أحرف على الأقل.'); return; }
+          if (!validFamilyPassword(pwd)) { showErr('كلمة المرور يجب أن تكون 15 حرفًا على الأقل وبحد أقصى 72 بايت.'); return; }
           if (pwd !== cfm) { showErr('كلمتا المرور غير متطابقتين.'); return; }
           const btn = regForm.querySelector('button[type="submit"]');
           const origTxt = btn ? btn.textContent : '';
@@ -24029,8 +24033,8 @@
           const nxt = document.getElementById('changePwdNew').value;
           const cfm = document.getElementById('changePwdConfirm').value;
           const msg = document.getElementById('changePwdMsg');
-          if (nxt !== cfm || nxt.length < 6) {
-            msg.textContent = 'كلمتا المرور الجديدتان غير متطابقتين أو أقل من 6 أحرف.';
+          if (nxt !== cfm || !validFamilyPassword(nxt)) {
+            msg.textContent = 'كلمتا المرور الجديدتان غير متطابقتين أو خارج الحدود المسموحة (15 حرفًا على الأقل وبحد أقصى 72 بايت).';
             msg.className = 'rounded-lg bg-red-500/10 border border-red-600/40 text-red-700 px-3 py-1.5 font-bold';
             return;
           }
@@ -24058,8 +24062,8 @@
           const role = document.getElementById('newUserRole').value;
           const canAll = Boolean(document.getElementById('newUserCanViewAllTrees').checked || role === 'admin');
           const allowTids = [...document.querySelectorAll('#newUserAllowedTreesBox input[data-newuser-allow-tid]:checked')].map(el => el.getAttribute('data-newuser-allow-tid')).filter(Boolean);
-          if (!name || !email || !pwd || pwd.length < 6) {
-            showToast('يرجى إدخال الاسم والبريد وكلمة مرور (6 أحرف على الأقل)', true);
+          if (!name || !email || !pwd || !validFamilyPassword(pwd)) {
+            showToast('يرجى إدخال الاسم والبريد وكلمة مرور (15 حرفًا على الأقل وبحد أقصى 72 بايت)', true);
             return;
           }
           if ((role === 'member' || role === 'editor') && !adminNewUserPersonId) {
@@ -24263,9 +24267,9 @@
           if (rp) {
             const usr = authStore.users.find(u => u.id === rp.getAttribute('data-user-resetpwd-id'));
             if (!usr || usr.isPrimary) return;
-            const nextPwd = window.prompt(`أدخل كلمة المرور الجديدة لحساب «${usr.name}» (6 أحرف على الأقل):`);
+            const nextPwd = window.prompt(`أدخل كلمة المرور الجديدة لحساب «${usr.name}» (15 حرفًا على الأقل وبحد أقصى 72 بايت):`);
             if (nextPwd === null) return;
-            if (String(nextPwd).length < 6) { showToast('كلمة المرور يجب أن تكون 6 أحرف على الأقل', true); return; }
+            if (!validFamilyPassword(String(nextPwd))) { showToast('كلمة المرور يجب أن تكون 15 حرفًا على الأقل وبحد أقصى 72 بايت', true); return; }
             const res = await cloudCallApi({ action: 'admin_reset_password', userId: usr.id, newPassword: String(nextPwd) }, true);
             if (!res || !res.ok) { showToast((res && res.error) || 'تعذّر تحديث كلمة المرور', true); return; }
             showToast(`🔑 تم تحديث كلمة مرور «${usr.name}» سحابياً بنجاح`);
