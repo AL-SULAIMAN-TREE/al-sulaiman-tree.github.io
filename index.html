@@ -1129,7 +1129,7 @@ html body #treeAccessGate #gateGuestPanel>:is(#gateLoginForm,#accessJoinPanel){g
 html body #treeAccessGate #gateGuestPanel :is(#gateLoginForm,#accessJoinPanel)>div:first-child>div:first-child{font-size:21px;font-weight:800;color:var(--foreground)}
 #gateGuestPanel p{font-size:15px;line-height:1.65}
 #gateGuestPanel #gateLoginForm label,#gateGuestPanel #gateRegisterForm label{font-size:16px;font-weight:700}
-html body #treeAccessGate #gateGuestPanel :is(input,select){min-height:56px!important;border-radius:14px;background:var(--background);font-size:17px!important;padding:10px 13px;border:1px solid var(--border)}
+html body #treeAccessGate #gateGuestPanel :is(input,select){min-height:56px!important;border-radius:14px;background:var(--background);font-size:19px!important;padding:10px 13px;border:1px solid var(--border)}
 #treeAccessGate #gateGuestPanel #gateTogglePwdBtn{min-width:56px!important;background:var(--muted);border:none;font-size:20px!important}
 html body #treeAccessGate #gateGuestPanel button[type=submit]{background:linear-gradient(110deg,#095e63,#0d7c71);min-height:60px!important;font-size:19px!important;border-radius:16px;color:white;margin-top:20px}
 #gateGuestPanel #gateRegisterForm .grid{grid-template-columns:minmax(0,1fr)}
@@ -1314,8 +1314,8 @@ body.ui-mobile .graphWindow .treePages button{flex:1;background:var(--muted);bor
 body.ui-mobile .graphWindow .treePages button[aria-pressed=true]{color:#fff;background:var(--lagoon);box-shadow:inset 0 -4px #073b4233}
 .ui-mobile .graphWindow .graphTools{flex:1;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;padding:14px;gap:14px;background:var(--background);font-size:19px;line-height:1.65}
 .ui-mobile .graphTools>*{flex:none}
-.ui-mobile .graphWindow:not([data-page=graph]) .graphCanvas,
-.ui-mobile .graphWindow[data-page=graph] .graphTools,
+.ui-mobile #personalTreeModal:not([data-page=graph]) .graphCanvas,
+.ui-mobile #personalTreeModal[data-page=graph] .graphTools,
 .ui-mobile .graphWindow .ptHint,
 .ui-mobile #kinshipModal[data-page=pair] :is(.kinOptions,#kinshipResultBox),
 .ui-mobile #kinshipModal[data-page=result] .kinBody>.grid{display:none!important}
@@ -1744,6 +1744,130 @@ body.ui-mobile #authModal #myProfileHeroCard h3{font-size:21px!important}
 #authModal #accountRows .emptyAccounts{padding:20px;text-align:center}
 body.ui-mobile #authModal #accountRows .accountRow{row-gap:9px}
 body.ui-mobile #authModal #accountBrowser .accountRow .accountOpen{padding:10px 12px}
+:root{--sea-gradient:linear-gradient(116deg,#0c273c,#144a53)}
+/* Keep the relationship drawing beside the active controls. */
+#treeAccessGate{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body.ui-mobile #kinshipModal .graphTools{flex:0 1 auto;max-height:min(34dvh,330px);min-height:0;padding:9px;border-bottom:2px solid var(--panel-edge)}
+body.ui-mobile #kinshipModal[data-page=pair] .graphTools{max-height:43dvh}
+body.ui-mobile #kinshipModal #kinshipTreeCanvasWrap{flex:1 1 0;min-width:0}
+body.ui-mobile #kinshipModal #kinshipEmptyHint{font-size:20px!important}
+@media(orientation:landscape) and (max-height:540px){
+ body.ui-mobile #kinshipModal.graphWindow>div{display:grid!important;grid-template-columns:44% 56%;grid-template-rows:auto auto minmax(0,1fr)}
+ body.ui-mobile #kinshipModal .graphHeading{grid-column:1/-1}
+ body.ui-mobile #kinshipModal #kinshipTreeCanvasWrap{grid-column:2;grid-row:2/4}
+ body.ui-mobile #kinshipModal.graphWindow .graphTools{max-height:none}
+}
+/* Calendar */
+#calendarModal>div{border-radius:23px;font-size:16px}
+#calendarModal>div>div:first-child{background:var(--sea-gradient);color:white}
+#calendarModal h3,#calendarModal #calMonthTitle{font-size:21px;font-weight:800}
+#calendarModal #familyToday{font-size:16px!important;color:#d6f6f1}
+#calendarModal button,#agendaRange,#calFilters summary{min-height:43px;border-radius:12px;cursor:pointer;font-weight:bold}
+#calendarModal #calToggleAddFormBtn{background:var(--jade);color:#102e40}
+#calendarModal #closeCalendarModalBtn{background:#ffffff19}
+#calendarModal #calAddEventForm{max-height:50dvh;overflow:auto}
+#calHijriEquivalent{color:var(--lagoon);font-weight:bold}
+#calFilters{position:relative}
+#calFilters summary,#agendaRange{background:var(--card);color:var(--foreground);padding:9px 15px;border:1px solid var(--border)}
+#calFilters>div{display:grid;grid-template-columns:repeat(3,1fr);padding:9px;gap:6px}
+.ui-desktop #calFilters>div{position:absolute;top:100%;left:0;background:var(--card);box-shadow:var(--shade);width:340px;border:1px solid var(--border);border-radius:14px;z-index:3}
+#calendarModal .cal-view-btn{min-width:98px}
+#calendarModal button[aria-pressed=true]{background:var(--lagoon);color:white}
+#calendarModal #calMonthGrid button{display:flex;align-items:center;justify-content:center;gap:7px;position:relative;border:1px solid var(--border);min-height:53px;background:var(--background);font-size:21px;line-height:1.15}
+#calendarModal #calMonthGrid button[aria-current]{border:2px solid var(--lagoon)}
+#calendarModal #calMonthGrid button[aria-pressed=true]{background:var(--lagoon);color:white}
+#calMonthGrid small{font-size:15px;opacity:.85;font-weight:500}
+#calMonthGrid i{font-size:13px;font-style:normal;position:absolute;top:-3px;left:-2px;color:#502f0a;background:#ffdc93;border-radius:12px;padding:2px 4px}
+#calendarModal .agendaHeading,#calendarModal .agendaGroup>button{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.agendaHeading h3 span{color:var(--lagoon)}
+.agendaGroup{border-radius:18px;border:1px solid var(--border);overflow:hidden}
+#calendarModal .agendaGroup>button{width:100%;background:var(--muted);border-radius:0;padding:10px 14px;text-align:right;flex-wrap:nowrap}
+.agendaGroup>button span{background:var(--lagoon);color:white;padding:7px 12px;border-radius:12px;text-align:center}
+.agendaGroup>button strong{flex:1}
+.agendaGroup>button small{display:block;font-size:16px;font-weight:500}
+.agendaGroup>button b{font-size:28px}
+#calendarModal .agendaGroup>div{border:0;border-radius:0;border-top:1px solid var(--border);padding:12px}
+#calendarScroll .truncate{white-space:normal;overflow-wrap:anywhere}
+#calendarScroll [data-cal-del-ev]{min-width:46px}
+.emptyAgenda{padding:36px 12px;text-align:center;background:var(--background);border-radius:18px}
+body.ui-mobile #calendarModal>div>div:has(.cal-view-btn)>div:first-child{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.ui-mobile #calendarModal button.cal-view-btn[data-cal-view]:not(.hidden){min-width:0!important;padding-inline:1px!important;font-size:clamp(16px,4.7vw,20px)!important}
+body.ui-mobile #calendarModal #calMonthGrid button{flex-direction:column;gap:1px}
+body.ui-mobile #calendarModal #calAddEventForm{max-height:none}
+body.ui-mobile #calendarModal #calFilters summary{font-size:18px;min-height:49px}
+body.ui-mobile #calendarModal #calFilters button[data-cal-type]:not(.hidden){min-width:0!important;font-size:18px!important}
+body.ui-mobile #calendarModal .agendaGroup button[data-cal-day]{padding:10px!important;font-size:18px!important}
+body.ui-mobile #calendarModal .agendaGroup>button span{font-size:16px;max-width:95px;padding:6px}
+body.ui-mobile #calendarModal .agendaHeading{padding:0 4px}
+body.ui-mobile #calendarModal #agendaRange{font-size:17px;min-height:50px;padding-inline:6px;flex-grow:1}
+/* Family statistics */
+#insightsView>div{font-size:16px;max-width:1180px;padding-bottom:24px}
+#insightsView .familySummary{border-radius:24px;background:var(--sea-gradient);color:white;padding:18px}
+.familySummary h2{font-size:25px;font-weight:bold;margin-bottom:14px}
+#insightsQuickBadges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#insightsQuickBadges>*{background:#ffffff12;padding:12px;color:white;border:1px solid #ffffff24;border-radius:16px;text-align:center;font-weight:bold;line-height:1.5}
+#insightsQuickBadges b{display:block;font-size:30px;color:var(--jade);font-variant-numeric:tabular-nums}
+#insightsQuickBadges button{background:var(--jade);color:var(--midnight)}
+#insightsQuickBadges button b{color:inherit}
+#insightsQuickBadges button:hover{background:white}
+#statsNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--muted);border-radius:18px;padding:5px}
+#statsNav button{border-radius:14px;min-height:52px;font-size:18px;font-weight:bold;padding:6px}
+#statsNav button[aria-pressed=true]{background:var(--lagoon);color:white}
+#insightsView [data-stats-panel] h3{font-size:19px;line-height:1.5;font-weight:800}
+#insightsView [data-stats-panel] :is(button,select){min-height:45px;font-size:16px;max-width:100%}
+#insightsView [data-stats-panel] :is(.text-xs,.text-sm){font-size:15px;line-height:1.6}
+#insightsView [data-stats-panel] .justify-between{flex-wrap:wrap;gap:6px}
+#insightsView [data-stats-panel]>div{min-width:0;border-radius:18px}
+#insightsView [data-stats-panel] .flex:has(>select){flex-wrap:wrap;max-width:100%}
+#insightsView #insightsGenBars button>div:last-child{height:12px;background:var(--muted);border:0}
+body.ui-mobile #insightsView>div{font-size:18px}
+body.ui-mobile #insightsView .familySummary{padding:12px}
+body.ui-mobile #insightsView [data-stats-panel] :is(button,select){min-height:54px;font-size:18px}
+body.ui-mobile #insightsView [data-stats-panel] :is(.text-xs,.text-sm){font-size:17px}
+@media(max-width:650px){
+ #insightsQuickBadges{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #insightsQuickBadges>*{padding:7px 3px;font-size:16px}
+ #insightsQuickBadges b{font-size:25px}
+ #statsNav button{padding-inline:2px;font-size:17px}
+}
+body.ui-mobile #kinshipModal[data-page=folded] .graphTools{display:none}
+body.ui-mobile #kinshipModal:has(#kinshipZoomControls:not(.hidden)) .treePages button[aria-expanded=true]::after{content:' ⌃';font-size:17px}
+body.ui-mobile #kinshipModal #kinshipResultBox .kinSummary>div:first-child{display:flex;flex-direction:column;gap:6px}
+body.ui-mobile #kinshipModal #kinshipResultBox .kinLabel{order:-1;color:var(--foreground);font-size:21px}
+body.ui-mobile #kinshipModal #kinshipResultBox .kinSummary>div:first-child>div:first-child>span:first-child{display:none}
+body.ui-mobile #kinshipModal .kinBody>.grid>div{padding:10px;gap:5px}
+body.ui-mobile #kinshipModal .kinBody>.grid{gap:8px}
+body.ui-mobile #kinshipModal .kinBody>.grid>div:has(:is(#kinResultsA,#kinResultsB):not(.hidden)) :is(#kinResultsA,#kinResultsB){order:1}
+body.ui-mobile #calendarModal #calUpcomingView .agendaHeading h3{font-size:20px!important}
+body.ui-mobile #calendarModal #calUpcomingView .agendaHeading{display:grid;grid-template-columns:1fr auto;gap:4px}
+body.ui-mobile #calendarModal #calUpcomingView .agendaHeading select{max-width:38vw}
+body.ui-mobile #calendarModal #calUpcomingView .agendaGroup>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}
+body.ui-mobile #calendarModal #calUpcomingView .agendaGroup>div>div:last-child{flex-direction:column}
+body.ui-mobile #calendarModal #calUpcomingView .eventTitle{order:-1;width:100%;font-size:19px}
+#calendarModal .agendaGroup button[data-cal-day]:hover{box-shadow:inset 0 0 0 2px var(--lagoon)}
+#calendarModal #calMonthGrid button:hover{border-color:var(--lagoon)}
+body.ui-mobile #calendarModal #calMonthView .grid-cols-7>div{font-size:13px!important;min-width:0}
+#insightsView [data-stats-panel].grid{gap:16px}
+#insightsView #statsNav{position:sticky;top:0;z-index:2}
+#insightsView #insightsQuickBadges button{font-size:16px!important}
+body.ui-mobile #insightsView #insightsQuickBadges>*{font-size:17px!important}
+@media(max-height:550px){#insightsView #statsNav{position:static}}
+@media(max-width:365px){
+ body.ui-mobile #calendarModal #calUpcomingView .agendaHeading{grid-template-columns:1fr}
+ body.ui-mobile #calendarModal #calUpcomingView .agendaHeading select{max-width:none}
+ body.ui-mobile #calendarModal #calMonthView .grid-cols-7>div{font-size:11px!important}
+}
+#insightsView [data-stats-panel] p,#insightsView [data-stats-panel] h3{line-height:1.65}
+#calendarModal #calMonthGrid button i{left:0}
+@media(max-width:360px){
+ body.ui-mobile #calendarModal #calMonthGrid button i{font-size:11px;top:-4px;padding:1px 3px}
+}
+#treeAccessGate #gateGuestPanel input::placeholder{font-size:16px}
+body.ui-mobile #kinshipModal #kinToolbarCountBadge{white-space:normal;max-width:100%}
+@media(max-width:360px){
+ body.ui-mobile #kinshipModal #kinToolbarCountBadge{display:none}
+ body.ui-mobile #kinshipModal #kinshipResultBox .kinSummary>div:first-child>div:first-child>span:first-child{display:inline-block}
+}
 </style></head>
 <body class="treeOnly tree-access-locked ui-desktop anim-enabled bg-[var(--background)] text-[var(--foreground)] antialiased h-screen flex flex-col overflow-hidden">
 
@@ -1786,9 +1910,6 @@ body.ui-mobile #authModal #accountBrowser .accountRow .accountOpen{padding:10px 
       <!-- Left: UI Mode Switcher + Account + Save + Fullscreen -->
       <div class="flex items-center gap-1.5 shrink-0">
         <button id="foldDesktopTools" class="foldTools" type="button" title="إخفاء الأدوات وتوسيع الشجرة" aria-label="إخفاء الأدوات وتوسيع الشجرة"><svg width="29" height="29" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
-        <button id="toggleUiModeBtn" type="button" class="px-2.5 py-1 rounded-lg border border-sky-600/40 bg-sky-600/10 text-sky-900 hover:bg-sky-600/20 font-semibold whitespace-nowrap" title="التبديل بين واجهة الحاسوب وواجهة الهواتف المحمولة">
-          📱 واجهة الهاتف
-        </button>
 
         <!-- Account / Login / Permissions Button -->
         <button id="openAuthBtn" type="button" class="px-2.5 py-1 rounded-lg border border-emerald-700/40 bg-emerald-700/10 text-emerald-800 hover:bg-emerald-700/20 font-bold whitespace-nowrap flex items-center gap-1.5" title="تسجيل الدخول وإدارة الحساب والصلاحيات">
@@ -2243,16 +2364,18 @@ body.ui-mobile #authModal #accountBrowser .accountRow .accountOpen{padding:10px 
     <!-- 3) Interactive Insights, Male Record Holders & Name/Generation Leaderboards Tab -->
     <main id="insightsView" class="hidden flex-1 min-w-0 h-full overflow-y-auto p-3 sm:p-5 bg-[var(--background)] tab-fade-anim">
       <div class="max-w-5xl mx-auto space-y-4 text-xs">
-        <div class="bg-sky-600/10 border border-sky-600/30 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="space-y-1">
-            <h2 class="font-extrabold text-base sm:text-lg text-sky-900">📊 لوحة الأرقام والأوسمة في الشجرة</h2>
-            <p class="text-[var(--muted-foreground)]">الأرقام القياسية للذكور في الذرية والأولاد والبنات (بحصر الذرية في أبناء الذكور فقط)، وأكثر الأسماء وأقلها تكراراً، وتوزيع الأجيال.</p>
-          </div>
-          <div id="insightsQuickBadges" class="flex flex-wrap items-center gap-2"></div>
-        </div>
+        <section class="familySummary">
+          <h2>إحصائيات العائلة</h2>
+          <div id="insightsQuickBadges"></div>
+        </section>
+        <nav id="statsNav" aria-label="أقسام الإحصائيات">
+          <button type="button" data-stats="overview" aria-pressed="true">الأجيال والروابط</button>
+          <button type="button" data-stats="names" aria-pressed="false">الأسماء</button>
+          <button type="button" data-stats="records" aria-pressed="false">الأرقام القياسية</button>
+        </nav>
 
         <!-- Male-Only Record Holders with Category Selector Dropdown -->
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 shadow-sm">
+        <div data-stats-panel="records" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
             <div class="space-y-0.5">
               <h3 class="font-extrabold text-sm">🏅 الأرقام القياسية في الذرية والأبناء (للذكور)</h3>
@@ -2274,7 +2397,7 @@ body.ui-mobile #authModal #accountBrowser .accountRow .accountOpen{padding:10px 
         </div>
 
         <!-- Most Frequent Male & Female Names -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div data-stats-panel="names" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 shadow-sm">
             <div class="flex items-center justify-between">
               <h3 class="font-extrabold text-sm text-sky-800">👨 أكثر أسماء الذكور تكراراً</h3>
@@ -2292,7 +2415,7 @@ body.ui-mobile #authModal #accountBrowser .accountRow .accountOpen{padding:10px 
         </div>
 
         <!-- Least Frequent (Rare & Unique) Male & Female Names -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div data-stats-panel="names" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -2316,10 +2439,10 @@ body.ui-mobile #authModal #accountBrowser .accountRow .accountOpen{padding:10px 
         </div>
 
         <!-- Generations Distribution & Cross-Tree Directory -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div data-stats-panel="overview" class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 shadow-sm">
             <div class="flex items-center justify-between">
-              <h3 class="font-extrabold text-sm">🌈 رحلة الأجيال من الجيل الأول للأخير</h3>
+              <h3>توزيع أفراد العائلة حسب الجيل</h3>
               <span class="text-[var(--muted-foreground)]">انقر الجيل لعرضه على الشجرة</span>
             </div>
             <div id="insightsGenBars" class="space-y-2"></div>
@@ -2327,7 +2450,7 @@ body.ui-mobile #authModal #accountBrowser .accountRow .accountOpen{padding:10px 
 
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 shadow-sm">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="font-extrabold text-sm text-emerald-800">🌲 الأشخاص المرتبطون بأشجار أخرى</h3>
+              <h3>المرتبطون بأشجار أخرى</h3>
               <button id="insightsOpenTreesMgrBtn" type="button" class="admin-only-el px-2.5 py-1 rounded-lg border border-emerald-700/40 bg-emerald-700/10 text-emerald-800 hover:bg-emerald-700/20 font-bold">إدارة الأشجار</button>
             </div>
             <div id="insightsCrossTreeList" class="space-y-2"></div>
@@ -2750,13 +2873,6 @@ body.ui-mobile #authModal #accountBrowser .accountRow .accountOpen{padding:10px 
           </div>
         </div>
 
-        <div class="space-y-2 border-t border-[var(--border)] pt-3">
-          <div class="font-bold text-[var(--muted-foreground)]">وضع الواجهة</div>
-          <div class="grid grid-cols-2 gap-2">
-            <button id="mobSwitchDesktopBtn" type="button" class="py-2.5 px-3 rounded-xl border border-sky-600/40 bg-sky-600/10 text-sky-900 font-bold">💻 واجهة الحاسوب</button>
-            <button id="mobSwitchAutoBtn" type="button" class="py-2.5 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] font-bold">🔄 تلقائي حسب الشاشة</button>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -3142,7 +3258,6 @@ body.ui-mobile #authModal #accountBrowser .accountRow .accountOpen{padding:10px 
       <nav class="treePages" aria-label="أقسام النافذة">
         <button type="button" data-tree-page="pair">الشخصان</button>
         <button type="button" data-tree-page="result">النتيجة</button>
-        <button type="button" data-tree-page="graph">الرسم</button>
       </nav>
       <div class="graphTools">
         <div class="kinOptions flex flex-wrap items-center gap-1.5 shrink-0 text-xs">
@@ -3191,7 +3306,7 @@ body.ui-mobile #authModal #accountBrowser .accountRow .accountOpen{padding:10px 
       <!-- Interactive Upward Line-Based Kinship Tree Canvas -->
       <div id="kinshipTreeCanvasWrap" class="graphCanvas flex-1 min-h-0 relative overflow-hidden bg-[var(--background)] select-none">
         <div id="kinshipEmptyHint" class="absolute inset-0 flex items-center justify-center text-xs text-[var(--muted-foreground)] p-4 text-center pointer-events-none">
-          اختر الشخص الأول (أ) والشخص الثاني (ب) في الأعلى لعرض مخطط الشجرة النسبية بينهما
+          اختر شخصين لعرض رسم القرابة بينهما هنا
         </div>
         <svg id="kinshipTreeSvg" class="w-full h-full block touch-none">
           <g id="kinshipTreeGroup"></g>
@@ -3740,7 +3855,7 @@ body.ui-mobile #authModal #accountBrowser .accountRow .accountOpen{padding:10px 
       <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
           <h3 class="font-bold text-sm sm:text-base truncate">التقويم العائلي</h3>
-          <div class="text-[var(--muted-foreground)]">تواريخ الميلاد والوفاة تتكرر سنوياً تلقائياً في كل عام لاحق، مع الزيجات والمناسبات التاريخية لجميع أفراد العائلة</div>
+          <div id="familyToday"></div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button id="calToggleAddFormBtn" type="button" class="proposer-or-editor-el px-3 py-1.5 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 font-bold whitespace-nowrap">➕ إضافة مناسبة</button>
@@ -3767,8 +3882,9 @@ body.ui-mobile #authModal #accountBrowser .accountRow .accountOpen{padding:10px 
             </select>
           </div>
           <div class="space-y-1">
-            <label for="calEvDate" class="block font-semibold">التاريخ:</label>
+            <label for="calEvDate" class="block font-semibold">التاريخ الميلادي</label>
             <input id="calEvDate" type="date" required class="w-full bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs" />
+            <output id="calHijriEquivalent" for="calEvDate"></output>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -3786,7 +3902,7 @@ body.ui-mobile #authModal #accountBrowser .accountRow .accountOpen{padding:10px 
         <div class="flex flex-wrap items-center justify-between gap-2">
           <label for="calEvRepeatAnnually" class="inline-flex items-center gap-1.5 font-semibold cursor-pointer">
             <input id="calEvRepeatAnnually" type="checkbox" checked class="rounded border-[var(--border)]" />
-            <span>🔁 يتكرر تلقائياً كل سنة في نفس التاريخ (للميلاد والوفاة والذكريات السنوية)</span>
+            <span>يتكرر سنويًا في التاريخ الميلادي نفسه</span>
           </label>
           <div class="flex items-center justify-end gap-2">
             <button id="calCancelAddBtn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] font-semibold">إلغاء</button>
@@ -3798,10 +3914,13 @@ body.ui-mobile #authModal #accountBrowser .accountRow .accountOpen{padding:10px 
       <!-- Calendar Toolbar -->
       <div class="px-4 py-2.5 border-b border-[var(--border)] bg-[var(--background)] flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div class="flex flex-wrap items-center gap-1">
-          <button type="button" data-cal-view="month" class="cal-view-btn px-2.5 py-1 rounded-lg font-bold bg-emerald-700 text-white" title="📅 الشهري">الشهر</button>
-          <button type="button" data-cal-view="upcoming" class="cal-view-btn px-2.5 py-1 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]" title="🔔 القادمة والذكريات">القادمة</button>
-          <button type="button" data-cal-view="years" class="cal-view-btn px-2.5 py-1 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]" title="📜 سجل السنوات">السنوات</button>
+          <button type="button" class="cal-view-btn" data-cal-view="upcoming">القادمة</button>
+          <button type="button" class="cal-view-btn" data-cal-view="month">ميلادي</button>
+          <button type="button" class="cal-view-btn" data-cal-view="hijri">هجري</button>
+          <button type="button" class="cal-view-btn" data-cal-view="years">السنوات</button>
+
         </div>
+        <details id="calFilters"><summary>نوع المناسبة · <span id="calFilterName">الكل</span></summary>
         <div class="flex flex-wrap items-center gap-1">
           <button type="button" data-cal-type="all" class="cal-type-btn px-2 py-1 rounded-md font-bold bg-sky-700 text-white" title="الكل">الكل</button>
           <button type="button" data-cal-type="birth" class="cal-type-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]" title="🎂 ميلاد">ميلاد</button>
@@ -3810,10 +3929,11 @@ body.ui-mobile #authModal #accountBrowser .accountRow .accountOpen{padding:10px 
           <button type="button" data-cal-type="event" class="cal-type-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]" title="🎉 مناسبات">مناسبات</button>
           <button type="button" data-cal-type="historical" class="cal-type-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]" title="📜 تاريخي">تاريخي</button>
         </div>
+        </details>
       </div>
 
       <!-- Scrollable Views -->
-      <div class="flex-1 min-h-0 overflow-y-auto p-4 space-y-4">
+      <div id="calendarScroll" class="flex-1 min-h-0 overflow-y-auto p-4 space-y-4">
         <!-- Month Grid View -->
         <div id="calMonthView" class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -13878,11 +13998,16 @@ function validFamilyPassword(value) {
       function fit(readable=false) {
         const rect = svg.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        const pad = 18;
-        const b = state.bounds;
-        const w = Math.max(200, b.maxX - b.minX + pad * 2);
-        const h = Math.max(160, b.maxY - b.minY + pad * 2);
-        const k = Math.max(0.05, Math.min(1.32, Math.min(rect.width / w, rect.height / h)));
+        const mobileKin=svgId==='kinshipTreeSvg' && document.body.classList.contains('ui-mobile');
+        let b=state.bounds;
+        if(mobileKin){
+          const box=grp.getBBox();
+          if(box.width && box.height) b={minX:box.x,maxX:box.x+box.width,minY:box.y,maxY:box.y+box.height};
+        }
+        const pad = mobileKin?12:18;
+        const w = Math.max(mobileKin?1:200, b.maxX - b.minX + pad * 2);
+        const h = Math.max(mobileKin?1:160, b.maxY - b.minY + pad * 2);
+        const k = Math.max(0.05, Math.min(mobileKin?2.8:1.32, rect.width / w, rect.height / h));
         const midX = (b.minX + b.maxX) / 2;
         const midY = (b.minY + b.maxY) / 2;
         if(readable && document.body.classList.contains('ui-mobile')){
@@ -14176,11 +14301,19 @@ function validFamilyPassword(value) {
       modal.dataset.page=page;
       modal.querySelectorAll('[data-tree-page]').forEach(btn=>{
         btn.setAttribute('aria-pressed',String(btn.dataset.treePage===page));
+        if(id==='kinshipModal')btn.setAttribute('aria-expanded',String(btn.dataset.treePage===page));
       });
       modal.querySelector('.graphTools').scrollTop=0;
-      if(page==='graph' && document.body.classList.contains('ui-mobile')){
-        requestAnimationFrame(()=>id==='kinshipModal' ? kinCam.fit(true) : ptCam.fit(true));
+      if(document.body.classList.contains('ui-mobile')){
+        if(id==='kinshipModal' && kinIdA && kinIdB) requestAnimationFrame(()=>kinCam.fit());
+        else if(page==='graph') requestAnimationFrame(()=>ptCam.fit(true));
       }
+    }
+    if(window.ResizeObserver){
+      const kinResize=new ResizeObserver(()=>{
+        if(document.body.classList.contains('ui-mobile') && kinIdA && kinIdB && !document.getElementById('kinshipModal').classList.contains('hidden')) kinCam.fit();
+      });
+      kinResize.observe(document.getElementById('kinshipTreeSvg'));
     }
     document.querySelectorAll('[data-tree-page]').forEach(btn=>{
       btn.addEventListener('click',()=>{
@@ -14191,7 +14324,8 @@ function validFamilyPassword(value) {
           document.getElementById(kinIdA?'kinSearchB':'kinSearchA').focus();
           return;
         }
-        setTreePage(modal.id,btn.dataset.treePage);
+        const fold=modal.id==='kinshipModal' && kinIdA && kinIdB && modal.dataset.page===btn.dataset.treePage;
+        setTreePage(modal.id,fold?'folded':btn.dataset.treePage);
       });
     });
     // 10. Multi-Path Kinship / Relationship Graph Engine & Upward Kinship Tree
@@ -16416,8 +16550,8 @@ function validFamilyPassword(value) {
       });
 
       kinCam.setBounds({ minX, maxX, minY, maxY });
-      kinCam.fit(true);
-      requestAnimationFrame(() => kinCam.fit(true));
+      kinCam.fit();
+      requestAnimationFrame(() => kinCam.fit());
     }
 
     let kinDropdownOpen = false;
@@ -16631,6 +16765,10 @@ function validFamilyPassword(value) {
           </button>
         `).join('') || '<div class="p-2 text-center text-[var(--muted-foreground)]">لا توجد نتائج</div>';
         box.classList.remove('hidden');
+        if(document.body.classList.contains('ui-mobile')){
+          const first=box.querySelector('button,div');
+          if(first) first.scrollIntoView({block:'nearest'});
+        }
       });
       box.addEventListener('click', (e) => {
         const btn = e.target.closest(`[data-kin-pick-${which}]`);
@@ -16640,6 +16778,9 @@ function validFamilyPassword(value) {
         box.classList.add('hidden');
         inp.value = '';
         refreshKinshipUI();
+        if(document.body.classList.contains('ui-mobile') && (!kinIdA || !kinIdB)){
+          document.getElementById(kinIdA?'kinSearchB':'kinSearchA').scrollIntoView({block:'center'});
+        }
         if(kinIdA && kinIdB) setTreePage('kinshipModal','result');
       });
     }
@@ -19361,7 +19502,7 @@ function validFamilyPassword(value) {
     window.addEventListener('resize', () => {
       if(activeTab==='diagram' && !document.body.classList.contains('ui-mobile')) fitTreeToViewport();
       if (!document.getElementById('personalTreeModal').classList.contains('hidden')) ptCam.fit(true);
-      if (!document.getElementById('kinshipModal').classList.contains('hidden') && kinIdA && kinIdB) kinCam.fit(true);
+      if (!document.getElementById('kinshipModal').classList.contains('hidden') && kinIdA && kinIdB) kinCam.fit();
     });
 
 
@@ -20649,6 +20790,13 @@ function validFamilyPassword(value) {
     });
 
     // 3. Numbers & Records Board (لوحة الأرقام — Male Record Holders from Gen 8+, Combined Sons+Daughters, Category Selector Dropdown, Most & Least Frequent Names)
+    document.getElementById('statsNav').addEventListener('click',e=>{
+      const tab=e.target.closest('[data-stats]');
+      if(!tab) return;
+      for(const btn of document.querySelectorAll('#statsNav button')) btn.setAttribute('aria-pressed',String(btn===tab));
+      for(const panel of document.querySelectorAll('[data-stats-panel]')) panel.classList.toggle('hidden', panel.dataset.statsPanel!==tab.dataset.stats);
+      if(document.body.classList.contains('ui-mobile')) document.getElementById('statsNav').scrollIntoView({block:'start'});
+    });
     function renderInsightsView() {
       if (typeof canViewActiveTree === 'function' && !canViewActiveTree()) {
         ['insightsQuickBadges', 'insightsRecordsContainer', 'insightsTopMaleNames', 'insightsTopFemaleNames', 'insightsLeastMaleNames', 'insightsLeastFemaleNames', 'insightsGenBars', 'insightsCrossTreeList'].forEach(id => {
@@ -20710,15 +20858,16 @@ function validFamilyPassword(value) {
       const docMarData = collectDocumentedMarriagesData();
       const badgesEl = document.getElementById('insightsQuickBadges');
       if (badgesEl) {
-        badgesEl.innerHTML = `
-          <span class="px-3 py-1 rounded-xl bg-[var(--card)] border border-[var(--border)] font-bold">👨 ذكور: ${males.toLocaleString('ar-BH')}</span>
-          <span class="px-3 py-1 rounded-xl bg-[var(--card)] border border-[var(--border)] font-bold">👩 إناث: ${females.toLocaleString('ar-BH')}</span>
-          <button type="button" data-open-doc-marriages="1" class="px-3 py-1 rounded-xl bg-pink-600/10 hover:bg-pink-600/20 border border-pink-600/45 text-pink-900 font-extrabold inline-flex items-center gap-1.5 transition shadow-sm" title="انقر لعرض جميع الزيجات الموثقة الرجل بالمرأة وتصنيفها حسب الذكور أو الإناث">
-            <span>💍 الزيجات الموثقة: ${docMarData.totalPairs.toLocaleString('ar-BH')} زيجة</span>
-            <span class="px-1.5 py-0.5 rounded bg-pink-600 text-white text-xs">عرض ▾</span>
-          </button>
-          <span class="px-3 py-1 rounded-xl bg-[var(--card)] border border-emerald-700/40 text-emerald-800 font-bold">🌲 مرتبط بأشجار أخرى: ${xTreeCnt.toLocaleString('ar-BH')}</span>
-        `;
+        const deceased=people.filter(p=>p.s>0).length;
+        const stats=[
+          ['أفراد العائلة',people.length],['الأجيال',people.length?maxGen:0],
+          ['الأحياء',people.length-deceased],['المتوفون',deceased],
+          ['الذكور',males],['الإناث',females],
+          ['مرتبطون بأشجار أخرى',xTreeCnt]
+        ];
+        badgesEl.innerHTML=stats.map(([label,n])=>
+          `<div><b>${n.toLocaleString('ar-BH')}</b>${label}</div>`
+        ).join('')+`<button type="button" data-open-doc-marriages="1"><b>${docMarData.totalPairs.toLocaleString('ar-BH')}</b>الزيجات الموثّقة ‹</button>`;
       }
 
       // Build the 4 Male-Only Record Categories (Gen 8+ for Most Descendants, plus Combined Sons+Daughters, Most Sons, Most Daughters)
@@ -20907,7 +21056,7 @@ function validFamilyPassword(value) {
                 <span class="font-semibold">${b.total.toLocaleString('ar-BH')} فرد <span class="text-[var(--muted-foreground)]">(🟢 ${b.living.toLocaleString('ar-BH')} • 🕊️ ${b.deceased.toLocaleString('ar-BH')})</span></span>
               </div>
               <div class="w-full h-2.5 bg-[var(--background)] rounded-full overflow-hidden border border-[var(--border)]">
-                <div class="h-full rounded-full" style="width:${pct}%;background:${pal.fill === '#ffffff' ? '#64748b' : pal.fill};"></div>
+                <div class="h-full rounded-full" style="width:${pct}%;background:var(--lagoon)"></div>
               </div>
             </button>
           `);
@@ -23212,11 +23361,10 @@ function validFamilyPassword(value) {
     const ARABIC_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 
     let customFamilyEvents = [];
-    let calViewMode = 'month';
-    let calTypeFilter = 'all';
-    let calCurYear = new Date().getFullYear();
-    let calCurMonth = new Date().getMonth(); // 0-11
-    let calSelectedDayKey = `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}-${String(new Date().getDate()).padStart(2, '0')}`;
+    let calViewMode='upcoming';
+    let calTypeFilter='all';
+    let calRange='all';
+    let calSelectedDayKey=familyDateKey(new Date());
     let calNewEvPersonId = 0;
 
     function getUserPrefsObj(u) {
@@ -23851,16 +23999,16 @@ function validFamilyPassword(value) {
       }
 
       const delBtn = (ev.source === 'custom' && canDirectEdit())
-        ? `<button type="button" data-cal-del-ev="${escapeXml(ev.id)}" class="text-red-500 font-bold px-1.5 hover:underline" title="حذف المناسبة">🗑</button>`
+        ? `<button type="button" data-cal-del-ev="${escapeXml(ev.id)}" class="text-red-500 font-bold px-1.5 hover:underline" aria-label="حذف المناسبة" title="حذف المناسبة">🗑</button>`
         : '';
       return `
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2">
           <div class="min-w-0 space-y-0.5">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="px-2 py-0.5 rounded-full border font-bold ${meta.cls}">${meta.icon} ${meta.label}</span>
-              <strong class="truncate">${escapeXml(ev.title)}</strong>
+              <strong class="truncate eventTitle">${escapeXml(ev.title)}</strong>
               ${annivBadge}
-              <span class="text-[var(--muted-foreground)] font-semibold">${dateDetail}</span>
+              <span class="text-[var(--muted-foreground)] font-semibold" dir="auto">${dateDetail}</span>
             </div>
             ${ev.lineage ? `<div class="text-[var(--muted-foreground)] truncate">🌿 ${escapeXml(ev.lineage)}</div>` : ''}
             ${ev.note ? `<div class="text-[var(--muted-foreground)]">${escapeXml(ev.note)}</div>` : ''}
@@ -23877,6 +24025,13 @@ function validFamilyPassword(value) {
       if (typeof canViewActiveTree === 'function' && !canViewActiveTree()) return;
       cancelPendingCloseTransition('calendarModal');
       document.getElementById('calendarModal').classList.remove('hidden');
+      calViewMode='upcoming';
+      calTypeFilter='all';
+      calRange='all';
+      calSelectedDayKey=familyDateKey(new Date());
+      document.getElementById('calFilters').open=false;
+      document.getElementById('calAddEventForm').classList.add('hidden');
+      resetCalendarScroll();
       renderCalendarModal();
     }
 
@@ -23884,12 +24039,129 @@ function validFamilyPassword(value) {
       closeModalWithTransition('calendarModal');
     }
 
-    function syncSelectedCalendarDayToView() {
-      const selParts = String(calSelectedDayKey || '').split('-').map(Number);
-      const daysInMonth = new Date(calCurYear, calCurMonth + 1, 0).getDate();
-      const targetDay = (selParts.length === 3 && selParts[2] >= 1) ? Math.min(selParts[2], daysInMonth) : 1;
-      calSelectedDayKey = `${calCurYear}-${String(calCurMonth + 1).padStart(2, '0')}-${String(targetDay).padStart(2, '0')}`;
+    // Store civil dates in the existing Gregorian format. Use local noon for calendar arithmetic.
+    const hijriMonths=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+    const familyHijriFormat=(()=>{
+      for(const calendar of ['islamic-umalqura','islamic-civil','islamic']){
+        try{
+          const fmt=new Intl.DateTimeFormat('en',{calendar,numberingSystem:'latn',day:'numeric',month:'numeric',year:'numeric'});
+          if(fmt.resolvedOptions().calendar===calendar && fmt.formatToParts) return fmt;
+        }catch{}
+      }
+      return null;
+    })();
+    if(!familyHijriFormat) document.querySelector('[data-cal-view=hijri]').hidden=true;
+    const familyWeekday=new Intl.DateTimeFormat('ar',{weekday:'long'});
+    function familyDateKey(date){
+      return [date.getFullYear(),date.getMonth()+1,date.getDate()].map((n,i)=>String(n).padStart(i?2:4,'0')).join('-');
     }
+    function familyParts(date,hijri){
+      if(!hijri || !familyHijriFormat) return {day:date.getDate(),month:date.getMonth()+1,year:date.getFullYear()};
+      const parts={};
+      for(const {type,value} of familyHijriFormat.formatToParts(date)){
+        if(['day','month','year'].includes(type)) parts[type]=Number(value);
+      }
+      return parts;
+    }
+    function familyDateText(date,hijriOnly=false){
+      const g=familyParts(date,false);
+      const label=g.day+' '+ARABIC_MONTHS[g.month-1]+' '+g.year+' م';
+      if(!familyHijriFormat) return hijriOnly?'':label;
+      const h=familyParts(date,true);
+      return (hijriOnly?'':label+'  ·  ')+h.day+' '+hijriMonths[h.month-1]+' '+h.year+' هـ';
+    }
+    function shiftFamilyDate(date,days){
+      const next=new Date(date);
+      next.setDate(next.getDate()+days);
+      return next;
+    }
+    function familyMonthStart(date){
+      return shiftFamilyDate(date,1-familyParts(date,calViewMode==='hijri').day);
+    }
+    function moveFamilyMonth(step){
+      let date=new Date(calSelectedDayKey+'T12:00:00');
+      if(!step) date=new Date();
+      else{
+        const day=familyParts(date,calViewMode==='hijri').day;
+        let start=familyMonthStart(date);
+        for(let i=0;i<Math.abs(step);i++){
+          start=familyMonthStart(shiftFamilyDate(start,step>0?32:-1));
+        }
+        const end=familyMonthStart(shiftFamilyDate(start,32));
+        date=shiftFamilyDate(start,day-1);
+        if(date>=end) date=shiftFamilyDate(end,-1);
+      }
+      if(date.getFullYear()<100 || date.getFullYear()>9999) return;
+      calSelectedDayKey=familyDateKey(date);
+      renderCalendarModal();
+    }
+    function isMonthView(){ return calViewMode==='month'||calViewMode==='hijri'; }
+    function resetCalendarScroll(){
+      document.getElementById('calendarScroll').scrollTop=0;
+      document.querySelector('#calendarModal>div').scrollTop=0;
+    }
+    function updateHijriEquivalent(){
+      const value=document.getElementById('calEvDate').value;
+      const date=new Date(value+'T12:00:00');
+      document.getElementById('calHijriEquivalent').textContent=Number.isFinite(+date)?familyDateText(date,true):'';
+    }
+    document.getElementById('calEvDate').addEventListener('input',updateHijriEquivalent);
+    function renderFamilyMonth(events){
+      const hijri=calViewMode==='hijri';
+      const selected=new Date(calSelectedDayKey+'T12:00:00');
+      const start=familyMonthStart(selected);
+      const end=familyMonthStart(shiftFamilyDate(start,32));
+      const month=familyParts(start,hijri);
+      const today=familyDateKey(new Date());
+      document.getElementById('calMonthTitle').textContent=(hijri?hijriMonths:ARABIC_MONTHS)[month.month-1]+' '+month.year+(hijri?' هـ':' م');
+      let grid='<span></span>'.repeat(start.getDay());
+      let matches=[];
+      for(let d=start;d<end;d=shiftFamilyDate(d,1)){
+        const key=familyDateKey(d), active=key===calSelectedDayKey;
+        const g=familyParts(d,false),h=familyParts(d,true);
+        const daily=events.filter(ev=>doesCalendarEventOccurOn(ev,g.year,g.month,g.day));
+        if(active) matches=daily;
+        const label=familyDateText(d)+(daily.length?'، عدد المناسبات '+daily.length:'');
+        grid+=`<button type="button" data-cal-day="${key}" aria-label="${label}" title="${label}" aria-pressed="${active}" ${key===today?'aria-current="date"':''}>
+            <b>${hijri?h.day:g.day}</b>${familyHijriFormat?`<small>${hijri?g.day:h.day}</small>`:''}
+            ${daily.length?`<i>${daily.length}</i>`:''}</button>`;
+      }
+      document.getElementById('calMonthGrid').innerHTML=grid;
+      document.getElementById('calSelectedDayBox').innerHTML=`<strong>${familyWeekday.format(selected)} · ${familyDateText(selected)}</strong>`+
+        (matches.length?matches.map(ev=>renderCalEventCard(ev,selected.getFullYear())).join(''):'<p>لا توجد مناسبات مطابقة في هذا اليوم.</p>');
+    }
+    function familyCountdown(n){
+      return ['اليوم','غدًا','بعد يومين'][n] || 'بعد '+n+(n<11?' أيام':' يومًا');
+    }
+    function renderAgenda(events){
+      const base=new Date(), days=new Map();
+      let count=0;
+      for(const ev of events){
+        const occ=getNextCalendarOccurrence(ev,base);
+        if(!occ || (calRange!=='all' && occ.diffDays>Number(calRange))) continue;
+        if(!days.has(occ.diffDays)) days.set(occ.diffDays,{...occ,events:[]});
+        days.get(occ.diffDays).events.push(ev);
+        count++;
+      }
+      const options=[['all','كل المواعيد'],['30','خلال 30 يومًا'],['60','خلال 60 يومًا'],['365','خلال سنة']];
+      const groups=[...days.values()].sort((a,b)=>a.diffDays-b.diffDays);
+      document.getElementById('calUpcomingView').innerHTML=
+        `<div class="agendaHeading"><h3>المناسبات القادمة <span>${count}</span></h3>
+        <select id="agendaRange" aria-label="فترة عرض المناسبات">${options.map(([value,label])=>`<option value="${value}" ${calRange===value?'selected':''}>${label}</option>`).join('')}</select></div>`+
+        (groups.length?groups.map(day=>`<section class="agendaGroup">
+          <button type="button" data-cal-day="${familyDateKey(day.date)}" title="عرض اليوم في التقويم">
+          <span>${familyCountdown(day.diffDays)}</span>
+          <strong>${familyWeekday.format(day.date)}<small>${familyDateText(day.date)}</small></strong><b aria-hidden="true">‹</b></button>
+          ${day.events.map(ev=>renderCalEventCard(ev,day.year)).join('')}</section>`).join(''):
+          '<p class="emptyAgenda">لا توجد مناسبات قادمة تطابق الاختيارات الحالية.</p>');
+    }
+    document.getElementById('calUpcomingView').addEventListener('change',e=>{
+      if(e.target.id!=='agendaRange') return;
+      calRange=e.target.value;
+      renderCalendarModal();
+      document.getElementById('agendaRange').focus({preventScroll:true});
+    });
+
 
     function renderCalendarModal() {
       document.querySelectorAll('.cal-view-btn').forEach(btn => {
@@ -23906,63 +24178,18 @@ function validFamilyPassword(value) {
           ? 'cal-type-btn px-2 py-1 rounded-md font-bold bg-sky-700 text-white'
           : 'cal-type-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]';
       });
-      document.getElementById('calMonthView').classList.toggle('hidden', calViewMode !== 'month');
+      document.getElementById('calFilterName').textContent=document.querySelector('.cal-type-btn[aria-pressed=true]').textContent;
+      document.getElementById('familyToday').textContent=familyDateText(new Date());
+      document.getElementById('calMonthView').classList.toggle('hidden', !isMonthView());
       document.getElementById('calUpcomingView').classList.toggle('hidden', calViewMode !== 'upcoming');
       document.getElementById('calYearsView').classList.toggle('hidden', calViewMode !== 'years');
 
       const all = collectAllFamilyCalendarEvents().filter(ev => calTypeFilter === 'all' || ev.type === calTypeFilter);
 
-      if (calViewMode === 'month') {
-        document.getElementById('calMonthTitle').textContent = `${ARABIC_MONTHS[calCurMonth]} ${calCurYear}`;
-        const firstDay = new Date(calCurYear, calCurMonth, 1).getDay();
-        const daysInMonth = new Date(calCurYear, calCurMonth + 1, 0).getDate();
-        const today = new Date();
-        const cells = [];
-        for (let i = 0; i < firstDay; i++) cells.push('<div class="min-h-[58px] rounded-lg bg-[var(--background)]/40"></div>');
-        for (let d = 1; d <= daysInMonth; d++) {
-          const dayKey = `${calCurYear}-${String(calCurMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-          const evs = all.filter(ev => doesCalendarEventOccurOn(ev, calCurYear, calCurMonth + 1, d));
-          const isToday = today.getFullYear() === calCurYear && today.getMonth() === calCurMonth && today.getDate() === d;
-          const isSel = calSelectedDayKey === dayKey;
-          const icons = evs.slice(0, 3).map(ev => (CAL_TYPE_META[ev.type] || CAL_TYPE_META.event).icon).join('');
-          cells.push(`
-            <button type="button" data-cal-day="${dayKey}" class="min-h-[58px] rounded-lg border p-1.5 text-right flex flex-col justify-between ${isSel ? 'border-emerald-700 bg-emerald-700/15' : (isToday ? 'border-amber-600 bg-amber-500/15' : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]')}">
-              <span class="font-bold">${d}</span>
-              ${evs.length ? `<span class="text-xs leading-tight">${icons} <strong class="text-emerald-800">${evs.length}</strong></span>` : '<span></span>'}
-            </button>
-          `);
-        }
-        document.getElementById('calMonthGrid').innerHTML = cells.join('');
-        const selParts = String(calSelectedDayKey || '').split('-').map(Number);
-        const selY = selParts.length === 3 ? selParts[0] : calCurYear;
-        const selM = selParts.length === 3 ? selParts[1] : (calCurMonth + 1);
-        const selD = selParts.length === 3 ? selParts[2] : 1;
-        const selEvs = all.filter(ev => doesCalendarEventOccurOn(ev, selY, selM, selD));
-        document.getElementById('calSelectedDayBox').innerHTML = `
-          <div class="font-bold text-sm">📌 أحداث يوم ${selD} ${ARABIC_MONTHS[(selM || 1) - 1]} ${selY}</div>
-          ${selEvs.length ? selEvs.map(ev => renderCalEventCard(ev, selY)).join('') : '<div class="text-[var(--muted-foreground)] py-2">لا توجد أحداث مسجّلة في هذا اليوم.</div>'}
-        `;
-      } else if (calViewMode === 'upcoming') {
-        const now = new Date();
-        const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const upcoming = [];
-        for (const ev of all) {
-          const occ = getNextCalendarOccurrence(ev, base);
-          if (!occ) continue;
-          if (occ.diffDays >= 0 && occ.diffDays <= 60) upcoming.push({ ev, occ });
-        }
-        upcoming.sort((a, b) => a.occ.diffDays - b.occ.diffDays);
-        document.getElementById('calUpcomingView').innerHTML = upcoming.length
-          ? upcoming.map(({ ev, occ }) => {
-              const occLabel = `${occ.date.getDate()} ${ARABIC_MONTHS[occ.date.getMonth()]} ${occ.year}`;
-              return `
-                <div class="space-y-1">
-                  <div class="text-xs font-bold ${occ.diffDays === 0 ? 'text-amber-800' : 'text-emerald-800'}">${occ.diffDays === 0 ? '🎉 اليوم!' : `بعد ${occ.diffDays} يوم`} • ${occLabel}</div>
-                  ${renderCalEventCard(ev, occ.year)}
-                </div>
-              `;
-            }).join('')
-          : '<div class="text-[var(--muted-foreground)] bg-[var(--background)] border border-dashed border-[var(--border)] rounded-xl text-center py-6">لا توجد مناسبات أو ذكريات خلال الـ 60 يوماً القادمة. أضف تواريخ الميلاد أو الوفاة لأفراد العائلة أو أضف مناسبة جديدة.</div>';
+      if(isMonthView()){
+        renderFamilyMonth(all);
+      } else if(calViewMode==='upcoming'){
+        renderAgenda(all);
       } else {
         const dated = all.slice().sort((a, b) => (b.year || 0) - (a.year || 0) || (b.month || 0) - (a.month || 0) || (b.day || 0) - (a.day || 0));
         document.getElementById('calYearsView').innerHTML = dated.length
@@ -23979,6 +24206,11 @@ function validFamilyPassword(value) {
     document.getElementById('calToggleAddFormBtn').addEventListener('click', () => {
       if (!canProposeChanges()) { showToast('🔒 يجب تسجيل الدخول بحساب أحد أفراد العائلة لإضافة أو اقتراح مناسبة', true); return; }
       document.getElementById('calAddEventForm').classList.toggle('hidden');
+      if(!document.getElementById('calAddEventForm').classList.contains('hidden')){
+        if(isMonthView() && !document.getElementById('calEvTitle').value.trim()) document.getElementById('calEvDate').value=calSelectedDayKey;
+        updateHijriEquivalent();
+        document.getElementById('calEvTitle').focus();
+      }
     });
     document.getElementById('calCancelAddBtn').addEventListener('click', () => {
       document.getElementById('calAddEventForm').classList.add('hidden');
@@ -24047,11 +24279,20 @@ function validFamilyPassword(value) {
     });
     document.getElementById('calendarModal').addEventListener('click', (e) => {
       const vb = e.target.closest('[data-cal-view]');
-      if (vb) { calViewMode = vb.getAttribute('data-cal-view'); renderCalendarModal(); return; }
+      if (vb) { document.getElementById('calFilters').open=false; calViewMode = vb.getAttribute('data-cal-view'); renderCalendarModal(); resetCalendarScroll(); return; }
       const tb = e.target.closest('[data-cal-type]');
-      if (tb) { calTypeFilter = tb.getAttribute('data-cal-type'); renderCalendarModal(); return; }
+      if (tb) { calTypeFilter = tb.getAttribute('data-cal-type'); document.getElementById('calFilters').open=false; renderCalendarModal(); resetCalendarScroll(); return; }
       const db = e.target.closest('[data-cal-day]');
-      if (db) { calSelectedDayKey = db.getAttribute('data-cal-day'); renderCalendarModal(); return; }
+      if(db){
+        calSelectedDayKey=db.dataset.calDay;
+        const fromAgenda=calViewMode==='upcoming';
+        if(fromAgenda) calViewMode='month';
+        renderCalendarModal();
+        if(fromAgenda) resetCalendarScroll();
+        else document.getElementById('calSelectedDayBox').scrollIntoView({block:'nearest'});
+        document.querySelector('#calMonthGrid [aria-pressed=true]')?.focus({preventScroll:true});
+        return;
+      }
       const jp = e.target.closest('[data-cal-jump-person]');
       if (jp) {
         const pid = Number(jp.getAttribute('data-cal-jump-person'));
@@ -24068,58 +24309,60 @@ function validFamilyPassword(value) {
         showToast('تم حذف المناسبة من التقويم');
       }
     });
-    document.getElementById('calPrevYearBtn').addEventListener('click', () => {
-      calCurYear--; syncSelectedCalendarDayToView(); renderCalendarModal();
-    });
-    document.getElementById('calNextYearBtn').addEventListener('click', () => {
-      calCurYear++; syncSelectedCalendarDayToView(); renderCalendarModal();
-    });
-    document.getElementById('calPrevMonthBtn').addEventListener('click', () => {
-      calCurMonth--; if (calCurMonth < 0) { calCurMonth = 11; calCurYear--; } syncSelectedCalendarDayToView(); renderCalendarModal();
-    });
-    document.getElementById('calNextMonthBtn').addEventListener('click', () => {
-      calCurMonth++; if (calCurMonth > 11) { calCurMonth = 0; calCurYear++; } syncSelectedCalendarDayToView(); renderCalendarModal();
-    });
-    document.getElementById('calTodayBtn').addEventListener('click', () => {
-      const n = new Date();
-      calCurYear = n.getFullYear(); calCurMonth = n.getMonth();
-      calSelectedDayKey = `${calCurYear}-${String(calCurMonth + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
-      renderCalendarModal();
-    });
+    for(const [id,step] of Object.entries({calPrevYearBtn:-12,calNextYearBtn:12,calPrevMonthBtn:-1,calNextMonthBtn:1,calTodayBtn:0})){
+      document.getElementById(id).addEventListener('click',()=>moveFamilyMonth(step));
+    }
 
     // =========================================================================
-    // Dedicated Desktop & Mobile UI Mode Controller (Auto-Detect + Manual Switch)
-    // =========================================================================
-    const UI_MODE_KEY = 'al_mohammed_ui_mode_v1';
-    const UI_MODE_SESSION_KEY = 'al_mohammed_ui_mode_session_v2';
     let uiModeResizeTimer = null;
-
-    // Clear legacy sticky preference so every fresh visit on a phone opens mobile UI automatically
-    try { window.localStorage.removeItem(UI_MODE_KEY); } catch (e) {}
-
-    function getSavedUiModePref() {
-      try {
-        const v = window.sessionStorage.getItem(UI_MODE_SESSION_KEY);
-        if (v === 'mobile' || v === 'desktop' || v === 'auto') return v;
-      } catch (e) {}
-      return 'auto';
-    }
-
-    function setSavedUiModePref(mode) {
-      const m = (mode === 'mobile' || mode === 'desktop') ? mode : 'auto';
-      try {
-        if (m === 'auto') window.sessionStorage.removeItem(UI_MODE_SESSION_KEY);
-        else window.sessionStorage.setItem(UI_MODE_SESSION_KEY, m);
-      } catch (e) {}
-      applyResponsiveUiMode(true);
-    }
-
+    // Track a single editing session across the login and registration fields.
+    // Keep intentional pinch zoom, including zoom set before editing.
+    (()=>{
+      const gate=document.getElementById('treeAccessGate');
+      const viewport=document.querySelector('meta[name=viewport]');
+      const field='#gateGuestPanel :is(input,textarea,select)';
+      let editing=false, preserveZoom=false, timer;
+      function begin(e){
+        if(!e.target.matches(field) || !isMobilePhoneEnvironment()) return;
+        clearTimeout(timer);
+        if(!editing) preserveZoom=(window.visualViewport?.scale || 1)>1.01;
+        editing=true;
+      }
+      gate.addEventListener('pointerdown',begin);
+      gate.addEventListener('focusin',begin);
+      document.addEventListener('touchstart',e=>{
+        if(editing && e.touches.length>1) preserveZoom=true;
+      },{passive:true});
+      function finish(){
+        if(!editing) return;
+        clearTimeout(timer);
+        timer=setTimeout(()=>{
+          if(document.activeElement?.matches(field)) return;
+          editing=false;
+          if(preserveZoom) return;
+          if(viewport && window.visualViewport?.scale>1.01){
+            const original=viewport.content;
+            // Chromium reapplies the page scale only if initial-scale actually changes.
+            // Restore the exact value next, without restricting pinch zoom.
+            viewport.content=original.replace(/initial-scale=[0-9.]+/,'initial-scale=1.0001');
+            setTimeout(()=>{viewport.content=original;},300);
+          }
+          window.scrollTo(0,0);
+          syncMobileFixedBarsGeometry();
+        },300);
+      }
+      gate.addEventListener('focusout',finish);
+      gate.addEventListener('submit',()=>{
+        if(document.activeElement?.matches(field)) document.activeElement.blur();
+        finish();
+      },true);
+    })();
     function isMobilePhoneEnvironment() {
       try {
         if (navigator.userAgentData && navigator.userAgentData.mobile === true) return true;
       } catch (e) {}
       const ua = String(navigator.userAgent || '');
-      if (/Android.*Mobile|iPhone|iPod|IEMobile|Opera Mini|BlackBerry|WebOS|Mobile Safari|CriOS|FxiOS|EdgiOS|SamsungBrowser.*Mobile|WhatsApp|FBAN|FBAV|Instagram/i.test(ua)) {
+      if (/Android.*Mobile|iPhone|iPod|IEMobile|Opera Mini|BlackBerry|WebOS|Mobile Safari|CriOS|FxiOS|EdgiOS|SamsungBrowser.*Mobile/i.test(ua)) {
         return true;
       }
       const hasTouch = (navigator.maxTouchPoints || 0) > 0 || ('ontouchstart' in window);
@@ -24128,18 +24371,10 @@ function validFamilyPassword(value) {
       if (hasTouch && (coarse || minScreenSide <= 540) && minScreenSide <= 600) {
         return true;
       }
-      const vpW = Math.min(window.innerWidth || 9999, window.visualViewport?.width || 9999);
-      if (vpW <= 820) return true;
-      const vpH = Math.min(window.innerHeight || 9999, window.visualViewport?.height || 9999);
-      if (hasTouch && coarse && vpH <= 520 && (window.innerWidth || 9999) <= 1024) {
-        return true;
-      }
-      return false;
+      return window.matchMedia('(max-width:820px)').matches;
     }
 
     function getEffectiveUiMode() {
-      const pref = getSavedUiModePref();
-      if (pref === 'mobile' || pref === 'desktop') return pref;
       return isMobilePhoneEnvironment() ? 'mobile' : 'desktop';
     }
 
@@ -24217,7 +24452,6 @@ function validFamilyPassword(value) {
 
     function applyResponsiveUiMode(fitAfter = false) {
       const mode = getEffectiveUiMode();
-      const pref = getSavedUiModePref();
       const wasMobile = document.body.classList.contains('ui-mobile');
       document.body.classList.toggle('ui-mobile', mode === 'mobile');
       document.body.classList.toggle('ui-desktop', mode === 'desktop');
@@ -24240,12 +24474,6 @@ function validFamilyPassword(value) {
         document.body.classList.remove('mob-filters-open');
         const ms = document.getElementById('mobileMoreSheet');
         if (ms) ms.classList.add('hidden');
-      }
-      const dToggle = document.getElementById('toggleUiModeBtn');
-      if (dToggle) dToggle.textContent = '📱 واجهة الهاتف';
-      const autoBtn = document.getElementById('mobSwitchAutoBtn');
-      if (autoBtn) {
-        autoBtn.textContent = pref === 'auto' ? '🔄 تلقائي (مفعّل)' : '🔄 تلقائي حسب الشاشة';
       }
       syncMobileHeaderAndBadges();
       if (mode === 'mobile') {
@@ -24275,31 +24503,15 @@ function validFamilyPassword(value) {
       if (ms) ms.classList.add('hidden');
     }
 
-    document.getElementById('toggleUiModeBtn').addEventListener('click', () => {
-      setSavedUiModePref('mobile');
-      showToast('📱 تم التبديل إلى واجهة الهواتف المحمولة');
-    });
-    document.getElementById('mobSwitchDesktopBtn').addEventListener('click', () => {
-      closeMobileMoreSheet();
-      setSavedUiModePref('desktop');
-      showToast('💻 تم التبديل إلى واجهة الحاسوب');
-    });
-    document.getElementById('mobSwitchAutoBtn').addEventListener('click', () => {
-      closeMobileMoreSheet();
-      setSavedUiModePref('auto');
-      showToast('🔄 تم تفعيل التبديل التلقائي حسب حجم الشاشة');
-    });
     window.addEventListener('resize', () => {
       clearTimeout(uiModeResizeTimer);
       uiModeResizeTimer = setTimeout(() => {
-        if (getSavedUiModePref() === 'auto') applyResponsiveUiMode(true);
-        else syncMobileFixedBarsGeometry();
+        applyResponsiveUiMode(true);
       }, 140);
     });
     window.addEventListener('orientationchange', () => {
       setTimeout(() => {
-        if (getSavedUiModePref() === 'auto') applyResponsiveUiMode(true);
-        syncMobileFixedBarsGeometry();
+        applyResponsiveUiMode(true);
       }, 180);
     });
     if (window.visualViewport) {
