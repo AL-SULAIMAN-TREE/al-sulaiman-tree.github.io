@@ -364,16 +364,12 @@
       max-width: 100% !important;
     }
     /* Scrollable single-row tab bars & action strips (never overflow modal width) */
-    body.ui-mobile #kinModeToolbar,
-    body.ui-mobile #personalTreeModal > div > div:first-child > div:last-child,
     body.ui-mobile #settingsModal > div > div:nth-child(2),
     body.ui-mobile #treesManagerModal > div > div:nth-child(2),
     body.ui-mobile #authAdminTabsBar,
     body.ui-mobile #documentedMarriagesModal #docMarTabMalesBtn {
       max-width: 100% !important;
     }
-    body.ui-mobile #kinModeToolbar,
-    body.ui-mobile #personalTreeModal > div > div:first-child > div:last-child,
     body.ui-mobile #settingsModal > div > div:nth-child(2),
     body.ui-mobile #treesManagerModal > div > div:nth-child(2),
     body.ui-mobile #authAdminTabsBar {
@@ -385,15 +381,11 @@
       width: 100% !important;
       gap: 4px !important;
     }
-    body.ui-mobile #kinModeToolbar::-webkit-scrollbar,
-    body.ui-mobile #personalTreeModal > div > div:first-child > div:last-child::-webkit-scrollbar,
     body.ui-mobile #settingsModal > div > div:nth-child(2)::-webkit-scrollbar,
     body.ui-mobile #treesManagerModal > div > div:nth-child(2)::-webkit-scrollbar,
     body.ui-mobile #authAdminTabsBar::-webkit-scrollbar {
       display: none;
     }
-    body.ui-mobile #kinModeToolbar > button,
-    body.ui-mobile #personalTreeModal > div > div:first-child > div:last-child > button,
     body.ui-mobile #settingsModal .settings-tab-btn,
     body.ui-mobile #treesManagerModal > div > div:nth-child(2) > button,
     body.ui-mobile #authAdminTabsBar > button {
@@ -414,19 +406,6 @@
       white-space: normal !important;
       text-align: center !important;
       font-size: 11.5px !important;
-      padding: 6px 8px !important;
-    }
-    /* Kinship Modal mobile layout: compact scrollable controls + spacious SVG canvas */
-    body.ui-mobile #kinshipModal > div > div:nth-child(2) {
-      padding: 8px !important;
-      max-height: 44dvh !important;
-      overflow-y: auto !important;
-      overflow-x: hidden !important;
-      -webkit-overflow-scrolling: touch;
-      gap: 6px !important;
-    }
-    body.ui-mobile #kinSearchA,
-    body.ui-mobile #kinSearchB {
       padding: 6px 8px !important;
     }
     body.ui-mobile #kinResultsA,
@@ -451,22 +430,6 @@
       padding: 8px !important;
       overflow-x: hidden !important;
     }
-    body.ui-mobile #kinToggleHideUnselectedBtn,
-    body.ui-mobile #kinOpenSettingsBtn,
-    body.ui-mobile #backKinshipBtn,
-    body.ui-mobile #closeKinshipBtn {
-      font-size: 11.5px !important;
-      padding: 5px 8px !important;
-    }
-    /* Personal Tree modal compact hint & panels on phone */
-    body.ui-mobile #personalTreeCutoffHint {
-      font-size: 11px !important;
-      line-height: 1.3 !important;
-    }
-    body.ui-mobile #personalTreeModal #ptLinksPanel {
-      padding: 8px !important;
-      max-height: 42dvh !important;
-    }
     body.ui-mobile #ptEditLayoutBar,
     body.ui-mobile #editLayoutBar {
       max-width: calc(100% - 12px) !important;
@@ -488,22 +451,7 @@
     #searchResults { min-width: 100%; width: max(100%, 420px); max-width: 94vw; }
     #mobileSearchInput { font-size: 16px; padding: 8px 12px 8px 36px; }
     body.ui-mobile #mobileSearchResults { max-height: 60vh; }
-    /* Compact single-row desktop toolbar to maximize tree height on laptops */
-    #secondaryToolbar { gap: 3px !important; }
-    #secondaryToolbar > button,
-    #secondaryToolbar > .relative > button,
-    #secondaryToolbar > select,
-    #secondaryToolbar #myAccountQuickBar > button,
-    #secondaryToolbar #notesToolbarGroup > button {
-      padding: 3px 5px !important;
-      font-size: 12px !important;
-    }
-    #secondaryToolbar > .inline-flex > button {
-      padding: 3px 5px !important;
-    }
-    #desktopHeader .admin-only-el#openProposalsNavBtn { gap: 3px; }
     #mobileTreeSwitcher { max-width: 130px !important; }
-    #authorizedTreeSwitcher { max-width: 128px !important; }
     /* Enlarged Personal Profile Photo */
     #detailPhotoPreviewBox { width: 152px; height: 152px; }
     #modalPhotoPreviewBox { width: 112px; height: 112px; }
@@ -1007,10 +955,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #gateGuestPanel button[type=submit]:hover{background:#14725d}
 #gateLoginForm>*+*,#gateRegisterForm>*+*{margin-top:12px}
 #desktopHeader,#mobileTopHeader{box-shadow:0 3px 14px #16362912;border-color:var(--rim);border-top:3px solid #be974d}
-#desktopHeader{padding:9px 16px}
-#activeTreeTitle{font-size:17px;line-height:1.5}
-#secondaryToolbar{gap:6px;margin-top:8px;padding-top:7px;border-top:1px solid var(--rim)}
-#desktopHeader button,#desktopHeader select{min-height:33px;border-radius:10px}
 #desktopHeader button:hover,#mobileBottomNavGrid button:hover{box-shadow:inset 0 0 0 1px var(--primary)}
 #searchInput,#mobileSearchInput{border:1px solid var(--rim);border-radius:14px;background:var(--muted);min-height:39px;padding-inline:14px 36px}
 :is(#viewMenuPanel,#fileMenuPanel,#searchResults,#mobileSearchResults){border-radius:15px;box-shadow:var(--shade);max-height:55dvh;overflow:auto}
@@ -1022,10 +966,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #zoomInBtn,#zoomOutBtn{font-size:19px}
 #mobileBottomNav{padding:6px 5px max(6px,env(safe-area-inset-bottom));box-shadow:0 -5px 18px #16362910}
 #mobileTopHeader{padding-top:max(8px,env(safe-area-inset-top))}
-#mobileTopHeader button,#mobileSearchInput,body.ui-mobile #diagramView div:has(>#zoomInBtn)>button{min-height:44px}
+#mobileTopHeader button,#mobileSearchInput{min-height:44px}
 #mobileSearchInput{font-size:16px!important}
-body.ui-mobile #diagramView>div:has(#toggleLegendBtn){max-width:min(245px,calc(100% - 88px))}
-body.ui-mobile #diagramView>div:has(#toggleLegendBtn)>div{max-height:40dvh;overflow:auto}
 @media(max-width:740px){
 #treeAccessGate>div>div:first-child{padding:16px;gap:8px}
 #treeAccessGate>div>div:nth-child(2){padding:12px 12px 0}
@@ -1035,28 +977,23 @@ body.ui-mobile #diagramView>div:has(#toggleLegendBtn)>div{max-height:40dvh;overf
 #gateRegisterForm .grid{grid-template-columns:minmax(0,1fr)}
 #gateGuestPanel input::placeholder{font-size:12px}
 }
-.familyOrchard{grid-column:1;grid-row:2;width:100%;height:auto;align-self:end}
-#gateGuestPanel>.familyOrchard{padding:0;border:none;background:none}
 #gateGuestPanel>div:last-child{grid-column:2;grid-row:1/3}
 #gateGuestPanel{grid-template-rows:auto 1fr}
 #treeAccessGate h2{text-wrap:balance}
 #mobileStatTotal{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:740px){
 #gateGuestPanel>div:last-child{grid-column:auto;grid-row:auto}
-.familyOrchard{display:none}
 #treeAccessGate>div>div:first-child>div{gap:8px}
 #treeAccessGate h2{font-size:16px;line-height:1.6}
 }
-.familyOrchard{align-self:center;max-height:235px}
 #mobileTopHeader #mobileClearSearchBtn{min-width:38px}
 #mobileTopHeader #mobileSearchResults{max-height:min(48dvh,360px)}
-@media(max-height:480px){body.ui-mobile #diagramView div:has(>#zoomInBtn){flex-direction:row}body.ui-mobile #diagramView>div:has(#toggleLegendBtn){max-width:calc(100% - 245px)}}
 </style><style>
 .family-suspended body{visibility:hidden!important}
 .phGuide{display:none!important}
 #familySessionMessage[hidden],#familyWarning[hidden]{display:none!important}
 #familySessionMessage:not([hidden]){grid-column:1/-1;border-inline-start:4px solid #bc904d;background:var(--muted);color:var(--foreground);font-size:15px;padding:12px;margin:0}
-@media(min-width:741px){#gateGuestPanel:has(#familySessionMessage:not([hidden]))>div:last-child{grid-row:2/4}#gateGuestPanel:has(#familySessionMessage:not([hidden]))>.familyOrchard{grid-row:3}}
+@media(min-width:741px){#gateGuestPanel:has(#familySessionMessage:not([hidden]))>div:last-child{grid-row:2/4}}
 #familyWarning{position:fixed;z-index:2147483646;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94vw,480px);display:flex;align-items:center;gap:12px;background:#103e35;color:white;border:1px solid #cfa76a;box-shadow:0 10px 35px #10221950;padding:12px 16px;font-size:15px;border-radius:18px;line-height:1.6}
 #familyWarning button{margin-inline-start:auto;flex:none;color:#103e35;background:#ffdf9e;padding:10px 12px;border-radius:12px;font-weight:700;min-height:48px}
 body.ui-mobile #familyWarning{bottom:calc(var(--mob-bottom-h) + 8px)}
@@ -1079,7 +1016,6 @@ body.ui-mobile #mobileTreeSwitcher{min-height:50px;max-width:33%!important;color
 body.ui-mobile #mobileSearchResults{color:var(--foreground);position:fixed;top:calc(var(--mob-top-h) - 8px);right:10px;left:10px;max-height:min(48dvh,380px);overscroll-behavior:contain}
 #mobileSearchResults button{min-height:60px;padding:12px 16px}
 body.ui-mobile #mobileBottomNav{padding:8px max(7px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left))!important;border:0;box-shadow:0 -4px 19px #18312818}
-#mobileBottomNav #mobileBottomNavGrid{gap:3px}
 body.ui-mobile #mobileMoreSheet{background:#041e1bb0}
 body.ui-mobile #mobileMoreSheet>div{border-radius:26px 26px 0 0;border:0;max-height:88dvh!important;overflow:hidden}
 #mobileMoreSheet>div>div:first-child{background:var(--forest);color:white;padding:12px 18px}
@@ -1089,25 +1025,13 @@ body.ui-mobile #mobileMoreSheet>div{border-radius:26px 26px 0 0;border:0;max-hei
 #mobileMoreSheet .grid{gap:10px}
 #mobileMoreSheet .grid button{min-height:62px!important;font-size:15px!important;line-height:1.55;padding:10px 6px;border-radius:16px;box-shadow:0 2px 4px #18312809}
 #mobileMoreSheet .space-y-2>div:first-child{font-size:15px;margin-bottom:10px}
-body.ui-mobile #diagramView>div:has(>#zoomInBtn),body.ui-mobile #diagramView>div:has(#zoomInBtn){left:max(10px,env(safe-area-inset-left));bottom:12px}
-body.ui-mobile #diagramView div:has(>#zoomInBtn){display:flex;flex-direction:row;align-items:center;background:var(--card);border:1px solid var(--rim);padding:4px;box-shadow:var(--dock);border-radius:20px;gap:2px}
-body.ui-mobile #diagramView div:has(>#zoomInBtn)>button{min-width:51px;min-height:53px;padding:0 5px;border:0;border-radius:16px;font-size:15px;font-weight:bold}
-body.ui-mobile #diagramView div:has(>#zoomInBtn)>:is(#zoomInBtn,#zoomOutBtn){font-size:29px;background:var(--muted)}
-body.ui-mobile #diagramView>div:has(#toggleLegendBtn){bottom:12px;right:max(10px,env(safe-area-inset-right));max-width:calc(100% - 20px)}
-body.ui-mobile #diagramView>div:has(#toggleLegendBtn)>div{padding:4px;border-radius:20px;box-shadow:var(--dock);max-height:calc(100% - 14px);overflow:visible}
-body.ui-mobile #toggleLegendBtn{width:53px;min-height:53px;justify-content:center;color:var(--primary)}
-body.ui-mobile #toggleLegendBtn .phGuide{display:block!important}
-body.ui-mobile #toggleLegendBtn span:not(.phGuide){display:none}
-body.ui-mobile #legendBody{position:absolute;bottom:69px;right:0;width:min(340px,calc(100vw - 24px));padding:14px;background:var(--card);border:1px solid var(--rim);border-radius:18px;overflow:auto;max-height:calc(100dvh - var(--mob-top-h) - var(--mob-bottom-h) - 98px);box-shadow:var(--dock)}
-body.ui-mobile #legendBody:before{content:'دليل الأوراق والرموز';display:block;font-size:16px;font-weight:700;margin-bottom:10px}
 body.ui-mobile #mainTreeFilterBar{border-radius:18px;box-shadow:var(--dock);padding:12px;gap:10px;background:var(--card);max-height:calc(100% - 18px)}
 body.ui-mobile #mainTreeFilterBar>div{flex-wrap:wrap;max-width:100%;gap:5px}
-body.ui-mobile #mainTreeFilterBar button{min-height:48px;min-width:53px;font-size:15px;padding:6px 10px}
 body.ui-mobile #diagramView :is(#mainCanvasBackBtn,#floatingNotesBtn){min-height:48px;font-size:14px;padding:8px 13px;border-radius:15px;background:var(--card);color:var(--foreground);box-shadow:var(--dock)}
 body.ui-mobile #editLayoutBar,body.ui-mobile #ptEditLayoutBar{max-height:48dvh;overflow:auto;flex-wrap:wrap}
 body.ui-mobile :is(#detailDrawer,#mobileMoreSheet,#mainWorkspaceWrap,#treeAccessGate,[id$="Modal"]) button:not([hidden]):not(.hidden){min-height:var(--tap-h,56px)!important;min-width:var(--tap-w,52px)!important;line-height:1.4;overflow-wrap:break-word}
-body.ui-mobile :is(#detailDrawer,#mainWorkspaceWrap,#mobileMoreSheet,[id$="Modal"]) :is(button,label):not(.hidden){font-size:var(--tap-text,17px)!important}
-body.ui-mobile :is(#detailDrawer,#mainWorkspaceWrap,[id$="Modal"]) :is(input:not([type=radio],[type=checkbox],[type=range],[type=hidden]),select,textarea){min-height:48px!important;font-size:16px!important}
+body.ui-mobile :is(#detailDrawer,#mainWorkspaceWrap,#mobileMoreSheet,[id$="Modal"]) :is(button,label):not(.hidden){font-size:var(--tap-text,20px)!important}
+body.ui-mobile :is(#detailDrawer,#mainWorkspaceWrap,[id$="Modal"]) :is(input:not([type=radio],[type=checkbox],[type=range],[type=hidden]),select,textarea){min-height:55px!important;font-size:19px!important}
 body.ui-mobile :is(input[type=radio],input[type=checkbox]){width:22px;height:22px;flex-shrink:0;accent-color:var(--primary)}
 body.ui-mobile :is(#detailDrawer,[id$="Modal"]) .flex:has(>button+button):not(.flex-col){flex-wrap:wrap}
 body.ui-mobile :is(#detailDrawer,[id$="Modal"]) :is(.text-xs,.text-sm){font-size:14px;line-height:1.55}
@@ -1121,7 +1045,6 @@ body.ui-mobile #treeAccessGate h2{font-size:19px;line-height:1.55}
 body.ui-mobile #treeAccessGate>div>div:nth-child(2){padding:14px 14px 0}
 body.ui-mobile #gateGuestPanel{padding:14px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:16px}
 body.ui-mobile #gateGuestPanel>*{grid-column:auto;grid-row:auto}
-body.ui-mobile #gateGuestPanel>.familyOrchard{display:none}
 body.ui-mobile #gateGuestPanel>#gateLoginForm,body.ui-mobile #gateGuestPanel>div:last-child{background:none;border:none;padding:0 3px 5px;box-shadow:none}
 body.ui-mobile #gateGuestPanel label{font-size:15px}
 body.ui-mobile #gateGuestPanel :is(input,select,button[type=submit]){min-height:53px!important;font-size:16px!important;border-radius:15px}
@@ -1131,7 +1054,6 @@ body.ui-mobile #gateRegisterForm .grid{grid-template-columns:minmax(0,1fr)}
 @media(max-width:360px){
 body.ui-mobile #mobileTopHeader{padding-inline:8px}
 #mobileTopHeader #mobileActiveTreeTitle{font-size:15px}
-body.ui-mobile #diagramView div:has(>#zoomInBtn)>button{min-width:47px;padding-inline:3px;font-size:14px}
 }
 @media(orientation:landscape) and (max-height:540px){
 body.ui-mobile #mobileTopHeader{display:flex;gap:12px;align-items:center;padding-block:5px}
@@ -1151,11 +1073,8 @@ body.ui-mobile #calMonthView #calMonthTitle{font-size:18px}
 body.ui-mobile #calMonthView #calTodayBtn{flex:none;padding-inline:20px}
 body.ui-mobile #calMonthView .grid-cols-7{gap:2px;font-size:12px}
 body.ui-mobile #calendarModal #calMonthGrid button[data-cal-day]{padding:4px 2px;min-width:0!important;align-items:center;min-height:52px!important}
-body.ui-mobile :is(#settingsModal,#personModal,#authModal,#treesManagerModal,#personalTreeModal,#documentedMarriagesModal,#kinshipModal)>div{overflow-y:auto!important;overscroll-behavior:contain}
-body.ui-mobile :is(#kinshipModal,#personalTreeModal)>div>div.flex-1{min-height:245px}
+body.ui-mobile :is(#settingsModal,#personModal,#authModal,#treesManagerModal,#documentedMarriagesModal)>div{overflow-y:auto!important;overscroll-behavior:contain}
 body.ui-mobile :is(#settingsModal,#personModal,#authModal,#treesManagerModal,#documentedMarriagesModal)>div>.flex-1{min-height:min(300px,50dvh)}
-body.ui-mobile #settingsModal div:has(>.settings-tab-btn){overflow-x:auto;flex-wrap:nowrap!important;padding:8px}
-body.ui-mobile #settingsModal .settings-tab-btn{flex:none;white-space:nowrap}
 body.ui-mobile #detailDrawer>div:first-child{padding:7px 12px;background:var(--muted)}
 body.ui-mobile #detailDrawer #closeDetailBtn{border-radius:12px;background:var(--forest);color:#fff}
 body.ui-mobile #detailDrawer :is(button,select,input){border-radius:12px}
@@ -1168,27 +1087,16 @@ body.ui-mobile #calMonthView .grid-cols-7{font-size:11px}
 #phoneRead{display:none}
 body.ui-mobile #phoneRead{display:flex;align-items:center;justify-content:center;gap:6px;min-width:82px;min-height:48px;padding:6px 11px;border-radius:15px;box-shadow:var(--dock);color:white;background:var(--forest);font-size:15px}
 body.ui-mobile #phoneRead .phIcon{width:21px}
-body.ui-mobile #diagramView>div:has(>#phoneRead){left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));flex-wrap:wrap;pointer-events:none}
-body.ui-mobile #diagramView>div:has(>#phoneRead)>button{pointer-events:auto}
 body.ui-mobile #phoneRead{margin-inline-start:auto}
-body.ui-mobile #kinshipModal #kinModeToolbar{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:4px}
-body.ui-mobile #kinshipModal #kinModeToolbar button{white-space:normal!important;padding:4px!important;font-size:14px!important}
-body.ui-mobile #kinshipModal>div>div:first-child>div:last-child{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}
-body.ui-mobile #kinshipModal #kinModeToolbar{grid-column:1/-1}
-body.ui-mobile #kinshipModal>div>div:first-child>div:last-child>button{white-space:normal;padding-inline:3px}
 body.ui-mobile #mainWorkspaceWrap #diagramView #mainTreeFilterBar{z-index:30}
 body.ui-mobile #detailDrawer>div:first-child>div:first-child{flex:1}
 body.ui-mobile #detailDrawer #detailName{white-space:normal;line-height:1.4}
 body.ui-mobile #detailDrawer #detailGenBadge{min-width:fit-content}
-body.ui-mobile #diagramView>div:has(>#phoneRead){top:9px}
 body.ui-mobile #mobileTopHeader #mobileStatTotal{max-width:100%}
 @media(orientation:landscape) and (max-height:540px){
 body.ui-mobile:not(.tree-access-locked) #mobileTopHeader:not(.hidden){display:flex!important}
-body.ui-mobile #diagramView>div:has(>#phoneRead){top:5px}
-body.ui-mobile #diagramView>div:has(#zoomInBtn),body.ui-mobile #diagramView>div:has(#toggleLegendBtn){bottom:6px}
 }
 body.ui-mobile #toastNotice{bottom:calc(var(--mob-bottom-h) + 87px)!important;pointer-events:none;width:max-content;max-width:88vw;font-size:14px;text-align:center;line-height:1.55}
-body.ui-mobile #mainWorkspaceWrap #diagramView #mainTreeFilterBar>div:has(#mainVitalAllBtn){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
 body.ui-mobile #mainTreeFilterBar button:not(.hidden){padding-inline:6px}
 body.ui-mobile #mobileBottomNavGrid button:focus-visible{outline-offset:-3px}
 @media(prefers-reduced-motion:reduce){body.ui-mobile button{transition:none}}
@@ -1211,7 +1119,7 @@ html body #treeAccessGate #accessPolicy:nth-child(2)>div{background:none!importa
 html body #treeAccessGate #gateGuestPanel,html body #treeAccessGate #gateNoAccessPanel{
  border-radius:28px;background:var(--card);padding:clamp(16px,5vw,30px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:18px;border:0
 }
-html body #treeAccessGate #gateGuestPanel>[hidden],html body #treeAccessGate #gateGuestPanel .familyOrchard{display:none!important}
+html body #treeAccessGate #gateGuestPanel>[hidden]{display:none!important}
 html body #treeAccessGate #gateGuestPanel>div#accessTabs{
  display:grid!important;grid-column:1;grid-row:auto;grid-template-columns:1fr 1fr;background:#e3eeec;border:0;padding:5px;gap:4px;border-radius:19px
 }
@@ -1235,7 +1143,7 @@ body.ui-mobile #mobileTopHeader #mobileStatTotal{color:var(--jade);font-size:15p
 body.ui-mobile #mobileTopHeader :is(#mobAuthBtn,#mobToggleFiltersBtn){width:56px;height:56px;border-radius:17px}
 body.ui-mobile #mobileTopHeader .phIcon{width:31px;height:31px}
 body.ui-mobile #mobileTopHeader input+.phIcon{width:25px}
-body.ui-mobile #mobileSearchInput{font-size:17px!important;min-height:54px;padding-right:48px}
+body.ui-mobile #mobileSearchInput{font-size:19px!important;min-height:54px;padding-right:48px}
 body.ui-mobile #mobileTopHeader>div:first-child>div:first-child>div:first-child{background:none;border:0;width:35px}
 body.ui-mobile #mobileTopHeader>div:first-child>div:first-child>div:first-child svg{width:35px;height:35px}
 body.ui-mobile #mobileBottomNav{
@@ -1259,60 +1167,36 @@ body.ui-mobile #largeDockChoice{display:flex;align-items:center;justify-content:
 #largeDockChoice[aria-checked=true] i{background:#08736b;justify-content:flex-end}
 @media(orientation:portrait){
 body.wide-dock #mobileBottomNav #mobileBottomNavGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-body.wide-dock #mobileBottomNav #mobileBottomNavGrid>button{grid-column:span 2;flex-direction:row;min-height:68px;font-size:clamp(17px,4.7vw,20px);gap:6px;background:#ffffff0d}
+body.wide-dock #mobileBottomNav #mobileBottomNavGrid>button{grid-column:span 2;flex-direction:row;min-height:73px;font-size:clamp(21px,5.9vw,25px);gap:6px;background:#ffffff18}
 body.wide-dock #mobileBottomNav #mobileBottomNavGrid>button[aria-current=page]{background:var(--jade)}
 body.wide-dock #mobileBottomNavGrid>button:nth-child(n+4){grid-column:span 3!important}
-body.wide-dock #mobileBottomNavGrid>button .phIcon{width:32px;height:32px}
+body.wide-dock #mobileBottomNavGrid>button .phIcon{width:35px;height:35px}
 }
-@media(max-width:355px){
+@media(max-width:375px){
 body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:17px}
 #mobileBottomNav #mobileBottomNavGrid>button{font-size:15.5px;min-height:80px}
-body.wide-dock #mobileBottomNavGrid>button:nth-child(-n+3){flex-direction:column!important;gap:2px!important}
+body.wide-dock #mobileBottomNavGrid>button:nth-child(-n+3){flex-direction:column!important;gap:0px!important}
 }
 @media(orientation:landscape){
 #mobileBottomNav #mobileBottomNavGrid>button{flex-direction:row;min-height:59px;font-size:18px;gap:8px}
 #mobileBottomNavGrid button svg.phIcon{width:32px;height:32px}
 }
 @media(orientation:landscape) and (max-width:590px){#mobileBottomNav #mobileBottomNavGrid>button{font-size:16px;gap:3px}#mobileBottomNavGrid button svg.phIcon{width:25px}}
-/* One stable touch strip independent of the SVG zoom. */
-body.ui-mobile #diagramView #touchZoom{left:max(8px,env(safe-area-inset-left));bottom:10px;right:calc(max(8px,env(safe-area-inset-right)) + 76px);max-width:375px}
-body.ui-mobile #diagramView #touchZoom>div{display:grid;grid-template-columns:1.22fr 1fr 1.22fr 1fr;gap:4px;width:100%;padding:4px;border-radius:22px;box-shadow:0 4px 16px #102e4029;background:var(--card);border-color:var(--panel-edge)}
-body.ui-mobile #diagramView #touchZoom>div>button:not(.hidden){min-width:0!important;min-height:61px!important;font-size:18px!important;font-weight:800;border-radius:17px;padding:0;line-height:1;background:var(--muted);color:var(--foreground);border:0}
-body.ui-mobile #diagramView #touchZoom>div>button:is(#zoomInBtn,#zoomOutBtn):not(.hidden){background:var(--midnight);font-size:35px!important;color:white}
-body.ui-mobile #diagramView #touchZoom>div>#canopyDensity[aria-pressed=true]{background:var(--jade);color:#092d3d}
-body.ui-mobile #diagramView #touchGuide{right:max(8px,env(safe-area-inset-right));bottom:10px;max-width:70px}
-body.ui-mobile #diagramView #touchGuide>div{border-radius:22px;padding:4px;overflow:visible;background:var(--card);box-shadow:0 4px 16px #102e4029}
-body.ui-mobile #diagramView #touchGuide #toggleLegendBtn{width:60px;min-height:61px!important;border-radius:17px;background:var(--muted);color:var(--foreground)}
-body.ui-mobile #touchGuide .phIcon{width:34px;height:34px}
-body.ui-mobile #touchGuide #legendBody{bottom:78px}
-body.ui-mobile #touchQuick{left:10px;right:10px;flex-wrap:wrap;pointer-events:none}
-body.ui-mobile #touchQuick button{pointer-events:auto}
 body.ui-mobile #touchQuick #phoneRead{font-weight:bold;min-width:92px!important;box-shadow:var(--dock)}
 body.ui-mobile #touchQuick #floatingNotesBtn{padding:6px 11px;border-radius:16px}
-@media(max-width:360px){
-body.ui-mobile #diagramView #touchZoom{left:4px!important;right:77px!important}
-body.ui-mobile #diagramView #touchZoom>div{gap:2px;padding:3px}
-body.ui-mobile #diagramView #touchZoom>div>button:not(.hidden){font-size:16px!important}
-body.ui-mobile #diagramView #touchGuide{right:4px!important;width:61px!important}
-body.ui-mobile #diagramView #touchGuide #toggleLegendBtn{width:51px;min-width:48px!important}
-}
-@media(orientation:landscape) and (max-height:540px){
-body.ui-mobile #diagramView #touchZoom>div>button:not(.hidden),body.ui-mobile #diagramView #touchGuide #toggleLegendBtn{min-height:53px!important}
-body.ui-mobile #diagramView #touchGuide,body.ui-mobile #diagramView #touchZoom{bottom:5px}
-}
 body.ui-mobile #mobileMoreSheet,body.ui-mobile [id$="Modal"]:not(#photoPreviewModal){background:#041d2caa;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 body.ui-mobile #mobileMoreSheet>div{border-radius:26px 26px 0 0!important;max-height:92dvh!important}
 body.ui-mobile #mobileMoreSheet>div>div:first-child{background:var(--sea-gradient);padding:14px 16px;border:0}
 body.ui-mobile #mobileMoreSheet strong{font-size:21px}
-body.ui-mobile #mobileMoreSheet #closeMobileMoreBtn{background:#ffffff18;color:white;border:1px solid #ffffff4a;border-radius:16px;min-height:52px!important;font-size:17px!important}
-body.ui-mobile #mobileMoreSheet .grid:not(.grid-cols-1) button[id^=mobAction]:not(.hidden){padding:12px 4px;border:1px solid var(--panel-edge);background:var(--card);color:var(--foreground);border-radius:19px;min-height:106px!important;font-size:17px!important;text-align:center}
+body.ui-mobile #mobileMoreSheet #closeMobileMoreBtn{background:#ffffff18;color:white;border:1px solid #ffffff4a;border-radius:16px;min-height:52px!important;font-size:20px!important}
+body.ui-mobile #mobileMoreSheet .grid:not(.grid-cols-1) button[id^=mobAction]:not(.hidden){padding:12px 4px;border:1px solid var(--panel-edge);background:var(--card);color:var(--foreground);border-radius:19px;min-height:106px!important;font-size:20px!important;text-align:center}
 body.ui-mobile #mobileMoreSheet .grid button svg{display:block;margin:0 auto 6px;box-sizing:content-box;padding:9px;border-radius:16px;background:#d7f2ea;color:#125850}
 body.ui-mobile #mobileMoreSheet .grid button:nth-child(4n+2) svg{background:#e2ebff;color:#344f8c}
 body.ui-mobile #mobileMoreSheet .grid button:nth-child(4n+3) svg{background:#ffedd0;color:#895119}
 body.ui-mobile #mobileMoreSheet .grid button:nth-child(4n) svg{background:#eee5fb;color:#715193}
 body.ui-mobile #mobileMoreSheet .space-y-2>div:first-child{font-size:18px;color:var(--foreground);font-weight:800;margin-block:20px 13px}
 body.ui-mobile #mobileMoreSheet .grid button:not(.hidden):active{background:var(--muted)}
-body.ui-mobile #mobileMoreSheet button[data-mob-depth]{font-size:17px!important}
+body.ui-mobile #mobileMoreSheet button[data-mob-depth]{font-size:20px!important}
 body.ui-mobile :is(#authModal,#personModal,#personalTreeModal,#kinshipModal,#calendarModal,#settingsModal,#treesManagerModal,#documentedMarriagesModal,#confirmModal)>div{
  border:0;border-radius:24px!important;box-shadow:0 14px 75px #00152544;scrollbar-width:thin
 }
@@ -1324,10 +1208,10 @@ body.ui-mobile :is(#authModal,#personModal,#personalTreeModal,#kinshipModal,#cal
 body.ui-mobile #detailDrawer #detailName{color:white;font-size:20px!important;line-height:1.5!important}
 body.ui-mobile :is(#authModal,#personModal,#personalTreeModal,#kinshipModal,#calendarModal,#settingsModal,#treesManagerModal,#documentedMarriagesModal)>div>div:first-child>div:first-child>div:not([id]){color:#d5e9ef!important;font-size:14px}
 body.ui-mobile #settingsModal #settingsAccountScopeBadge{background:#123345;color:var(--jade);border-color:#bae5d433;padding:6px 10px}
-body.ui-mobile :is(#authModal,#personModal,#personalTreeModal,#kinshipModal,#calendarModal,#settingsModal,#treesManagerModal,#documentedMarriagesModal,#detailDrawer)>div:first-child :is(button[id^=close],button[id^=back],#resetAllVisualSettingsBtn,#kinOpenSettingsBtn,#kinToggleHideUnselectedBtn,#calToggleAddFormBtn){
- background:#214959!important;color:white!important;border:1px solid #ffffff4a!important;border-radius:14px;min-height:50px!important;padding:6px 12px!important;font-size:16px!important
+body.ui-mobile :is(#authModal,#personModal,#personalTreeModal,#kinshipModal,#calendarModal,#settingsModal,#treesManagerModal,#documentedMarriagesModal,#detailDrawer)>div:first-child :is(button[id^=close],button[id^=back],#resetAllVisualSettingsBtn,#calToggleAddFormBtn){
+ background:#214959!important;color:white!important;border:1px solid #ffffff4a!important;border-radius:14px;min-height:50px!important;padding:6px 10px!important;font-size:20px!important
 }
-body.ui-mobile :is(#settingsModal,#authModal,#calendarModal,#kinshipModal,#detailDrawer) button[id^=close]:not(.hidden){background:var(--jade)!important;color:var(--midnight)!important;border-color:transparent!important}
+body.ui-mobile :is(#settingsModal,#authModal,#calendarModal,#kinshipModal,#personalTreeModal,#detailDrawer) button[id^=close]:not(.hidden){background:var(--jade)!important;color:var(--midnight)!important;border-color:transparent!important}
 body.ui-mobile #settingsModal>div>div:nth-child(2),body.ui-mobile #authModal #authAdminTabsBar{
  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px!important;background:var(--muted);padding:10px!important;border:0
 }
@@ -1335,7 +1219,7 @@ body.ui-mobile #settingsModal>div>div:nth-child(2)>button:not(.hidden),body.ui-m
 body.ui-mobile #detailDrawer button[id^=detailTab]:not(.hidden),body.ui-mobile #kinshipModal #kinModeToolbar button:not(.hidden),
 body.ui-mobile #calendarModal button[data-cal-view]:not(.hidden),body.ui-mobile #calendarModal button[data-cal-type]:not(.hidden){
  background:var(--card);border:1px solid var(--panel-edge);color:var(--foreground);border-radius:14px;white-space:normal!important;justify-content:center;text-align:center;
- font-size:16px!important;font-weight:700;line-height:1.5;min-height:55px!important;padding:6px!important
+ font-size:20px!important;font-weight:700;line-height:1.5;min-height:55px!important;padding:6px!important
 }
 body.ui-mobile #settingsModal #settingsTabBtnPositions{grid-column:1/-1}
 body.ui-mobile #calendarModal button[data-cal-type]:not(.hidden){min-height:50px!important;border-radius:50px}
@@ -1348,21 +1232,15 @@ body.ui-mobile #calendarModal [id^=cal][id$=Btn],body.ui-mobile #settingsModal b
 body.ui-mobile #detailDrawer>div:first-child{padding:10px!important}
 body.ui-mobile #detailDrawer>div:nth-child(2){padding:12px}
 body.ui-mobile #detailDrawer #detailName{overflow-wrap:anywhere}
-body.ui-mobile #detailDrawer :is(#detailPersonalTreeBtn,#detailKinshipBtn,#detailFocusBtn,#detailCenterBtn){min-height:65px!important;font-size:16px!important;background:var(--muted);color:var(--foreground);border:1px solid var(--panel-edge)}
+body.ui-mobile #detailDrawer :is(#detailPersonalTreeBtn,#detailKinshipBtn,#detailFocusBtn,#detailCenterBtn){min-height:65px!important;font-size:20px!important;background:var(--muted);color:var(--foreground);border:1px solid var(--panel-edge)}
 body.ui-desktop #touchBranch{display:none!important}
-body.ui-mobile #detailDrawer #touchBranch:not(.hidden){display:block;background:var(--midnight);color:#fff;font-size:17px!important;font-weight:bold;width:100%;border-radius:16px}
+body.ui-mobile #detailDrawer #touchBranch:not(.hidden){display:block;background:var(--midnight);color:#fff;font-size:20px!important;font-weight:bold;width:100%;border-radius:16px}
 body.ui-mobile #directoryView #dirTreeControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
-body.ui-mobile #directoryView #dirTreeControls button,body.ui-mobile #directoryView #resetFiltersBtn{border-radius:14px;font-size:16px!important}
+body.ui-mobile #directoryView #dirTreeControls button,body.ui-mobile #directoryView #resetFiltersBtn{border-radius:14px;font-size:20px!important}
 body.ui-mobile #directoryView #resetFiltersBtn{width:100%}
 body.ui-mobile #directoryView :is(input,select){border-radius:13px}
-body.ui-mobile #mainTreeFilterBar>div:nth-child(-n+2){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;padding:4px;border-radius:17px}
+body.ui-mobile #mainTreeFilterBar>div[role="group"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;padding:4px;border-radius:17px}
 body.ui-mobile #mainTreeFilterBar>div:nth-child(-n+2) button{border-radius:14px}
-body.ui-mobile #touchQuick #floatingNotesBtn{--tap-text:16px}
-body.ui-mobile #mainWorkspaceWrap #diagramView #touchZoom{width:auto;min-width:0}
-@media(max-width:355px){
-body.ui-mobile #detailDrawer button[id^=detailTab]:not(.hidden),body.ui-mobile #calendarModal button[data-cal-type]:not(.hidden){font-size:15px!important;padding:2px!important}
-body.ui-mobile #touchQuick #floatingNotesBtn{--tap-text:15px}
-}
 body.ui-mobile #detailDrawer #detailTabInfoBtn[aria-pressed=true],
 body.ui-mobile #detailDrawer #detailTabFamilyBtn[aria-pressed=true],
 body.ui-mobile #detailDrawer #detailTabTreesBtn[aria-pressed=true]{background:var(--lagoon);color:white}
@@ -1372,21 +1250,258 @@ body.ui-mobile .tree-node-group:not(:hover) .pt-node-action{pointer-events:none}
 body.ui-mobile #touchBranch{margin-top:10px}
 body.ui-mobile #mainWorkspaceWrap #detailDrawer>div:first-child{flex-wrap:wrap}
 body.ui-mobile #detailDrawer>div:first-child>div:first-child{min-width:min(116px,100%)}
-body.ui-mobile #mobileMoreSheet #largeDockChoice{font-size:17px!important}
-body.ui-mobile #kinshipModal>div>div:first-child>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}
-body.ui-mobile #kinshipModal #kinModeToolbar{grid-column:1/-1}
-body.ui-mobile #kinshipModal #kinModeToolbar button:not(.hidden){font-size:16px!important}
-body.ui-mobile #kinshipModal>div>div:first-child #kinToggleHideUnselectedBtn{padding-inline:5px!important}
+body.ui-mobile #mobileMoreSheet #largeDockChoice{font-size:20px!important}
 body.ui-mobile #calendarModal #calMonthGrid button[data-cal-day]{font-size:16px!important}
 body.ui-mobile #directoryView #dirTreeControls .bg-emerald-700,body.ui-mobile #mainTreeFilterBar .bg-emerald-700{background:var(--lagoon)}
 body.ui-mobile #mobileBottomNavGrid button:focus-visible{outline-color:var(--sand)!important}
-body.ui-mobile #touchQuick:has(#mainCanvasBackBtn:not(.hidden)){display:grid;grid-template-columns:auto 1fr auto;width:auto;gap:4px}
-body.ui-mobile #touchQuick:has(#mainCanvasBackBtn:not(.hidden)) button{padding-inline:5px;font-size:15px!important}
-body.ui-mobile #touchQuick:has(#mainCanvasBackBtn:not(.hidden)) #phoneRead{min-width:60px!important}
-body.ui-mobile #touchQuick:has(#mainCanvasBackBtn:not(.hidden)) #phoneRead svg{display:none}
 @media(max-width:350px){
 body.ui-mobile #mobileTopHeader>div:first-child>div:first-child>div:first-child{display:none}
 body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
+}
+/* Phone controls stay outside the scaled artwork. */
+.zoomWord,.treePages{display:none}
+.graphTools{display:contents}
+.ui-mobile :is(#detailDrawer,#mobileMoreSheet,#mainWorkspaceWrap,[id$="Modal"]){--tap-h:62px}
+body.ui-mobile #phoneTreeOptions{display:grid;gap:10px}
+body.ui-mobile #phoneTreeOptions #touchGuide{position:static;max-width:none}
+body.ui-mobile #phoneTreeOptions :is(#canopyDensity,#toggleLegendBtn){width:100%;font-size:20px!important;padding:10px;border-radius:16px}
+body.ui-mobile #phoneTreeOptions #canopyDensity{background:var(--muted);color:var(--foreground)}
+body.ui-mobile #canopyDensity:after{content:' الأغصان'}
+body.ui-mobile #phoneTreeOptions #canopyDensity[aria-pressed=true]{background:var(--lagoon);color:white}
+body.ui-mobile #phoneTreeOptions #canopyDensity[aria-pressed=true]:after{content:' الأغصان ✓'}
+body.ui-mobile #legendBody :is(div,span){font-size:18px;line-height:1.65}
+body.ui-mobile #touchQuick>button:not(.hidden){font-size:20px!important;font-weight:bold;min-height:62px!important;padding-inline:10px}
+body.ui-mobile #touchQuick #floatingNotesBtn>span:first-child{display:none}
+body.ui-mobile #touchQuick:has(#mainCanvasBackBtn:not(.hidden)){display:grid;grid-template-columns:auto 1fr auto}
+body.ui-mobile #touchQuick:has(#mainCanvasBackBtn:not(.hidden)) button{padding-inline:6px!important;white-space:normal}
+body.ui-mobile #touchQuick:has(#mainCanvasBackBtn:not(.hidden)) :is(svg,button>span:first-child){display:none}
+body.ui-mobile #touchQuick #phoneRead{white-space:nowrap;flex-shrink:0}
+body.ui-mobile #mainTreeFilterBar button:not(.hidden){white-space:normal;line-height:1.4;min-height:64px!important;padding:4px}
+body.ui-mobile #mainWorkspaceWrap #diagramView #mainTreeFilterBar>div:has(#mainVitalAllBtn){grid-template-columns:.75fr 1fr 1.24fr}
+body.ui-mobile #mainTreeFilterBar button span{display:block}
+body.ui-mobile #mainTreeFilterBar>div:has(select){font-size:18px;width:100%;padding:8px}
+body.ui-mobile #mainTreeFilterBar>div:has(select)>span:first-child{width:100%}
+body.ui-mobile #mainTreeFilterBar select{max-width:100%;flex:1;min-width:0}
+body.ui-mobile #diagramView #touchZoom{position:static;margin:6px auto;width:min(600px,calc(100% - 12px));grid-row:3}
+body.ui-mobile :is(#diagramView,#personalTreeModal,#kinshipModal) .zoomBar>div{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:5px;border:1px solid var(--rim);border-radius:22px;background:var(--card);box-shadow:var(--dock)
+}
+body.ui-mobile :is(#diagramView,#personalTreeModal,#kinshipModal) .zoomBar>div>button:not(.hidden){
+ display:flex;align-items:center;justify-content:center;gap:5px;padding:4px;min-height:74px!important;font-weight:800;
+ font-size:clamp(21px,5.8vw,25px)!important;color:white;background:var(--lagoon);border-radius:17px;border:0;line-height:1.25
+}
+.ui-mobile .zoomBar button b{font-size:35px;line-height:1}
+.ui-mobile .zoomBar button[aria-label="عرض كامل الشجرة"] b{display:none}
+.ui-mobile .zoomWord{display:block}
+body.ui-mobile :is(#diagramView,#personalTreeModal,#kinshipModal) .zoomBar>div>button:nth-last-child(2):not(.hidden){background:#e0f4ed;color:#0b4345;border:1px solid #b4d8d1}
+body.ui-mobile :is(#diagramView,#personalTreeModal,#kinshipModal) .zoomBar>div>button:active{filter:brightness(.8)}
+/* Phone sheets */
+body.ui-mobile :is(#personalTreeModal,#kinshipModal).graphWindow{padding:0!important}
+body.ui-mobile :is(#personalTreeModal,#kinshipModal).graphWindow>div{
+ width:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden!important
+}
+body.ui-mobile .graphWindow:is(#personalTreeModal,#kinshipModal)>div>.graphHeading:first-child{padding:10px!important;gap:6px!important;flex-wrap:nowrap}
+.ui-mobile .graphHeading>div:first-child{flex:1}
+body.ui-mobile .graphHeading>button:not(.hidden){white-space:nowrap;font-weight:700;min-height:56px!important;font-size:19px!important}
+body.ui-mobile #personalTreeModal #closePersonalTreeBtn:not(.hidden){background:var(--jade)!important;color:var(--midnight)!important}
+.ui-mobile #personalTreeSubtitle,.ui-mobile #kinToolbarCountBadge{font-size:17px;color:#c4f1e7;line-height:1.55}
+.ui-mobile #personalTreeTitle{white-space:nowrap!important}
+body.ui-mobile .graphWindow .treePages{
+ display:flex;gap:6px;flex:none;background:var(--card);padding:9px;border-bottom:1px solid var(--rim)
+}
+body.ui-mobile .graphWindow .treePages button{flex:1;background:var(--muted);border-radius:15px;font-weight:700;font-size:clamp(20px,5.6vw,23px)!important;padding:5px;color:var(--foreground)}
+body.ui-mobile .graphWindow .treePages button[aria-pressed=true]{color:#fff;background:var(--lagoon);box-shadow:inset 0 -4px #073b4233}
+.ui-mobile .graphWindow .graphTools{flex:1;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;padding:14px;gap:14px;background:var(--background);font-size:19px;line-height:1.65}
+.ui-mobile .graphTools>*{flex:none}
+.ui-mobile .graphWindow:not([data-page=graph]) .graphCanvas,
+.ui-mobile .graphWindow[data-page=graph] .graphTools,
+.ui-mobile .graphWindow .ptHint,
+.ui-mobile #kinshipModal[data-page=pair] :is(.kinOptions,#kinshipResultBox),
+.ui-mobile #kinshipModal[data-page=result] .kinBody>.grid{display:none!important}
+.ui-mobile .graphWindow .graphCanvas{display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+.ui-mobile .graphCanvas .zoomBar{position:static;margin:6px auto;width:min(600px,calc(100% - 12px))}
+.ui-mobile .graphCanvas>svg{min-height:0;grid-row:1}
+.ui-mobile .graphTools :is(.personActions,.kinOptions){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+body.ui-mobile .graphTools :is(.personActions,.kinOptions)>button:not(.hidden){
+ min-height:78px!important;padding:10px 6px;border-radius:17px;white-space:normal;font-weight:700;
+ background:var(--card);color:var(--foreground);border:1px solid var(--rim);box-shadow:0 3px 7px #102e4010
+}
+body.ui-mobile #personalTreeModal .personActions #ptDeletePersonBtn:not(.hidden){color:#942521;background:#ffebea;order:2}
+body.ui-mobile #personalTreeModal .personActions :is(#personalTreeOpenDetailsBtn,#ptOpenKinshipBtn):not(.hidden){order:-1;background:#dbf4ed;color:#0a4644}
+.ui-mobile #personalTreeModal #ptLinksPanel{max-height:none;padding:0;overflow:visible}
+.ui-mobile .graphTools :is(.text-xs,.text-sm,[class*="text-["]:not([class*="var("])){font-size:18px;line-height:1.65}
+.ui-mobile #kinshipModal .kinOptions{order:2}
+.ui-mobile #kinshipModal #kinModeToolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-column:1/-1;gap:6px}
+.ui-mobile #kinshipModal .kinBody{padding:0;border:0}
+.ui-mobile #kinshipModal .kinBody>.grid{gap:14px}
+.ui-mobile #kinshipModal .kinBody>.grid>div,.ui-mobile #kinshipResultBox{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 4px 12px #102e400b}
+.ui-mobile #kinshipModal .kinBody>.grid>div{display:flex;flex-direction:column;gap:7px}
+.ui-mobile #kinshipModal .kinBody>.grid>div>div:first-child{display:contents}
+.ui-mobile #kinshipModal .kinBody>.grid>div>div:first-child>div{order:3;flex-wrap:wrap}
+.ui-mobile #kinshipModal .kinBody label{color:var(--foreground);font-weight:bold}
+.ui-mobile #kinshipModal .kinBody input{padding:10px;border-radius:13px;background:var(--background)}
+.ui-mobile #kinshipModal :is(#kinSelectedA,#kinSelectedB){white-space:normal;font-size:20px}
+.ui-mobile #kinshipModal :is(#kinResultsA,#kinResultsB){max-height:38dvh!important}
+body.ui-mobile :is(#kinshipModal,#personalTreeModal) :is(input,select){width:100%;min-width:0}
+.ui-mobile #ptNoteAlertBar{max-height:23dvh;overflow:auto}
+body.ui-mobile #mainWorkspaceWrap #detailDrawer:not(.hidden){bottom:0!important;padding-bottom:env(safe-area-inset-bottom)}
+body.ui-mobile :is(#detailDrawer,#calendarModal,#settingsModal,#directoryView,#personModal,#authModal) :is(.text-xs,.text-sm){font-size:17px;line-height:1.6}
+body.ui-mobile #mainWorkspaceWrap #detailDrawer button:not(.hidden){white-space:normal;min-height:65px!important;border-radius:15px}
+@media(max-width:375px){
+ .ui-mobile #phoneRead svg{display:none}
+ body.ui-mobile #touchQuick{flex-wrap:nowrap!important}
+ body.ui-mobile #touchQuick button:not(.hidden){padding-inline:6px;white-space:normal}
+ .ui-mobile .zoomBar button b{font-size:28px}
+ .ui-mobile #kinshipModal #kinModeToolbar{grid-template-columns:1fr}
+}
+@media(max-height:680px){
+ body.ui-mobile :is(#diagramView,#personalTreeModal,#kinshipModal) .zoomBar>div>button:not(.hidden){min-height:57px!important}
+ body.ui-mobile.wide-dock #mobileBottomNavGrid>button{min-height:57px}
+}
+body.ui-mobile #mainWorkspaceWrap:has(#detailDrawer:not(.hidden)){z-index:46}
+body.ui-mobile #mainWorkspaceWrap #detailDrawer #detailName{font-size:24px!important}
+.ui-mobile #kinshipModal #kinshipResultBox :is(span,strong,p,div:not(:has(button))){font-size:18px;line-height:1.65;white-space:normal}
+.ui-mobile #kinshipModal #kinshipResultBox button{white-space:normal}
+.ui-mobile #kinshipModal #kinshipResultBox .flex{flex-wrap:wrap}
+.ui-mobile #kinshipModal #kinshipResultBox [class*="overflow-x"]{overflow:visible}
+/* Desktop workspace */
+.ui-desktop #desktopHeader{padding:0;border:0;box-shadow:0 2px 9px #082f4012}
+.ui-desktop #desktopHeader>div:first-child{
+ background:linear-gradient(110deg,#102d40,#104b51);padding:10px 18px;color:#fff;
+ display:grid;grid-template-columns:minmax(240px,auto) minmax(180px,1fr) auto;gap:18px
+}
+#desktopHeader .brand-mark{width:47px;height:47px;border:1px solid #ffdf9c70;border-radius:16px;background:#ffffff0c;color:var(--sand)}
+#desktopHeader .brand-mark svg{width:35px;height:35px}
+#desktopHeader #activeTreeTitle{font-size:21px;line-height:1.35;color:white;max-width:360px}
+#desktopHeader #activeTreeTitle:hover{color:var(--sand)}
+#desktopHeader .tree-stats{color:#e8f8f9;font-size:14px;line-height:1.55;gap:0;flex-wrap:wrap}
+#desktopHeader .tree-stats>span{color:inherit;padding:0 8px;border-inline-start:1px solid #ffffff45}
+#desktopHeader .tree-stats>span:first-child{border:0;padding-inline-start:0}
+#desktopHeader .tree-stats #statSavedBadge{color:var(--jade)!important}
+#desktopHeader .tree-stats #statLiving{color:var(--jade)}
+#desktopHeader .tree-stats #statDeceased{color:var(--sand)}
+#desktopHeader .search-box-wide{min-width:0;width:100%;justify-self:center;max-width:680px;color:var(--foreground)}
+#desktopHeader .search-box-wide>svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted-foreground);width:23px;pointer-events:none}
+#desktopHeader #searchInput{min-height:47px;padding-inline:46px;background:var(--card);font-size:17px;box-shadow:none}
+#desktopHeader #searchInput:focus{outline:3px solid var(--jade)}
+#desktopHeader #clearSearchBtn{min-width:37px;height:40px;font-size:19px}
+#desktopHeader>div:first-child>div:last-child>button{background:#ffffff10;border:1px solid #ffffff42;color:white;font-size:15px;min-height:44px;border-radius:13px;padding:6px 11px;justify-content:center}
+#desktopHeader>div:first-child>div:last-child>#openAuthBtn{background:var(--jade);color:#0a363c}
+#desktopHeader>div:first-child>div:last-child>button:hover{background:#ffffff38}
+#desktopHeader #secondaryToolbar{padding:8px 16px;margin:0;border:0;gap:7px;font-size:15px;background:var(--card)}
+#secondaryToolbar>div:first-child{border-radius:14px;background:var(--muted);padding:4px}
+#secondaryToolbar>div:first-child button{display:flex;gap:6px;align-items:center;justify-content:center;padding:6px 15px;font-weight:700;border:0}
+#secondaryToolbar>div:first-child svg{width:21px;height:21px}
+#secondaryToolbar>div:first-child button[aria-pressed=true]{background:var(--lagoon);color:white}
+#desktopHeader #secondaryToolbar :is(button,select,#importJsonWrap){font-size:15px;min-height:41px;border-radius:11px}
+#desktopHeader #secondaryToolbar>button,#secondaryToolbar .deskTools>.relative>button,#secondaryToolbar .deskTools>button,#secondaryToolbar #notesToolbarGroup button{
+ padding:6px 12px;background:var(--card);color:var(--foreground);border-color:var(--rim)
+}
+#desktopHeader #secondaryToolbar #topAddBtn{background:var(--lagoon);color:white}
+#desktopHeader #authorizedTreeSwitcher{max-width:175px}
+#desktopHeader #secondaryToolbar .deskTools{order:5;display:flex;gap:inherit;margin-inline-start:auto;flex-wrap:wrap}
+#desktopHeader :is(#viewMenuPanel,#fileMenuPanel){right:auto;left:0;width:265px;padding:10px;max-width:90vw}
+#desktopHeader #secondaryToolbar button:hover{box-shadow:inset 0 0 0 2px var(--lagoon);filter:brightness(.95)}
+#desktopHeader #secondaryToolbar button:focus-visible,.ui-desktop #mainTreeFilterBar :focus-visible{outline:3px solid #268e88;outline-offset:2px}
+.ui-desktop #diagramView:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.ui-desktop #treeSvg{grid-row:2;min-height:0}
+.ui-desktop #mainTreeFilterBar{
+ grid-row:1;position:static;justify-content:center;padding:7px 12px;gap:12px;
+ font-size:15px;background:color-mix(in srgb,var(--card) 87%,#76c3b2);border:1px solid var(--rim);border-inline:0;border-radius:0;box-shadow:none
+}
+.ui-desktop #mainTreeFilterBar>div{background:var(--card);border-radius:13px;padding:3px;gap:4px}
+.ui-desktop #mainTreeFilterBar>div[role]:before{content:attr(aria-label);font-weight:700;padding:0 9px;color:var(--muted-foreground);border-inline-end:1px solid var(--rim)}
+.ui-desktop #mainTreeFilterBar button,.ui-desktop #mainTreeFilterBar select{min-height:38px;padding:4px 13px;font-size:15px;border-radius:10px;font-weight:600}
+.ui-desktop #mainTreeFilterBar button[aria-pressed=true],.ui-mobile #mainTreeFilterBar button[aria-pressed=true]{background:var(--lagoon);color:#fff}
+.ui-desktop #mainTreeFilterBar button[aria-pressed=false]{color:var(--foreground)}
+.ui-desktop #mainTreeFilterBar button span{display:inline-block;min-width:26px;border-radius:10px;padding:1px 6px;background:#ddf3e9;color:#0b5441;margin-right:3px}
+.ui-desktop #mainTreeFilterBar #mainVitalDeceasedBtn span{background:#f7e7cd;color:#684810}
+.ui-desktop #mainTreeFilterBar button:hover{box-shadow:inset 0 0 0 2px var(--lagoon)}
+.ui-desktop #mainTreeFilterBar select{background:var(--muted);padding-inline:8px}
+.ui-desktop #mainTreeFilterBar>div:has(select){padding-inline-start:12px}
+.ui-desktop #touchQuick,.ui-desktop #editLayoutBar,.ui-desktop #mainTreeEmptyFilterHint{grid-row:2}
+.ui-desktop #floatingNotesBtn{display:none}
+.ui-desktop #diagramView #touchZoom button,.ui-desktop .graphCanvas .zoomBar button,.ui-desktop #toggleLegendBtn{font-size:15px;min-height:45px;min-width:68px}
+.ui-desktop .zoomBar button b{font-size:23px}
+.ui-desktop .zoomBar button[aria-label="عرض كامل الشجرة"] b{font-size:15px}
+.ui-desktop .graphWindow :is(button,input){font-size:14px;min-height:36px}
+.ui-desktop .graphWindow .graphHeading>div:first-child{flex:1}
+.ui-desktop .graphWindow :is(.personActions,.kinOptions){padding:6px 14px;gap:6px;border-bottom:1px solid var(--rim)}
+@media(max-width:1440px){
+ #desktopHeader #secondaryToolbar{gap:5px;padding-inline:9px}
+ #desktopHeader #secondaryToolbar>button,#secondaryToolbar>div:first-child button,#secondaryToolbar .deskTools>.relative>button,#secondaryToolbar .deskTools>button,#secondaryToolbar #notesToolbarGroup button{padding-inline:8px}
+ #desktopHeader>div:first-child>div:last-child>button{padding-inline:7px}
+ .ui-desktop #mainTreeFilterBar{gap:6px}
+ .ui-desktop #mainTreeFilterBar button{padding-inline:9px}
+}
+@media(max-width:1050px){
+ #desktopHeader .tree-stats{max-width:300px}
+ #desktopHeader #secondaryToolbar>div:first-child svg{display:none}
+ .ui-desktop #mainTreeFilterBar>div[role]:before{display:none}
+ .ui-desktop #desktopHeader>div:first-child{padding-inline:10px;gap:8px}
+}
+@media(max-width:780px){
+ .ui-desktop #desktopHeader>div:first-child{display:flex}
+ .ui-desktop #desktopHeader>div:first-child>div:last-child{flex-wrap:wrap;max-width:100%}
+ .ui-desktop #desktopHeader{max-height:45dvh;overflow:auto}
+ .ui-desktop #mainTreeFilterBar{max-height:22dvh;overflow:auto}
+}
+#desktopHeader #statAdded{color:var(--sand)}
+#desktopHeader #statAddedWrap{color:var(--sand)}
+#desktopHeader #searchResults button{font-size:16px;min-height:46px}
+body.ui-mobile #mainWorkspaceWrap #detailDrawer:not(.hidden){height:100dvh!important;max-height:100dvh!important;padding-top:env(safe-area-inset-top)}
+#kinshipResultBox{overflow-wrap:anywhere}
+body.ui-mobile .hoverHelp{display:none}
+body.ui-mobile #kinshipResultBox .kinSummary{display:grid;grid-template-columns:100%;gap:14px}
+body.ui-mobile #kinshipResultBox .kinLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.ui-mobile #kinshipResultBox .kinLinks button{white-space:normal;padding-inline:5px;overflow-wrap:anywhere}
+body.ui-mobile #kinshipResultBox .kinLinks [data-kin-focus]{grid-column:1/-1}
+body.ui-mobile #kinshipResultBox .kinSummary .kinLabel{font-size:22px}
+body.ui-mobile #personalTreeModal .personActions>button:not(.hidden){min-height:78px!important;font-size:21px!important}
+body.ui-mobile #personalTreeModal .personActions #ptDeletePersonBtn:not(.hidden){grid-column:1/-1;margin-top:14px}
+body.ui-mobile #personalTreeModal #ptLinksPanel :is(div,span){font-size:18px;line-height:1.65}
+body.ui-mobile #personalTreeModal #ptLinksPanel .flex:has(>input){flex-wrap:wrap}
+body.ui-mobile #personalTreeModal #ptLinksPanel .flex:has(>input)>button{min-width:82px!important}
+body.ui-mobile #settingsModal>div>div:first-child>div:last-child{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:7px}
+body.ui-mobile #settingsModal #resetAllVisualSettingsBtn:has(+button:not(.hidden)){grid-column:1/-1}
+body.ui-mobile #settingsModal>div>.flex-1{flex:none;overflow:visible}
+body.ui-mobile #settingsModal #settingsAccountScopeBadge{font-size:16px;border-radius:14px}
+body.ui-mobile #calendarModal #calMonthView>div:first-child>div>button:not(.hidden){white-space:normal;min-width:0!important}
+body.ui-mobile #calendarModal #calMonthGrid button[data-cal-day]:not(.hidden){font-size:19px!important}
+@media(max-width:350px){
+ body.ui-mobile #mainWorkspaceWrap #diagramView #mainTreeFilterBar>div:has(#mainVitalAllBtn){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.ui-mobile #mainVitalAllBtn{grid-column:1/-1}
+ body.ui-mobile #mainTreeFilterBar .inline-flex button{font-size:19px!important}
+ body.ui-mobile .graphHeading>button:not(.hidden){padding-inline:5px!important}
+}
+@media(max-width:1300px){
+ #desktopHeader #secondaryToolbar>div:first-child button{padding-inline:9px}
+ #desktopHeader #secondaryToolbar .deskTools button:not(.w-full),#desktopHeader #secondaryToolbar>button{padding-inline:7px}
+}
+.ui-desktop #desktopHeader .deskTools #openProposalsNavBtn{background:#fff1d5;color:#674814;border-color:#edd9b3}
+.ui-desktop #desktopHeader .deskTools #fileMenuPanel{left:0;right:auto}
+@media(max-width:1040px){
+ #desktopHeader .deskTools{position:relative}
+ #desktopHeader .deskTools>.relative{position:static}
+ #desktopHeader .deskTools :is(#fileMenuPanel,#viewMenuPanel){left:0;right:auto}
+}
+.ui-mobile #diagramView:not(.hidden){
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto
+}
+.ui-mobile #diagramView #treeSvg{grid-row:2;min-height:0}
+.ui-mobile #diagramView #touchQuick{position:static;grid-row:1;margin:8px 10px;flex-wrap:nowrap}
+.ui-mobile #diagramView #touchQuick #floatingNotesBtn{min-width:0!important;white-space:normal}
+.ui-mobile #diagramView #touchQuick:has(#mainCanvasBackBtn:not(.hidden)) #phoneRead{white-space:normal;min-width:0!important;max-width:110px}
+@media(orientation:landscape) and (max-height:540px){
+ .ui-mobile #diagramView:not(.hidden){grid-template-columns:min(22%,166px) minmax(0,1fr) min(21%,150px);grid-template-rows:minmax(0,1fr)}
+ .ui-mobile #diagramView #treeSvg{grid-area:1/2}
+ .ui-mobile #diagramView #touchQuick{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:5px;margin:5px}
+ .ui-mobile #diagramView #touchQuick #phoneRead{margin:0}
+ body.ui-mobile #diagramView #touchQuick>button:not(.hidden){font-size:18px!important;padding:4px}
+ body.ui-mobile #diagramView #touchZoom{grid-area:1/3;align-self:center;max-height:100%;overflow:auto;margin:auto}
+ body.ui-mobile #diagramView #touchZoom>div{grid-template-columns:minmax(0,1fr)}
+ body.ui-mobile #diagramView #touchZoom>div>button:not(.hidden){font-size:20px!important}
 }
 </style></head>
 <body class="tree-access-locked ui-desktop anim-enabled bg-[var(--background)] text-[var(--foreground)] antialiased h-screen flex flex-col overflow-hidden">
@@ -1397,28 +1512,26 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
       <!-- Right: App Identity -->
       <div class="flex items-center gap-2 min-w-0 shrink-0">
-        <div class="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center text-base shrink-0 shadow-sm">
-          🌳
+        <div class="brand-mark w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center text-base shrink-0 shadow-sm">
+          <svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V10m0 6-5-5m5 3 5-5M7 17a5 5 0 0 1-1-9 6 6 0 0 1 12 0 5 5 0 0 1-1 9M8 21h8"/></svg>
         </div>
         <div class="min-w-0 leading-tight">
           <h1 id="activeTreeTitle" class="font-bold text-sm truncate cursor-pointer hover:text-emerald-700" title="انقر لإدارة الأشجار المتعددة والنسخ المحفوظة">شجرة عائلة آل محمد</h1>
-          <div class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] whitespace-nowrap">
+          <div class="tree-stats flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
             <span id="statTotal">1,138 فرد</span>
-            <span>•</span>
             <span id="statGens">13 جيل</span>
-            <span>•</span>
-            <span class="text-emerald-700 font-semibold" title="عدد الأحياء في الشجرة">🟢 أحياء: <strong id="statLiving">0</strong></span>
-            <span>•</span>
-            <span class="text-amber-900 font-semibold" title="عدد المتوفين في الشجرة">🕊️ متوفون: <strong id="statDeceased">0</strong></span>
-            <span id="statVisibleWrap" class="hidden sm:inline">• معروض: <strong id="statVisible">1,135</strong></span>
-            <span id="statAddedWrap" class="hidden">• <span id="statAdded" class="font-semibold text-[var(--primary)]"></span></span>
-            <span id="statSavedBadge" class="hidden text-emerald-700 font-semibold">• ✓ محفوظ</span>
+            <span class="text-emerald-700 font-semibold" title="عدد الأحياء في الشجرة">أحياء: <strong id="statLiving">0</strong></span>
+            <span class="text-amber-900 font-semibold" title="عدد المتوفين في الشجرة">متوفون: <strong id="statDeceased">0</strong></span>
+            <span id="statVisibleWrap" class="hidden sm:inline">معروض: <strong id="statVisible">1,135</strong></span>
+            <span id="statAddedWrap" class="hidden"><span id="statAdded" class="font-semibold "></span></span>
+            <span id="statSavedBadge" class="hidden text-emerald-700 font-semibold">✓ محفوظ</span>
           </div>
         </div>
       </div>
 
       <!-- Center: Wide Full-Name Search Box -->
       <div class="search-box-wide relative">
+<svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0m-2 6 6 6"/></svg>
         <input
           id="searchInput"
           type="text"
@@ -1462,7 +1575,6 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
           <span id="fullscreenBtnLabel" class="hidden md:inline">ملء الشاشة</span>
         </button>
 
-        <button id="mobileMenuBtn" type="button" class="hidden" aria-hidden="true"></button>
       </div>
     </div>
 
@@ -1470,9 +1582,9 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
     <div id="secondaryToolbar" class="flex flex-wrap items-center gap-1 text-xs pt-0.5 border-t border-[var(--border)]">
       <!-- View Switcher Tabs -->
       <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 gap-0.5">
-        <button id="tabDiagram" type="button" class="px-2.5 py-1 rounded-md font-semibold bg-[var(--card)] text-[var(--foreground)] shadow-sm whitespace-nowrap" title="مخطط الشجرة التفاعلي">🌳 الشجرة</button>
-        <button id="tabDirectory" type="button" class="px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap" title="فلترة وتصنيف الأفراد">🔍 الفلترة</button>
-        <button id="tabInsights" type="button" class="px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap" title="الأرقام القياسية للذكور وأكثر وأقل الأسماء تكراراً وتوزيع الأجيال">📊 لوحة الأرقام</button>
+        <button id="tabDiagram" aria-pressed="true" type="button" class="px-2.5 py-1 rounded-md font-semibold bg-[var(--card)] text-[var(--foreground)] shadow-sm whitespace-nowrap" title="مخطط الشجرة التفاعلي"><svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V10m0 6-5-5m5 3 5-5M7 17a5 5 0 0 1-1-9 6 6 0 0 1 12 0 5 5 0 0 1-1 9M8 21h8"/></svg>الشجرة</button>
+        <button id="tabDirectory" type="button" class="px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap" title="فلترة وتصنيف الأفراد"><svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M3 21v-2a6 5 0 0 1 6-5h4a6 5 0 0 1 6 5v2M18 4q5 3 0 7m2 4q3 1 3 5"/></svg>الأفراد</button>
+        <button id="tabInsights" type="button" class="px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap" title="الأرقام القياسية للذكور وأكثر وأقل الأسماء تكراراً وتوزيع الأجيال"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-8m7 8V4m7 16V8"/></svg>الإحصاءات</button>
       </div>
 
       <!-- Multi-Tree & Snapshots Manager -->
@@ -1513,7 +1625,7 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
           ✕ إخفاء
         </button>
       </div>
-
+      <div class="deskTools" role="group" aria-label="إعدادات وأدوات الشجرة">
       <!-- Settings (Themes, Colors, Tree Shape & Edit Positions) -->
       <button id="openSettingsBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-emerald-700/40 bg-emerald-700/10 text-emerald-800 hover:bg-emerald-700/20 font-semibold whitespace-nowrap" title="الإعدادات: السمات الرئيسية، الخلفية، ألوان الأجيال والخطوط، شكل الشجرة وتفرعاتها، وتغيير المواقع">
         ⚙️ الإعدادات
@@ -1569,7 +1681,7 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
         <span>📥 الطلبات</span>
         <span id="pendingProposalsBadge" class="hidden px-1.5 py-0.5 rounded-full bg-red-600 text-white text-xs font-extrabold leading-none">0</span>
       </button>
-
+      </div>
       <!-- Logged-In Personal Quick Shortcuts -->
       <div id="myAccountQuickBar" class="linked-member-only-el inline-flex items-center gap-1">
         <button id="quickMyTreeBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-emerald-700/40 bg-emerald-700/10 text-emerald-800 hover:bg-emerald-700/20 font-semibold whitespace-nowrap" title="فتح شجرتي الخاصة مباشرة">👨‍👩‍👧‍👦 شجرتي</button>
@@ -1657,15 +1769,15 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
 
       <!-- Floating Main Tree Gender, Vital Status & Generation Filter Bar (Top Left of Canvas) -->
       <div id="mainTreeFilterBar" class="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-1.5 bg-[var(--card)]/95 border border-[var(--border)] rounded-xl shadow-sm px-2.5 py-1.5 text-xs">
-        <div class="inline-flex items-center bg-[var(--background)] border border-[var(--border)] rounded-lg p-0.5 gap-0.5">
+        <div role="group" aria-label="الجنس" class="inline-flex items-center bg-[var(--background)] border border-[var(--border)] rounded-lg p-0.5 gap-0.5">
           <button id="mainFilterAllBtn" type="button" class="px-2 py-1 rounded-md font-bold bg-emerald-700 text-white whitespace-nowrap" title="إظهار جميع أفراد الشجرة">الكل</button>
-          <button id="mainFilterMaleBtn" type="button" class="px-2 py-1 rounded-md font-semibold text-[var(--muted-foreground)] hover:bg-[var(--secondary)] whitespace-nowrap" title="إظهار الذكور فقط وإخفاء جميع الإناث">👨 الذكور</button>
-          <button id="mainFilterFemaleBtn" type="button" class="px-2 py-1 rounded-md font-semibold text-[var(--muted-foreground)] hover:bg-[var(--secondary)] whitespace-nowrap" title="إظهار جميع الإناث مع آبائهم امتداداً إلى الشيخ سليمان وإخفاء الذكور الذين ليس لديهم بنات">👩 الإناث</button>
+          <button id="mainFilterMaleBtn" type="button" class="px-2 py-1 rounded-md font-semibold text-[var(--muted-foreground)] hover:bg-[var(--secondary)] whitespace-nowrap" title="إظهار الذكور فقط وإخفاء جميع الإناث">الذكور</button>
+          <button id="mainFilterFemaleBtn" type="button" class="px-2 py-1 rounded-md font-semibold text-[var(--muted-foreground)] hover:bg-[var(--secondary)] whitespace-nowrap" title="إظهار جميع الإناث مع آبائهم امتداداً إلى الشيخ سليمان وإخفاء الذكور الذين ليس لديهم بنات">الإناث</button>
         </div>
-        <div class="inline-flex items-center bg-[var(--background)] border border-[var(--border)] rounded-lg p-0.5 gap-0.5">
+        <div role="group" aria-label="الحالة" class="inline-flex items-center bg-[var(--background)] border border-[var(--border)] rounded-lg p-0.5 gap-0.5">
           <button id="mainVitalAllBtn" type="button" class="px-2 py-1 rounded-md font-bold bg-emerald-700 text-white whitespace-nowrap" title="إظهار الأحياء والمتوفين معاً">الكل</button>
-          <button id="mainVitalLivingBtn" type="button" class="px-2 py-1 rounded-md font-semibold text-[var(--muted-foreground)] hover:bg-[var(--secondary)] whitespace-nowrap" title="إظهار الأحياء فقط">🟢 الأحياء (<span id="mainVitalLivingCnt">0</span>)</button>
-          <button id="mainVitalDeceasedBtn" type="button" class="px-2 py-1 rounded-md font-semibold text-[var(--muted-foreground)] hover:bg-[var(--secondary)] whitespace-nowrap" title="إظهار المتوفين فقط">🕊️ المتوفون (<span id="mainVitalDeceasedCnt">0</span>)</button>
+          <button id="mainVitalLivingBtn" type="button" class="px-2 py-1 rounded-md font-semibold text-[var(--muted-foreground)] hover:bg-[var(--secondary)] whitespace-nowrap" title="إظهار الأحياء فقط">الأحياء <span id="mainVitalLivingCnt">0</span></button>
+          <button id="mainVitalDeceasedBtn" type="button" class="px-2 py-1 rounded-md font-semibold text-[var(--muted-foreground)] hover:bg-[var(--secondary)] whitespace-nowrap" title="إظهار المتوفين فقط">المتوفون <span id="mainVitalDeceasedCnt">0</span></button>
         </div>
         <select id="mainVitalSubSelect" class="hidden bg-[var(--background)] border border-amber-600/50 text-amber-950 font-bold py-1 px-1.5 rounded-lg cursor-pointer" title="تخصيص فئة المتوفين">
           <option value="deceased">كل المتوفين</option>
@@ -1700,7 +1812,7 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
           <span>📝</span>
           <span id="floatingNotesBtnLabel">إخفاء الملاحظات</span>
         </button>
-        <button id="phoneRead" type="button" title="تكبير الأسماء حول مركز الشاشة"><svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></svg>قراءة</button>
+        <button id="phoneRead" type="button" title="تكبير الأسماء حول مركز الشاشة"><svg class="phIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></svg>كبّر الأسماء</button>
       </div>
 
       <!-- Floating Edit Layout Bar (Top Center of Canvas, shown when Edit Mode is active) -->
@@ -1717,12 +1829,12 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
       </div>
 
       <!-- Floating Zoom Controls -->
-      <div id="touchZoom" class="absolute bottom-3 left-3 flex flex-col gap-1.5 z-10">
+      <div id="touchZoom" class="zoomBar absolute bottom-3 left-3 flex flex-col gap-1.5 z-10">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg shadow-sm flex flex-col overflow-hidden text-xs">
           <button type="button" id="canopyDensity">تقارب</button>
-          <button id="zoomInBtn" aria-label="تكبير" class="px-2.5 py-2 hover:bg-[var(--secondary)] font-bold border-b border-[var(--border)]" title="تكبير">+</button>
-          <button id="zoomFitBtn" aria-label="عرض كامل الشجرة" class="px-2.5 py-1.5 hover:bg-[var(--secondary)] text-xs border-b border-[var(--border)]" title="احتواء كامل الشجرة">احتواء</button>
-          <button id="zoomOutBtn" aria-label="تصغير" class="px-2.5 py-2 hover:bg-[var(--secondary)] font-bold" title="تصغير">−</button>
+          <button id="zoomInBtn" aria-label="تكبير" class="px-2.5 py-2 hover:bg-[var(--secondary)] font-bold border-b border-[var(--border)]" title="تكبير"><b aria-hidden="true">+</b><span class="zoomWord">تكبير</span></button>
+          <button id="zoomFitBtn" aria-label="عرض كامل الشجرة" class="px-2.5 py-1.5 hover:bg-[var(--secondary)] text-xs border-b border-[var(--border)]" title="احتواء كامل الشجرة"><b aria-hidden="true">احتواء</b><span class="zoomWord">الكل</span></button>
+          <button id="zoomOutBtn" aria-label="تصغير" class="px-2.5 py-2 hover:bg-[var(--secondary)] font-bold" title="تصغير"><b aria-hidden="true">−</b><span class="zoomWord">تصغير</span></button>
         </div>
       </div>
 
@@ -2026,7 +2138,7 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
             👨‍👩‍👧‍👦 الشجرة الخاصة
           </button>
           <button id="detailKinshipBtn" class="bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--secondary)] rounded-lg py-1.5 px-2 text-xs font-semibold">
-            🔗 صلة القرابة مع...
+            🔗 صلة القرابة
           </button>
           <button id="detailFocusBtn" class="bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--secondary)] rounded-lg py-1.5 px-2 text-xs">
             🌿 عرض الغصن مستقلاً
@@ -2351,8 +2463,9 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
       </div>
       <div class="p-4 overflow-y-auto space-y-4">
         <button id="largeDockChoice" type="button" role="switch" aria-checked="false">
-          <span>أزرار سفلية على صفّين</span><i aria-hidden="true"></i>
+          <span>أزرار كبيرة على صفّين</span><i aria-hidden="true"></i>
         </button>
+        <div id="phoneTreeOptions"></div>
 
         <div class="space-y-2">
           <div class="font-bold text-[var(--muted-foreground)]">التنقل وحسابي</div>
@@ -2772,30 +2885,36 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
   <div id="toastNotice" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[80] bg-emerald-800 text-white px-4 py-2 rounded-lg shadow-lg text-xs font-semibold"></div>
 
   <!-- Relationship / Kinship Finder Modal -->
-  <div id="kinshipModal" class="hidden fixed inset-0 bg-black/55 z-[55] flex items-center justify-center p-2 sm:p-3">
+  <div id="kinshipModal" class="graphWindow hidden fixed inset-0 bg-black/55 z-[55] flex items-center justify-center p-2 sm:p-3">
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl w-full max-w-6xl h-[92vh] flex flex-col overflow-hidden">
-      <div class="px-4 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div class="graphHeading px-4 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div class="flex flex-wrap items-center gap-2 min-w-0">
-          <h3 class="font-bold text-sm sm:text-base whitespace-nowrap">🔗 صلة القرابة والشجرة النسبية بين شخصين</h3>
+          <h3 class="font-bold text-sm sm:text-base whitespace-nowrap">صلة القرابة</h3>
           <span id="kinToolbarCountBadge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-700/15 border border-emerald-700/40 text-emerald-800 text-xs font-bold whitespace-nowrap"></span>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5 shrink-0 text-xs">
+          <button id="backKinshipBtn" type="button" class="hidden px-2.5 py-1 rounded-md border border-emerald-700/40 bg-emerald-700/10 text-emerald-800 hover:bg-emerald-700/20 text-xs font-bold whitespace-nowrap" title="العودة إلى النافذة السابقة">↩ عودة</button>
+          <button id="closeKinshipBtn" type="button" class="px-2.5 py-1 rounded-md hover:bg-[var(--secondary)] text-xs font-bold">✕ إغلاق</button>
+      </div>
+      <nav class="treePages" aria-label="أقسام النافذة">
+        <button type="button" data-tree-page="pair">الشخصان</button>
+        <button type="button" data-tree-page="result">النتيجة</button>
+        <button type="button" data-tree-page="graph">الرسم</button>
+      </nav>
+      <div class="graphTools">
+        <div class="kinOptions flex flex-wrap items-center gap-1.5 shrink-0 text-xs">
           <div id="kinModeToolbar" class="inline-flex items-center bg-[var(--background)] border border-[var(--border)] rounded-lg p-0.5">
             <button id="kinModeAllBtn" type="button" class="px-2.5 py-1 rounded-md font-semibold bg-emerald-700 text-white whitespace-nowrap" title="إظهار جميع خطوط ومسارات العلاقة بين الشخصين">كل الخطوط</button>
             <button id="kinModeHighlightBtn" type="button" class="px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap" title="إظهار كل الخطوط مع تمييز وإبراز أقصر خط علاقة بينهما">تمييز الأقصر</button>
             <button id="kinModeShortestBtn" type="button" class="px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap" title="عرض أقصر خط في العلاقة بينهما فقط">الأقصر فقط</button>
           </div>
           <button id="kinToggleHideUnselectedBtn" type="button" class="px-2.5 py-1 rounded-lg border border-amber-600/50 bg-amber-500/10 text-amber-900 hover:bg-amber-500/20 font-semibold whitespace-nowrap" title="إخفاء الطرق غير المختارة من المخطط أو إظهارها عند الحاجة">🙈 إخفاء غير المختارة</button>
-          <button id="kinOpenSettingsBtn" type="button" class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-semibold whitespace-nowrap" title="إعدادات السمات والألوان وشكل الخطوط">⚙️</button>
-          <button id="backKinshipBtn" type="button" class="hidden px-2.5 py-1 rounded-md border border-emerald-700/40 bg-emerald-700/10 text-emerald-800 hover:bg-emerald-700/20 text-xs font-bold whitespace-nowrap" title="العودة إلى النافذة السابقة">↩ عودة</button>
-          <button id="closeKinshipBtn" type="button" class="px-2.5 py-1 rounded-md hover:bg-[var(--secondary)] text-xs font-bold">✕ إغلاق</button>
+          <button id="kinOpenSettingsBtn" type="button" class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-semibold whitespace-nowrap" title="إعدادات السمات والألوان وشكل الخطوط">⚙️ الإعدادات</button>
         </div>
-      </div>
-      <div class="p-2.5 border-b border-[var(--border)] space-y-2 text-xs shrink-0">
+      <div class="kinBody p-2.5 border-b border-[var(--border)] space-y-2 text-xs shrink-0">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2 space-y-1 relative">
             <div class="flex flex-wrap items-center justify-between gap-1">
-              <label class="font-bold text-[var(--muted-foreground)]">الشخص الأول (أ):</label>
+              <label for="kinSearchA" class="font-bold text-[var(--muted-foreground)]">الشخص الأول (أ):</label>
               <div class="flex items-center gap-1">
                 <button id="kinToggleSpouseABtn" type="button" class="px-2 py-0.5 rounded-md border border-pink-600/40 bg-pink-600/10 text-pink-900 hover:bg-pink-600/20 font-semibold whitespace-nowrap" title="إظهار أو إخفاء صلة القرابة عبر زوج/ة الشخص الأول">💍 الزوج/ة: ظاهر</button>
                 <button id="kinEditABtn" type="button" class="hidden proposer-or-editor-el px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] font-semibold" title="تعديل بيانات الشخص الأول">✎ تعديل</button>
@@ -2807,7 +2926,7 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
           </div>
           <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2 space-y-1 relative">
             <div class="flex flex-wrap items-center justify-between gap-1">
-              <label class="font-bold text-[var(--muted-foreground)]">الشخص الثاني (ب):</label>
+              <label for="kinSearchB" class="font-bold text-[var(--muted-foreground)]">الشخص الثاني (ب):</label>
               <div class="flex items-center gap-1">
                 <button id="kinToggleSpouseBBtn" type="button" class="px-2 py-0.5 rounded-md border border-pink-600/40 bg-pink-600/10 text-pink-900 hover:bg-pink-600/20 font-semibold whitespace-nowrap" title="إظهار أو إخفاء صلة القرابة عبر زوج/ة الشخص الثاني">💍 الزوج/ة: ظاهر</button>
                 <button id="kinEditBBtn" type="button" class="hidden proposer-or-editor-el px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] font-semibold" title="تعديل بيانات الشخص الثاني">✎ تعديل</button>
@@ -2823,20 +2942,21 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
           <div class="text-center text-[var(--muted-foreground)] py-1">اختر شخصين من العائلة لرسم الشجرة النسبية بينهما من الجد المشترك في الأسفل للأعلى.</div>
         </div>
       </div>
+      </div>
 
       <!-- Interactive Upward Line-Based Kinship Tree Canvas -->
-      <div id="kinshipTreeCanvasWrap" class="flex-1 min-h-0 relative overflow-hidden bg-[var(--background)] select-none">
+      <div id="kinshipTreeCanvasWrap" class="graphCanvas flex-1 min-h-0 relative overflow-hidden bg-[var(--background)] select-none">
         <div id="kinshipEmptyHint" class="absolute inset-0 flex items-center justify-center text-xs text-[var(--muted-foreground)] p-4 text-center pointer-events-none">
           اختر الشخص الأول (أ) والشخص الثاني (ب) في الأعلى لعرض مخطط الشجرة النسبية بينهما
         </div>
         <svg id="kinshipTreeSvg" class="w-full h-full block touch-none">
           <g id="kinshipTreeGroup"></g>
         </svg>
-        <div id="kinshipZoomControls" class="hidden absolute bottom-3 left-3 flex flex-col gap-1.5 z-10">
+        <div id="kinshipZoomControls" class="zoomBar hidden absolute bottom-3 left-3 flex flex-col gap-1.5 z-10">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg shadow-sm flex flex-col overflow-hidden text-xs">
-            <button id="kinZoomInBtn" type="button" class="px-2.5 py-2 hover:bg-[var(--secondary)] font-bold border-b border-[var(--border)]" title="تكبير">+</button>
-            <button id="kinZoomFitBtn" type="button" class="px-2.5 py-1.5 hover:bg-[var(--secondary)] text-xs border-b border-[var(--border)]" title="احتواء المخطط">احتواء</button>
-            <button id="kinZoomOutBtn" type="button" class="px-2.5 py-2 hover:bg-[var(--secondary)] font-bold" title="تصغير">−</button>
+            <button aria-label="تكبير" id="kinZoomInBtn" type="button" class="px-2.5 py-2 hover:bg-[var(--secondary)] font-bold border-b border-[var(--border)]" title="تكبير"><b aria-hidden="true">+</b><span class="zoomWord">تكبير</span></button>
+            <button aria-label="عرض كامل الشجرة" id="kinZoomFitBtn" type="button" class="px-2.5 py-1.5 hover:bg-[var(--secondary)] text-xs border-b border-[var(--border)]" title="احتواء المخطط"><b aria-hidden="true">احتواء</b><span class="zoomWord">الكل</span></button>
+            <button aria-label="تصغير" id="kinZoomOutBtn" type="button" class="px-2.5 py-2 hover:bg-[var(--secondary)] font-bold" title="تصغير"><b aria-hidden="true">−</b><span class="zoomWord">تصغير</span></button>
           </div>
         </div>
       </div>
@@ -2844,14 +2964,22 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
   </div>
 
   <!-- Personal / Wife Independent Kinship Tree Modal (with Full In-Modal Add & Edit Tools) -->
-  <div id="personalTreeModal" class="hidden fixed inset-0 bg-black/60 z-[55] flex items-center justify-center p-2 sm:p-3">
+  <div id="personalTreeModal" class="graphWindow hidden fixed inset-0 bg-black/60 z-[55] flex items-center justify-center p-2 sm:p-3">
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl w-full max-w-6xl h-[92vh] flex flex-col overflow-hidden">
-      <div class="px-4 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div class="graphHeading px-4 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
           <h3 id="personalTreeTitle" class="font-bold text-sm sm:text-base truncate">👨‍👩‍👧‍👦 الشجرة الخاصة</h3>
           <div id="personalTreeSubtitle" class="text-xs text-[var(--muted-foreground)] truncate"></div>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button id="backPersonalTreeBtn" type="button" class="hidden px-2.5 py-1 rounded-lg border border-emerald-700/40 bg-emerald-700/10 text-emerald-800 hover:bg-emerald-700/20 text-xs font-bold whitespace-nowrap" title="العودة إلى النافذة السابقة">↩ عودة</button>
+          <button id="closePersonalTreeBtn" type="button" class="px-2.5 py-1 rounded-lg hover:bg-[var(--secondary)] text-xs font-bold">✕ إغلاق</button>
+      </div>
+      <nav class="treePages" aria-label="أقسام النافذة">
+        <button type="button" data-tree-page="graph">الشجرة</button>
+        <button type="button" data-tree-page="tools">أدوات الشخص</button>
+      </nav>
+      <div class="graphTools">
+        <div class="personActions flex flex-wrap items-center gap-1.5 shrink-0">
           <button id="ptAddChildBtn" type="button" class="proposer-or-editor-el px-2.5 py-1 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 text-xs font-semibold">
             + ابن / ابنة
           </button>
@@ -2879,10 +3007,7 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
           <button id="personalTreeOpenDetailsBtn" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs">
             📋 التفاصيل
           </button>
-          <button id="backPersonalTreeBtn" type="button" class="hidden px-2.5 py-1 rounded-lg border border-emerald-700/40 bg-emerald-700/10 text-emerald-800 hover:bg-emerald-700/20 text-xs font-bold whitespace-nowrap" title="العودة إلى النافذة السابقة">↩ عودة</button>
-          <button id="closePersonalTreeBtn" type="button" class="px-2.5 py-1 rounded-lg hover:bg-[var(--secondary)] text-xs font-bold">✕ إغلاق</button>
         </div>
-      </div>
 
       <!-- Collapsible In-Modal Spouses, Father & Mother Editor inside Personal Tree -->
       <div id="ptLinksPanel" class="hidden px-4 py-2.5 bg-[var(--background)] border-b border-[var(--border)] text-xs space-y-2 shrink-0 max-h-60 overflow-y-auto">
@@ -2944,6 +3069,7 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
           </div>
         </div>
       </div>
+      </div>
 
       <!-- Note Alert / Viewer Banner inside Personal Tree -->
       <div id="ptNoteAlertBar" class="hidden px-4 py-1.5 bg-amber-500/15 border-b border-amber-500/40 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
@@ -2955,11 +3081,11 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
         </div>
       </div>
 
-      <div class="px-4 py-1.5 bg-[var(--background)] border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] shrink-0">
+      <div class="ptHint px-4 py-1.5 bg-[var(--background)] border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] shrink-0">
         <span id="personalTreeCutoffHint">تمتد الأجداد حتى الجد محمد (أو الشيخ سليمان للأجيال القريبة) • ربط الأبناء من كل زواج بأمهم وأبيهم • عرض متوازن في شاشة واحدة</span>
-        <span class="font-semibold text-[var(--foreground)]">انقر الفرد لفتح شجرته • مرّر على الفرد لإظهار (+ إضافة ابن) و(✎ تعديل)</span>
+        <span class="font-semibold text-[var(--foreground)]">اختر اسم الشخص لفتح شجرته</span>
       </div>
-      <div id="personalTreeViewport" class="relative flex-1 min-h-0 overflow-hidden bg-[var(--background)] select-none">
+      <div id="personalTreeViewport" class="graphCanvas relative flex-1 min-h-0 overflow-hidden bg-[var(--background)] select-none">
         <div id="ptEditLayoutBar" class="hidden admin-only-el absolute top-3 left-1/2 -translate-x-1/2 z-20 flex flex-wrap items-center justify-center gap-1.5 bg-[var(--card)] border-2 border-amber-600 rounded-xl shadow-xl px-3 py-1.5 text-xs">
           <span class="font-bold text-amber-800 whitespace-nowrap">✋ اسحب أي اسم لتحريكه في الشجرة الخاصة</span>
           <button id="ptEditUndoBtn" type="button" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-semibold whitespace-nowrap">↺ تراجع</button>
@@ -2969,11 +3095,11 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
         <svg id="personalTreeSvg" class="w-full h-full block touch-none">
           <g id="personalTreeGroup"></g>
         </svg>
-        <div class="absolute bottom-3 left-3 flex flex-col gap-1.5 z-10">
+        <div class="zoomBar absolute bottom-3 left-3 flex flex-col gap-1.5 z-10">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg shadow-sm flex flex-col overflow-hidden text-xs">
-            <button id="ptZoomInBtn" type="button" class="px-2.5 py-2 hover:bg-[var(--secondary)] font-bold border-b border-[var(--border)]" title="تكبير">+</button>
-            <button id="ptZoomFitBtn" type="button" class="px-2.5 py-1.5 hover:bg-[var(--secondary)] text-xs border-b border-[var(--border)]" title="احتواء الشجرة">احتواء</button>
-            <button id="ptZoomOutBtn" type="button" class="px-2.5 py-2 hover:bg-[var(--secondary)] font-bold" title="تصغير">−</button>
+            <button aria-label="تكبير" id="ptZoomInBtn" type="button" class="px-2.5 py-2 hover:bg-[var(--secondary)] font-bold border-b border-[var(--border)]" title="تكبير"><b aria-hidden="true">+</b><span class="zoomWord">تكبير</span></button>
+            <button aria-label="عرض كامل الشجرة" id="ptZoomFitBtn" type="button" class="px-2.5 py-1.5 hover:bg-[var(--secondary)] text-xs border-b border-[var(--border)]" title="احتواء الشجرة"><b aria-hidden="true">احتواء</b><span class="zoomWord">الكل</span></button>
+            <button aria-label="تصغير" id="ptZoomOutBtn" type="button" class="px-2.5 py-2 hover:bg-[var(--secondary)] font-bold" title="تصغير"><b aria-hidden="true">−</b><span class="zoomWord">تصغير</span></button>
           </div>
         </div>
       </div>
@@ -2987,11 +3113,11 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
       <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
           <h3 class="font-bold text-sm sm:text-base">إعدادات الشجرة</h3>
-          <div class="text-[var(--muted-foreground)] mt-0.5">تُطبَّق التغييرات فوراً وتُحفظ تلقائياً على الشجرة الرئيسية والخاصة وشجرة صلة القرابة</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">تُحفظ التغييرات تلقائيًا وتُطبّق على كل الشجرات</div>
           <div id="settingsAccountScopeBadge" class="mt-1 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-700/10 border border-emerald-700/35 text-emerald-900 font-bold text-xs"></div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="resetAllVisualSettingsBtn" type="button" class="px-2.5 py-1 rounded-md border border-red-600/40 bg-red-500/10 text-red-700 hover:bg-red-500/20 font-semibold whitespace-nowrap" title="إعادة جميع السمات والألوان وشكل الشجرة إلى الوضع الافتراضي">↺ استعادة الافتراضي</button>
+          <button id="resetAllVisualSettingsBtn" type="button" class="px-2.5 py-1 rounded-md border border-red-600/40 bg-red-500/10 text-red-700 hover:bg-red-500/20 font-semibold whitespace-nowrap" title="إعادة جميع السمات والألوان وشكل الشجرة إلى الوضع الافتراضي">↺ ضبط افتراضي</button>
           <button id="backSettingsBtn" type="button" class="hidden px-2.5 py-1 rounded-md border border-emerald-700/40 bg-emerald-700/10 text-emerald-800 hover:bg-emerald-700/20 font-bold whitespace-nowrap" title="العودة إلى النافذة السابقة">↩ عودة</button>
           <button id="closeSettingsBtn" type="button" class="px-2.5 py-1 rounded-md hover:bg-[var(--secondary)] font-bold">✕ إغلاق</button>
         </div>
@@ -3448,16 +3574,16 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
         <div id="calMonthView" class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
-              <button id="calPrevYearBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-bold whitespace-nowrap" title="السنة السابقة">◀◀ سنة</button>
-              <button id="calPrevMonthBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-bold whitespace-nowrap" title="الشهر السابق">◀ شهر</button>
+              <button id="calPrevYearBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-bold whitespace-nowrap" title="السنة السابقة">« سنة</button>
+              <button id="calPrevMonthBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-bold whitespace-nowrap" title="الشهر السابق">‹ شهر</button>
             </div>
             <div class="flex items-center gap-2">
               <strong id="calMonthTitle" class="text-sm sm:text-base"></strong>
               <button id="calTodayBtn" type="button" class="px-2.5 py-1 rounded-lg border border-emerald-700/40 bg-emerald-700/10 text-emerald-800 hover:bg-emerald-700/20 font-semibold">اليوم</button>
             </div>
             <div class="flex items-center gap-1.5">
-              <button id="calNextMonthBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-bold whitespace-nowrap" title="الشهر التالي">شهر ▶</button>
-              <button id="calNextYearBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-bold whitespace-nowrap" title="السنة التالية">سنة ▶▶</button>
+              <button id="calNextMonthBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-bold whitespace-nowrap" title="الشهر التالي">شهر ›</button>
+              <button id="calNextYearBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-bold whitespace-nowrap" title="السنة التالية">سنة »</button>
             </div>
           </div>
           <div class="grid grid-cols-7 gap-1 text-center font-bold text-[var(--muted-foreground)]">
@@ -3548,7 +3674,6 @@ body.ui-mobile #mobileTopHeader #mobileActiveTreeTitle{font-size:18px}
           </button>
         </form>
 
-        <svg aria-hidden="true" class="familyOrchard" viewBox="0 0 400 210" fill="none"><circle cx="200" cy="114" r="92" fill="#bc994d" opacity=".08"/><circle cx="200" cy="114" r="84" stroke="#c49c51" stroke-dasharray="1 5"/><path d="M35 191Q120 175 200 190T365 191M73 198Q230 179 324 196" stroke="#ba9244"/><path d="M200.0 188.0 Q200.0 166.0 200.0 144.0" stroke="#91713f" stroke-linecap="round" stroke-width="8.6"/><path d="M200.0 144.0 Q200.0 130.7 179.8 117.3" stroke="#91713f" stroke-linecap="round" stroke-width="6.4"/><path d="M179.8 117.3 Q179.8 114.0 155.3 110.6" stroke="#91713f" stroke-linecap="round" stroke-width="4.5"/><path d="M155.3 110.6 Q155.3 113.6 137.0 116.6" stroke="#91713f" stroke-linecap="round" stroke-width="2.8"/><path d="M137.0 116.6 Q137.0 119.3 123.3 122.0" stroke="#91713f" stroke-linecap="round" stroke-width="1.5"/><path d="M123.3 122.0 Q123.3 125.6 114.8 129.2" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M114.8 129.2 Q114.8 132.5 109.5 135.8" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(109.5 135.8) rotate(-182)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(109.5 135.8) rotate(-102)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path d="M114.8 129.2 Q114.8 126.4 108.4 123.6" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(108.4 123.6) rotate(-89)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path transform="translate(108.4 123.6) rotate(-9)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path d="M123.3 122.0 Q123.3 117.6 116.4 113.2" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M116.4 113.2 Q116.4 111.3 108.9 109.4" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(108.9 109.4) rotate(-103)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(108.9 109.4) rotate(-23)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path d="M116.4 113.2 Q116.4 109.0 115.8 104.8" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(115.8 104.8) rotate(-44)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path transform="translate(115.8 104.8) rotate(36)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M137.0 116.6 Q137.0 110.6 128.4 104.6" stroke="#91713f" stroke-linecap="round" stroke-width="1.5"/><path d="M128.4 104.6 Q128.4 103.3 117.6 101.9" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M117.6 101.9 Q117.6 101.3 109.2 100.8" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(109.2 100.8) rotate(-122)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path transform="translate(109.2 100.8) rotate(-42)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M117.6 101.9 Q117.6 97.9 114.7 93.9" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(114.7 93.9) rotate(-60)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path transform="translate(114.7 93.9) rotate(20)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M128.4 104.6 Q128.4 99.1 129.7 93.6" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M129.7 93.6 Q129.7 90.0 125.2 86.3" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(125.2 86.3) rotate(-72)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path transform="translate(125.2 86.3) rotate(8)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M129.7 93.6 Q129.7 90.7 135.9 87.8" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(135.9 87.8) rotate(7)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path transform="translate(135.9 87.8) rotate(87)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M155.3 110.6 Q155.3 102.8 144.0 95.0" stroke="#91713f" stroke-linecap="round" stroke-width="2.8"/><path d="M144.0 95.0 Q144.0 91.3 131.3 87.5" stroke="#91713f" stroke-linecap="round" stroke-width="1.5"/><path d="M131.3 87.5 Q131.3 85.4 121.0 83.2" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M121.0 83.2 Q121.0 83.6 112.6 84.0" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(112.6 84.0) rotate(-136)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(112.6 84.0) rotate(-56)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path d="M121.0 83.2 Q121.0 78.9 121.1 74.7" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(121.1 74.7) rotate(-40)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(121.1 74.7) rotate(40)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path d="M131.3 87.5 Q131.3 82.0 131.9 76.4" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M131.9 76.4 Q131.9 72.6 128.2 68.7" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(128.2 68.7) rotate(-66)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path transform="translate(128.2 68.7) rotate(14)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M131.9 76.4 Q131.9 73.1 137.3 69.9" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(137.3 69.9) rotate(-0)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(137.3 69.9) rotate(80)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path d="M144.0 95.0 Q144.0 87.6 144.3 80.3" stroke="#91713f" stroke-linecap="round" stroke-width="1.5"/><path d="M144.3 80.3 Q144.3 76.3 136.5 72.4" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M136.5 72.4 Q136.5 70.3 129.1 68.2" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(129.1 68.2) rotate(-100)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path transform="translate(129.1 68.2) rotate(-20)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M136.5 72.4 Q136.5 68.2 137.6 64.0" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(137.6 64.0) rotate(-32)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(137.6 64.0) rotate(48)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M144.3 80.3 Q144.3 75.3 149.3 70.3" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M149.3 70.3 Q149.3 66.1 148.9 61.9" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(148.9 61.9) rotate(-43)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(148.9 61.9) rotate(37)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M149.3 70.3 Q149.3 67.1 154.8 63.9" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(154.8 63.9) rotate(1)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(154.8 63.9) rotate(81)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path d="M179.8 117.3 Q179.8 104.7 183.0 92.1" stroke="#91713f" stroke-linecap="round" stroke-width="4.5"/><path d="M183.0 92.1 Q183.0 83.3 175.3 74.4" stroke="#91713f" stroke-linecap="round" stroke-width="2.8"/><path d="M175.3 74.4 Q175.3 70.6 162.7 66.8" stroke="#91713f" stroke-linecap="round" stroke-width="1.5"/><path d="M162.7 66.8 Q162.7 66.6 151.6 66.5" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M151.6 66.5 Q151.6 67.0 143.2 67.5" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(143.2 67.5) rotate(-137)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path transform="translate(143.2 67.5) rotate(-57)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path d="M151.6 66.5 Q151.6 63.5 145.4 60.6" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(145.4 60.6) rotate(-86)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path transform="translate(145.4 60.6) rotate(-6)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path d="M162.7 66.8 Q162.7 61.2 161.0 55.7" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M161.0 55.7 Q161.0 53.5 153.9 51.2" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(153.9 51.2) rotate(-98)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path transform="translate(153.9 51.2) rotate(-18)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M161.0 55.7 Q161.0 51.7 163.9 47.8" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(163.9 47.8) rotate(-20)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(163.9 47.8) rotate(60)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M175.3 74.4 Q175.3 67.7 181.3 61.0" stroke="#91713f" stroke-linecap="round" stroke-width="1.5"/><path d="M181.3 61.0 Q181.3 56.3 175.5 51.5" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M175.5 51.5 Q175.5 48.5 169.5 45.5" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(169.5 45.5) rotate(-85)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(169.5 45.5) rotate(-5)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M175.5 51.5 Q175.5 47.6 178.8 43.7" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(178.8 43.7) rotate(-17)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path transform="translate(178.8 43.7) rotate(63)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M181.3 61.0 Q181.3 59.0 191.7 57.0" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M191.7 57.0 Q191.7 53.3 195.8 49.6" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(195.8 49.6) rotate(-11)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(195.8 49.6) rotate(69)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M191.7 57.0 Q191.7 57.2 200.1 57.5" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(200.1 57.5) rotate(54)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path transform="translate(200.1 57.5) rotate(134)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path d="M183.0 92.1 Q183.0 83.6 192.0 75.0" stroke="#91713f" stroke-linecap="round" stroke-width="2.8"/><path d="M192.0 75.0 Q192.0 67.7 191.6 60.4" stroke="#91713f" stroke-linecap="round" stroke-width="1.5"/><path d="M191.6 60.4 Q191.6 56.2 184.1 52.1" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M184.1 52.1 Q184.1 50.0 176.8 47.8" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(176.8 47.8) rotate(-100)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(176.8 47.8) rotate(-20)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M184.1 52.1 Q184.1 48.0 186.2 43.9" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(186.2 43.9) rotate(-26)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path transform="translate(186.2 43.9) rotate(54)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path d="M191.6 60.4 Q191.6 56.0 198.5 51.6" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M198.5 51.6 Q198.5 47.5 195.8 43.5" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(195.8 43.5) rotate(-58)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path transform="translate(195.8 43.5) rotate(22)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path d="M198.5 51.6 Q198.5 49.8 206.2 48.1" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(206.2 48.1) rotate(26)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path transform="translate(206.2 48.1) rotate(106)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path d="M192.0 75.0 Q192.0 72.9 206.0 70.7" stroke="#91713f" stroke-linecap="round" stroke-width="1.5"/><path d="M206.0 70.7 Q206.0 65.2 208.1 59.8" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M208.1 59.8 Q208.1 55.8 205.3 51.8" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(205.3 51.8) rotate(-59)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(205.3 51.8) rotate(21)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M208.1 59.8 Q208.1 57.6 215.5 55.5" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(215.5 55.5) rotate(20)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path transform="translate(215.5 55.5) rotate(100)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path d="M206.0 70.7 Q206.0 69.5 216.9 68.2" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M216.9 68.2 Q216.9 64.1 218.6 59.9" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(218.6 59.9) rotate(-29)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path transform="translate(218.6 59.9) rotate(51)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M216.9 68.2 Q216.9 68.9 225.3 69.5" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(225.3 69.5) rotate(59)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(225.3 69.5) rotate(139)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M200.0 144.0 Q200.0 133.9 226.6 123.7" stroke="#91713f" stroke-linecap="round" stroke-width="6.4"/><path d="M226.6 123.7 Q226.6 111.0 224.5 98.4" stroke="#91713f" stroke-linecap="round" stroke-width="4.5"/><path d="M224.5 98.4 Q224.5 90.3 213.8 82.3" stroke="#91713f" stroke-linecap="round" stroke-width="2.8"/><path d="M213.8 82.3 Q213.8 78.3 201.5 74.3" stroke="#91713f" stroke-linecap="round" stroke-width="1.5"/><path d="M201.5 74.3 Q201.5 73.6 190.4 72.9" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M190.4 72.9 Q190.4 73.6 182.1 74.4" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(182.1 74.4) rotate(-140)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path transform="translate(182.1 74.4) rotate(-60)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M190.4 72.9 Q190.4 68.8 188.7 64.6" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(188.7 64.6) rotate(-52)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path transform="translate(188.7 64.6) rotate(28)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path d="M201.5 74.3 Q201.5 68.8 199.9 63.3" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M199.9 63.3 Q199.9 60.8 193.0 58.3" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(193.0 58.3) rotate(-94)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path transform="translate(193.0 58.3) rotate(-14)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path d="M199.9 63.3 Q199.9 59.6 204.0 55.8" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(204.0 55.8) rotate(-11)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(204.0 55.8) rotate(69)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M213.8 82.3 Q213.8 74.9 214.0 67.6" stroke="#91713f" stroke-linecap="round" stroke-width="1.5"/><path d="M214.0 67.6 Q214.0 62.4 210.2 57.1" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M210.2 57.1 Q210.2 55.3 202.5 53.5" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(202.5 53.5) rotate(-105)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(202.5 53.5) rotate(-25)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M210.2 57.1 Q210.2 53.0 211.9 48.8" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(211.9 48.8) rotate(-28)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(211.9 48.8) rotate(52)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path d="M214.0 67.6 Q214.0 63.2 220.8 58.7" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M220.8 58.7 Q220.8 54.6 218.6 50.5" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(218.6 50.5) rotate(-54)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path transform="translate(218.6 50.5) rotate(26)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path d="M220.8 58.7 Q220.8 56.9 228.4 55.0" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(228.4 55.0) rotate(24)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(228.4 55.0) rotate(104)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M224.5 98.4 Q224.5 92.0 239.1 85.7" stroke="#91713f" stroke-linecap="round" stroke-width="2.8"/><path d="M239.1 85.7 Q239.1 78.6 242.6 71.4" stroke="#91713f" stroke-linecap="round" stroke-width="1.5"/><path d="M242.6 71.4 Q242.6 67.1 235.5 62.8" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M235.5 62.8 Q235.5 61.9 227.3 60.9" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(227.3 60.9) rotate(-117)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path transform="translate(227.3 60.9) rotate(-37)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path d="M235.5 62.8 Q235.5 58.6 236.7 54.4" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(236.7 54.4) rotate(-32)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path transform="translate(236.7 54.4) rotate(48)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path d="M242.6 71.4 Q242.6 68.5 252.1 65.6" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M252.1 65.6 Q252.1 61.4 251.9 57.1" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(251.9 57.1) rotate(-42)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path transform="translate(251.9 57.1) rotate(38)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path d="M252.1 65.6 Q252.1 65.5 260.6 65.4" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(260.6 65.4) rotate(49)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path transform="translate(260.6 65.4) rotate(129)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M239.1 85.7 Q239.1 85.6 253.7 85.5" stroke="#91713f" stroke-linecap="round" stroke-width="1.5"/><path d="M253.7 85.5 Q253.7 81.1 260.8 76.8" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M260.8 76.8 Q260.8 72.6 260.5 68.3" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(260.5 68.3) rotate(-42)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path transform="translate(260.5 68.3) rotate(38)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path d="M260.8 76.8 Q260.8 76.0 269.1 75.3" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(269.1 75.3) rotate(40)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(269.1 75.3) rotate(120)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path d="M253.7 85.5 Q253.7 87.6 264.1 89.7" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M264.1 89.7 Q264.1 86.4 269.3 83.1" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(269.3 83.1) rotate(-2)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path transform="translate(269.3 83.1) rotate(78)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M264.1 89.7 Q264.1 91.6 271.7 93.5" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(271.7 93.5) rotate(76)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path transform="translate(271.7 93.5) rotate(156)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M226.6 123.7 Q226.6 118.2 249.5 112.7" stroke="#91713f" stroke-linecap="round" stroke-width="4.5"/><path d="M249.5 112.7 Q249.5 103.0 249.9 93.4" stroke="#91713f" stroke-linecap="round" stroke-width="2.8"/><path d="M249.9 93.4 Q249.9 88.6 238.8 83.7" stroke="#91713f" stroke-linecap="round" stroke-width="1.5"/><path d="M238.8 83.7 Q238.8 83.2 227.7 82.6" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M227.7 82.6 Q227.7 83.3 219.4 83.9" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(219.4 83.9) rotate(-139)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(219.4 83.9) rotate(-59)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M227.7 82.6 Q227.7 79.5 222.1 76.3" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(222.1 76.3) rotate(-82)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path transform="translate(222.1 76.3) rotate(-2)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M238.8 83.7 Q238.8 78.2 239.8 72.6" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M239.8 72.6 Q239.8 69.0 235.3 65.4" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(235.3 65.4) rotate(-72)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path transform="translate(235.3 65.4) rotate(8)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M239.8 72.6 Q239.8 69.4 245.3 66.2" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(245.3 66.2) rotate(0)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path transform="translate(245.3 66.2) rotate(80)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M249.9 93.4 Q249.9 86.6 255.9 79.9" stroke="#91713f" stroke-linecap="round" stroke-width="1.5"/><path d="M255.9 79.9 Q255.9 74.6 252.8 69.2" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M252.8 69.2 Q252.8 67.2 245.3 65.2" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(245.3 65.2) rotate(-102)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path transform="translate(245.3 65.2) rotate(-22)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M252.8 69.2 Q252.8 65.1 254.7 61.0" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(254.7 61.0) rotate(-27)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(254.7 61.0) rotate(53)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path d="M255.9 79.9 Q255.9 77.5 265.9 75.1" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M265.9 75.1 Q265.9 70.9 266.0 66.6" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(266.0 66.6) rotate(-40)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path transform="translate(266.0 66.6) rotate(40)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path d="M265.9 75.1 Q265.9 75.0 274.4 75.0" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(274.4 75.0) rotate(49)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path transform="translate(274.4 75.0) rotate(129)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path d="M249.5 112.7 Q249.5 113.4 268.7 114.1" stroke="#91713f" stroke-linecap="round" stroke-width="2.8"/><path d="M268.7 114.1 Q268.7 108.3 277.7 102.5" stroke="#91713f" stroke-linecap="round" stroke-width="1.5"/><path d="M277.7 102.5 Q277.7 96.9 277.3 91.3" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M277.3 91.3 Q277.3 88.4 271.2 85.5" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(271.2 85.5) rotate(-86)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/><path transform="translate(271.2 85.5) rotate(-6)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M277.3 91.3 Q277.3 88.6 283.7 85.8" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(283.7 85.8) rotate(9)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path transform="translate(283.7 85.8) rotate(89)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M277.7 102.5 Q277.7 100.1 287.8 97.8" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M287.8 97.8 Q287.8 93.7 290.3 89.7" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(290.3 89.7) rotate(-23)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path transform="translate(290.3 89.7) rotate(57)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M287.8 97.8 Q287.8 97.4 296.3 97.1" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(296.3 97.1) rotate(46)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path transform="translate(296.3 97.1) rotate(126)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path d="M268.7 114.1 Q268.7 117.9 281.3 121.6" stroke="#91713f" stroke-linecap="round" stroke-width="1.5"/><path d="M281.3 121.6 Q281.3 118.8 290.9 115.9" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M290.9 115.9 Q290.9 111.9 293.8 107.9" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(293.8 107.9) rotate(-20)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(293.8 107.9) rotate(60)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#ad8942" opacity=".89"/><path d="M290.9 115.9 Q290.9 114.8 299.1 113.7" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(299.1 113.7) rotate(35)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#71986c" opacity=".89"/><path transform="translate(299.1 113.7) rotate(115)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M281.3 121.6 Q281.3 124.1 291.3 126.6" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path d="M291.3 126.6 Q291.3 124.7 298.9 122.9" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(298.9 122.9) rotate(24)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(298.9 122.9) rotate(104)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path d="M291.3 126.6 Q291.3 128.8 298.6 131.0" stroke="#91713f" stroke-linecap="round" stroke-width="0.7"/><path transform="translate(298.6 131.0) rotate(81)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#23816b" opacity=".89"/><path transform="translate(298.6 131.0) rotate(161)" d="M0 0 Q-9 -7 0 -17 Q9 -7 0 0" fill="#408679" opacity=".89"/></svg><!-- Access / Registration Request Form (Zero member names/counts leaked!) -->
         <div id="accessJoinPanel" hidden role="tabpanel" aria-labelledby="accessTabsJoin" class="bg-[var(--background)] border border-emerald-700/40 rounded-xl p-4 space-y-3">
           <div class="space-y-0.5">
             <div class="font-bold text-sm text-emerald-900">طلب الانضمام إلى الشجرة</div>
@@ -4986,6 +5111,9 @@ function validFamilyPassword(value) {
         vDecBtn.className = isDecGroup
           ? 'px-2 py-1 rounded-md font-bold bg-amber-600 text-white whitespace-nowrap'
           : idleCls;
+      }
+      for(const button of [allBtn,maleBtn,femaleBtn,vAllBtn,vLivBtn,vDecBtn]){
+        if(button)button.setAttribute('aria-pressed',String(button.classList.contains('text-white')));
       }
       if (vSubSel) {
         vSubSel.classList.toggle('hidden', !isDecGroup);
@@ -8823,12 +8951,15 @@ function validFamilyPassword(value) {
       const svg = document.getElementById('treeSvg');
       const rect = svg.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const tk = targetScale ? targetScale : Math.max(0.85, Math.min(1.45, cam.k));
+      const tk = document.body.classList.contains('ui-mobile')
+        ? Math.max(1.55,targetScale || 0)
+        : targetScale || Math.max(0.85, Math.min(1.45, cam.k));
       const tx = rect.width / 2 - pos.cx * tk;
       const ty = rect.height / 2 - pos.cy * tk;
       animateCameraTo(tx, ty, tk, instant ? 0 : 420);
     }
 
+    let phoneStartTree = null;
     function fitTreeToViewport(instant = false) {
       const svg = document.getElementById('treeSvg');
       const rect = svg.getBoundingClientRect();
@@ -8839,15 +8970,22 @@ function validFamilyPassword(value) {
       const w = Math.max(300, b.maxX - b.minX + pad * 2);
       const h = Math.max(250, b.maxY - b.minY + pad * 2);
       const phone=document.body.classList.contains('ui-mobile');
-      const above=phone ? document.getElementById('touchQuick').offsetHeight+10 : 0;
-      const below=phone ? document.getElementById('touchZoom').offsetHeight+12 : 0;
-      let k=Math.min(rect.width/w,Math.max(rect.height-above-below,rect.height*.42)/h);
+      // Start on a legible branch once per tree. Subsequent fits show the full drawing.
+      if(phone && phoneStartTree!==activeTreeId && layoutPositions.size && instant!==true){
+        const root=layoutPositions.get(1) || layoutPositions.values().next().value;
+        phoneStartTree=activeTreeId;
+        const scale=1.12;
+        const available=rect.height;
+        animateCameraTo(rect.width/2-root.cx*scale,available*(available<210 ? .54 : .69)-root.cy*scale,scale,0);
+        return;
+      }
+      let k=Math.min(rect.width/w,rect.height/h);
       k = Math.max(0.05, Math.min(1.35, k));
 
       const midX = (b.minX + b.maxX) / 2;
       const midY = (b.minY + b.maxY) / 2;
       const tx = rect.width / 2 - midX * k;
-      const ty = (rect.height+above-below)/2 - midY*k;
+      const ty = rect.height/2 - midY*k;
       const isInitialUnset = (cam.k === 1 && cam.x === 0 && cam.y === 0);
       animateCameraTo(tx, ty, k, (instant === true || isInitialUnset) ? 0 : 380);
     }
@@ -13071,6 +13209,9 @@ function validFamilyPassword(value) {
       document.getElementById('colorModeGroup').classList.toggle('hidden', !isDiag);
       document.getElementById('notesToolbarGroup').classList.toggle('hidden', !isDiag);
 
+      for(const [id,current] of [['tabDiagram',isDiag],['tabDirectory',isDir],['tabInsights',isIns]]){
+        document.getElementById(id).setAttribute('aria-pressed',String(current));
+      }
       const activeTabCls = 'px-2.5 py-1 rounded-md font-bold bg-[var(--card)] text-[var(--foreground)] shadow-sm whitespace-nowrap';
       const idleTabCls = 'px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap';
       document.getElementById('tabDiagram').className = isDiag ? activeTabCls : idleTabCls;
@@ -13107,12 +13248,6 @@ function validFamilyPassword(value) {
 
     document.querySelectorAll('.depth-btn').forEach(btn => {
       btn.addEventListener('click', () => setExpansionDepth(Number(btn.dataset.depth), true));
-    });
-
-    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-      const tb = document.getElementById('secondaryToolbar');
-      tb.classList.toggle('hidden');
-      tb.classList.toggle('flex');
     });
 
     // Unified Taskbar Dropdown Menus & True Fullscreen Toggle (F11)
@@ -13191,7 +13326,7 @@ function validFamilyPassword(value) {
     document.getElementById('zoomInBtn').addEventListener('click', () => {
       const svg = document.getElementById('treeSvg').getBoundingClientRect();
       const mx = svg.width / 2, my = svg.height / 2;
-      const nk = Math.min(3.2, cam.k * 1.22);
+      const nk = Math.min(3.2, cam.k * (document.body.classList.contains('ui-mobile') ? 1.45 : 1.22));
       cam.x = mx - ((mx - cam.x) / cam.k) * nk;
       cam.y = my - ((my - cam.y) / cam.k) * nk;
       cam.k = nk;
@@ -13200,7 +13335,7 @@ function validFamilyPassword(value) {
     document.getElementById('zoomOutBtn').addEventListener('click', () => {
       const svg = document.getElementById('treeSvg').getBoundingClientRect();
       const mx = svg.width / 2, my = svg.height / 2;
-      const nk = Math.max(0.06, cam.k / 1.22);
+      const nk = Math.max(0.06, cam.k / (document.body.classList.contains('ui-mobile') ? 1.45 : 1.22));
       cam.x = mx - ((mx - cam.x) / cam.k) * nk;
       cam.y = my - ((my - cam.y) / cam.k) * nk;
       cam.k = nk;
@@ -13214,9 +13349,9 @@ function validFamilyPassword(value) {
         const distance=x*x+y*y;
         if(distance<nearest){target=id;nearest=distance;}
       }
-      if(target!==null)centerOnNode(target,Math.max(cam.k,1.55));
+      if(target!==null)centerOnNode(target,Math.max(cam.k,1.85));
     });
-    document.getElementById('zoomFitBtn').addEventListener('click', fitTreeToViewport);
+    document.getElementById('zoomFitBtn').addEventListener('click', () => fitTreeToViewport(true));
 
     document.getElementById('dirGenFilter').addEventListener('change', renderDirectory);
     document.getElementById('filterNameInput').addEventListener('input', renderDirectory);
@@ -13428,7 +13563,7 @@ function validFamilyPassword(value) {
         grp.setAttribute('transform', `translate(${state.x.toFixed(2)}, ${state.y.toFixed(2)}) scale(${state.k.toFixed(4)})`);
       }
 
-      function fit() {
+      function fit(readable=false) {
         const rect = svg.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         const pad = 18;
@@ -13438,6 +13573,20 @@ function validFamilyPassword(value) {
         const k = Math.max(0.05, Math.min(1.32, Math.min(rect.width / w, rect.height / h)));
         const midX = (b.minX + b.maxX) / 2;
         const midY = (b.minY + b.maxY) / 2;
+        if(readable && document.body.classList.contains('ui-mobile')){
+          const personal=svgId==='personalTreeSvg';
+          const node=grp.querySelector(personal ? '[data-pt-node="'+personalTreeTargetId+'"]' : '[data-kin-node="'+kinIdA+'"]');
+          const transform=node?.transform.baseVal.getItem(0)?.matrix;
+          if(transform){
+            const scale=Math.max(1.35,Math.min(1.8,(rect.width-14)/Math.max(1,node.getBBox().width)));
+            const place=(center,focus,size,span)=>span*scale<=size ? size/2-center*scale : size/2-focus*scale;
+            state.k=scale;
+            state.x=place(midX,transform.e,rect.width,w);
+            state.y=place(midY,transform.f,rect.height,h);
+            apply();
+            return;
+          }
+        }
         state.k = k;
         state.x = rect.width / 2 - midX * k;
         state.y = rect.height / 2 - midY * k;
@@ -13708,6 +13857,31 @@ function validFamilyPassword(value) {
     document.getElementById('ptZoomFitBtn').addEventListener('click', () => ptCam.fit());
 
     // =========================================================================
+
+    // Keep selection, results and the drawing independent of the phone's available height.
+    function setTreePage(id,page){
+      const modal=document.getElementById(id);
+      modal.dataset.page=page;
+      modal.querySelectorAll('[data-tree-page]').forEach(btn=>{
+        btn.setAttribute('aria-pressed',String(btn.dataset.treePage===page));
+      });
+      modal.querySelector('.graphTools').scrollTop=0;
+      if(page==='graph' && document.body.classList.contains('ui-mobile')){
+        requestAnimationFrame(()=>id==='kinshipModal' ? kinCam.fit(true) : ptCam.fit(true));
+      }
+    }
+    document.querySelectorAll('[data-tree-page]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const modal=btn.closest('.graphWindow');
+        if(modal.id==='kinshipModal' && btn.dataset.treePage!=='pair' && !(kinIdA && kinIdB)){
+          setTreePage(modal.id,'pair');
+          showToast('اختر الشخصين أولًا');
+          document.getElementById(kinIdA?'kinSearchB':'kinSearchA').focus();
+          return;
+        }
+        setTreePage(modal.id,btn.dataset.treePage);
+      });
+    });
     // 10. Multi-Path Kinship / Relationship Graph Engine & Upward Kinship Tree
     //     - Discovers ALL relationship links via males, females, mothers & spouses
     //     - Supports dual roles (e.g. Grandfather AND Maternal Uncle simultaneously!)
@@ -13908,6 +14082,7 @@ function validFamilyPassword(value) {
       document.getElementById('kinResultsB').classList.add('hidden');
       cancelPendingCloseTransition('kinshipModal');
       document.getElementById('kinshipModal').classList.remove('hidden');
+      setTreePage('kinshipModal',kinIdA && kinIdB ? 'result' : 'pair');
       updateWindowBackButtonsUI();
       refreshKinshipUI();
     }
@@ -15929,8 +16104,8 @@ function validFamilyPassword(value) {
       });
 
       kinCam.setBounds({ minX, maxX, minY, maxY });
-      kinCam.fit();
-      requestAnimationFrame(() => kinCam.fit());
+      kinCam.fit(true);
+      requestAnimationFrame(() => kinCam.fit(true));
     }
 
     let kinDropdownOpen = false;
@@ -16042,7 +16217,7 @@ function validFamilyPassword(value) {
 
       resBox.innerHTML = `
         <div class="space-y-2">
-          <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="kinSummary flex flex-wrap items-start justify-between gap-2">
             <div class="space-y-1 min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="px-2 py-0.5 rounded-md bg-emerald-700 text-white font-bold text-xs">🔗 ${formatArabicLinksCount(nLinks)}</span>
@@ -16050,10 +16225,10 @@ function validFamilyPassword(value) {
                 ${res.combinedRolesForB.length > 1 ? `<span class="px-2 py-0.5 rounded-md bg-sky-600/10 border border-sky-600/30 text-sky-900 font-bold text-xs">تعدد القرابة: ${escapeXml(res.combinedRolesForB.join(' + '))}</span>` : ''}
                 ${hiddenCnt > 0 ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 border border-amber-600/40 text-amber-950 font-bold text-xs">معروض: ${nLinks - hiddenCnt} من ${nLinks}</span>` : ''}
               </div>
-              <div class="text-emerald-800 font-bold text-sm">${escapeXml(res.title)}</div>
-              <div class="text-xs text-[var(--muted-foreground)]">تنتهي سلسلة الأجداد عند <strong class="text-[var(--foreground)]">${escapeXml(stopName)}</strong> • مرّر على أي اسم في المخطط لإظهار (+ إضافة ابن) و(✎ تعديل)</div>
+              <div class="kinLabel text-emerald-800 font-bold text-sm">${escapeXml(res.title)}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">تنتهي سلسلة الأجداد عند <strong class="text-[var(--foreground)]">${escapeXml(stopName)}</strong><span class="hoverHelp"> • مرّر على أي اسم في المخطط لإظهار (+ إضافة ابن) و(✎ تعديل)</span></div>
             </div>
-            <div class="flex flex-wrap gap-1.5 shrink-0">
+            <div class="kinLinks flex flex-wrap gap-1.5 shrink-0">
               ${activeDetailPath && activeDetailPath.peakId && activeDetailPath.peakId > 0 ? `<button type="button" data-kin-focus="${activeDetailPath.peakId}" class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-semibold hover:bg-emerald-800">🌿 فرع الجد المشترك</button>` : ''}
               <button type="button" data-kin-personal="${res.pA.id}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] font-semibold">👨‍👩‍👧‍👦 شجرة ${escapeXml(res.pA.n)}</button>
               <button type="button" data-kin-personal="${res.pB.id}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] font-semibold">👨‍👩‍👧‍👦 شجرة ${escapeXml(res.pB.n)}</button>
@@ -16153,6 +16328,7 @@ function validFamilyPassword(value) {
         box.classList.add('hidden');
         inp.value = '';
         refreshKinshipUI();
+        if(kinIdA && kinIdB) setTreePage('kinshipModal','result');
       });
     }
     setupKinSearch('kinSearchA', 'kinResultsA', 'a');
@@ -16456,6 +16632,7 @@ function validFamilyPassword(value) {
       }
       cancelPendingCloseTransition('personalTreeModal');
       document.getElementById('personalTreeModal').classList.remove('hidden');
+      setTreePage('personalTreeModal','graph');
       updateWindowBackButtonsUI();
       refreshPersonalTreeNoteBanner(uid, null);
       if (!document.getElementById('ptLinksPanel').classList.contains('hidden')) {
@@ -18019,7 +18196,7 @@ function validFamilyPassword(value) {
       if (ptSkipFitOnce) {
         ptSkipFitOnce = false;
       } else {
-        requestAnimationFrame(() => ptCam.fit());
+        requestAnimationFrame(() => ptCam.fit(true));
       }
     }
 
@@ -18058,6 +18235,7 @@ function validFamilyPassword(value) {
 
     function setPtEditLayoutMode(enabled) {
       ptEditLayoutMode = !!enabled;
+      if(enabled) setTreePage('personalTreeModal','graph');
       const btn = document.getElementById('ptToggleEditLayoutBtn');
       const bar = document.getElementById('ptEditLayoutBar');
       const svg = document.getElementById('personalTreeSvg');
@@ -18247,6 +18425,7 @@ function validFamilyPassword(value) {
         document.getElementById('ptFatherFamilyResults').classList.add('hidden');
         document.getElementById('ptMotherFamilyResults').classList.add('hidden');
         renderPersonalTreeLinksPanel();
+        if(document.body.classList.contains('ui-mobile')) panel.scrollIntoView({block:'start'});
       }
     });
     document.getElementById('ptCloseLinksPanelBtn').addEventListener('click', () => {
@@ -18868,11 +19047,33 @@ function validFamilyPassword(value) {
 
     window.addEventListener('themechange', () => renderTree(false));
     window.addEventListener('resize', () => {
-      if (activeTab === 'diagram') fitTreeToViewport();
-      if (!document.getElementById('personalTreeModal').classList.contains('hidden')) ptCam.fit();
-      if (!document.getElementById('kinshipModal').classList.contains('hidden') && kinIdA && kinIdB) kinCam.fit();
+      if(activeTab==='diagram' && !document.body.classList.contains('ui-mobile')) fitTreeToViewport();
+      if (!document.getElementById('personalTreeModal').classList.contains('hidden')) ptCam.fit(true);
+      if (!document.getElementById('kinshipModal').classList.contains('hidden') && kinIdA && kinIdB) kinCam.fit(true);
     });
 
+
+    // Keep the same part of the branch centered on rotation and browser chrome changes.
+    if(window.ResizeObserver){
+      let lastPhoneSize=null;
+      new ResizeObserver(([entry])=>{
+        const {width,height}=entry.contentRect;
+        if(!width || !height || !document.body.classList.contains('ui-mobile')){
+          lastPhoneSize=null;
+          return;
+        }
+        if(lastPhoneSize && activeTab==='diagram' && layoutPositions.size){
+          if(cam.k<0.8) fitTreeToViewport(true);
+          else{
+            cancelCameraAnimation();
+            cam.x+=(width-lastPhoneSize.width)/2;
+            cam.y+=(height-lastPhoneSize.height)/2;
+            applyCameraTransform();
+          }
+        }
+        lastPhoneSize={width,height};
+      }).observe(document.getElementById('treeSvg'));
+    }
     // =========================================================================
     // 11C. Comprehensive Visual, Theme, Colors, Tree Shape & Position Settings
     // =========================================================================
@@ -23508,6 +23709,15 @@ function validFamilyPassword(value) {
       document.body.classList.toggle('ui-mobile', mode === 'mobile');
       document.body.classList.toggle('ui-desktop', mode === 'desktop');
       const dHeader = document.getElementById('desktopHeader');
+      // Reuse the same controls and event handlers in both layouts.
+      const phoneOptions=document.getElementById('phoneTreeOptions');
+      const guide=document.getElementById('touchGuide');
+      if(mode==='mobile' && guide.parentElement!==phoneOptions){
+        phoneOptions.append(densityButton,guide);
+      }else if(mode==='desktop' && guide.parentElement===phoneOptions){
+        document.querySelector('#touchZoom>div').prepend(densityButton);
+        document.getElementById('diagramView').append(guide);
+      }
       const mHeader = document.getElementById('mobileTopHeader');
       const mNav = document.getElementById('mobileBottomNav');
       if (dHeader) dHeader.classList.toggle('hidden', mode === 'mobile');
@@ -23531,8 +23741,8 @@ function validFamilyPassword(value) {
       }
       if (fitAfter && typeof canViewActiveTree === 'function' && canViewActiveTree() && (wasMobile !== (mode === 'mobile'))) {
         requestAnimationFrame(() => {
-          const zf = document.getElementById('zoomFitBtn');
-          if (zf) zf.click();
+          if(mode==='mobile') phoneStartTree=null;
+          fitTreeToViewport();
         });
       }
     }
@@ -23709,13 +23919,13 @@ function validFamilyPassword(value) {
       dockSwitch.setAttribute('aria-checked',String(wide));
       requestAnimationFrame(syncMobileFixedBarsGeometry);
     }
-    try{setDockRows(localStorage.getItem(dockKey)==='2');}catch{}
+    try{setDockRows(localStorage.getItem(dockKey)!=='1');}catch{setDockRows(true)}
     dockSwitch.addEventListener('click',()=>{
       const wide=dockSwitch.getAttribute('aria-checked')!=='true';
       setDockRows(wide);
       requestAnimationFrame(()=>{
         syncMobileFixedBarsGeometry();
-        if(activeTab==='diagram' && canViewActiveTree())fitTreeToViewport();
+        if(activeTab==='diagram' && canViewActiveTree())fitTreeToViewport(true);
       });
       try{localStorage.setItem(dockKey,wide?'2':'1');}catch{}
       closeMobileMoreSheet();
@@ -23861,7 +24071,7 @@ function validFamilyPassword(value) {
     function setCloudSavedBadge(text, clsExtra = '') {
       const badge = document.getElementById('statSavedBadge');
       if (!badge) return;
-      badge.textContent = text;
+      badge.textContent = String(text).replace(/^•\s*/, '');
       badge.className = `whitespace-nowrap font-semibold ${clsExtra}`;
       badge.classList.remove('hidden');
     }
