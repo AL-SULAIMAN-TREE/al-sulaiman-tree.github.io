@@ -1503,8 +1503,249 @@ body.ui-mobile #calendarModal #calMonthGrid button[data-cal-day]:not(.hidden){fo
  body.ui-mobile #diagramView #touchZoom>div{grid-template-columns:minmax(0,1fr)}
  body.ui-mobile #diagramView #touchZoom>div>button:not(.hidden){font-size:20px!important}
 }
+/* Full canvas until the reader asks for tools. */
+#expandTools,.treeOnly .foldTools,body:has(#diagramView.hidden) .foldTools{display:none}
+body.treeOnly:not(.tree-access-locked):has(#diagramView:not(.hidden)) :is(#desktopHeader,#mobileTopHeader,#mobileBottomNav,#mainTreeFilterBar,#touchZoom,#touchQuick,#touchGuide){display:none!important}
+body.treeOnly.ui-mobile #mainWorkspaceWrap{inset:0!important}
+body.treeOnly #mainWorkspaceWrap #diagramView:not(.hidden){display:block}
+body.treeOnly #diagramView #expandTools{
+ position:absolute;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:16;
+ display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;padding:6px 18px;
+ font-weight:bold;font-size:18px;border-radius:19px;color:white;background:#103749;border:1px solid #ffffff59;
+ box-shadow:0 4px 14px #09273829
+}
+body.treeOnly.ui-mobile #diagramView #expandTools{min-height:60px!important;font-size:21px!important}
+#expandTools svg{color:var(--jade)}
+#expandTools:hover,#expandTools:active{background:#095958}
+body:not(.treeOnly) :is(#desktopHeader,#mobileTopHeader) .foldTools{
+ display:flex;align-items:center;justify-content:center;min-width:48px;min-height:45px;
+ background:var(--jade);color:var(--midnight);border-radius:14px;flex:none
+}
+body:not(.treeOnly) #mobileTopHeader #foldPhoneTools{width:54px;height:54px}
+.foldTools svg{transform:rotate(180deg)}
+body:not(.treeOnly) #mobileTopHeader{animation:showTools .2s ease-out}
+body:not(.treeOnly) #desktopHeader{animation:showTools .22s ease-out}
+@keyframes showTools{from{transform:translateY(-45%);opacity:.4}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){body:not(.treeOnly) :is(#desktopHeader,#mobileTopHeader){animation:none}}
+body.treeOnly #toastNotice{bottom:max(15px,env(safe-area-inset-bottom))!important}
+body #confirmModal{z-index:96}
+body #toastNotice{z-index:100;pointer-events:none}
+/* Shared account shell */
+#authModal{--line:color-mix(in srgb,var(--foreground) 13%,var(--card));--pale:color-mix(in srgb,var(--card) 92%,#72cbb5);--ink:#0c4350;background:#071f30a8;backdrop-filter:blur(5px)}
+#authModal>div{width:min(100%,1050px);max-width:none;height:91dvh;max-height:960px;box-shadow:0 25px 88px #061c2d52;border:0;border-radius:25px;font-size:16px}
+#authModal>div>div:first-child{background:linear-gradient(120deg,#0e293e,#125455);color:white;padding:16px 22px;border:0}
+#authModal #authModalTitle{font-size:23px;color:white;font-weight:800}
+#authModal #authHeaderRoleBadge{color:var(--jade);background:#ffffff0e;border-color:#ffffff30;font-size:15px;white-space:normal;padding:5px 12px}
+#authModal button,#authModal :is(input:not([type=checkbox]),select){min-height:45px;font-weight:600;font-size:16px;border-radius:12px}
+#authModal button{padding:7px 15px}
+#authModal button:hover:not(:disabled),#authModal summary:hover{box-shadow:inset 0 0 0 2px #53ad99}
+#authModal :is(input,button,select,summary):focus-visible,#expandTools:focus-visible,.foldTools:focus-visible{outline:3px solid #cc9332;outline-offset:2px}
+#authModal .sessionTools{display:flex;gap:8px}
+#authModal #authLogoutBtn{color:#ffe5d8;background:#ffffff0a;border:1px solid #ffffff50}
+#authModal #closeAuthModalBtn{background:var(--jade);color:var(--ink)}
+#authModal #accountScroll{padding:0!important;background:var(--background);min-height:0!important;overscroll-behavior:contain;scrollbar-gutter:stable}
+#authModal #authLoggedInView{margin:0}
+#authModal #authAdminTabsBar{background:var(--card);padding:12px 18px;gap:8px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:8}
+#authModal #authAdminTabsBar button{justify-content:center;flex:1;background:var(--card);color:var(--foreground);border-color:var(--line);min-height:48px}
+#authModal #authAdminTabsBar button[aria-pressed=true]{background:var(--lagoon);color:#fff}
+#authModal [id^=authPane]{margin:0 auto;max-width:1000px;padding:20px 24px 36px;line-height:1.6}
+#authModal [hidden]{display:none!important}
+#authModal :is(#authPaneUsers,#authPaneMyProfile) :is(input:not([type=checkbox]),select){background:var(--card);border:1px solid var(--line);padding:7px 12px;max-width:100%}
+#authModal input[type=checkbox]{height:23px;width:23px;flex:none;accent-color:var(--lagoon)}
+#authModal .text-xs,#authModal .text-sm{font-size:16px}
+#authModal :is(#authPaneUsers,#authPaneMyProfile) :is(div,span,label){min-width:0;overflow-wrap:anywhere}
+#authModal .accountLead,#authModal .accountMeta,#authModal #accountEditHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#authModal .accountLead h3,#authModal #accountEditTitle{font-size:23px;font-weight:800}
+#authModal #addAccount,#authModal #accountReturn{background:var(--lagoon);color:white}
+#authModal #accountStates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+#authModal #accountStates button{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;gap:4px;background:var(--card);color:var(--foreground);font-size:17px;min-height:63px;border:1px solid var(--line);border-radius:16px}
+#accountStates b{padding:2px 10px;border-radius:10px;background:var(--pale);font-size:20px}
+#authModal #accountStates button[aria-pressed=true]{background:#103749;color:white;border-color:transparent}
+#accountStates [aria-pressed=true] b{color:var(--jade);background:#ffffff12}
+#authModal .accountFilters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.findAccount{position:relative;display:flex;align-items:center}
+.findAccount svg{position:absolute;right:14px;color:var(--muted-foreground)}
+#authModal #authPaneUsers #accountQuery{padding-inline-start:46px;width:100%;min-height:52px;font-weight:500}
+#authModal .accountMeta{font-weight:600;margin-top:5px;color:var(--muted-foreground)}
+#authModal #accountReset{color:var(--foreground);text-decoration:underline;text-underline-offset:5px;padding-inline:4px}
+.accountPages{display:flex;gap:8px;justify-content:center;align-items:center;margin:8px 0 12px}
+#authModal .accountPages button{background:var(--pale);color:var(--foreground);border:1px solid var(--line);min-width:105px}
+.accountPages button:disabled{opacity:.55;cursor:default}
+.accountPages select{text-align:center;cursor:pointer}
+#authModal #accountRows{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#authModal #accountRows .accountRow{
+ display:grid;width:100%;grid-template-columns:50px minmax(0,1fr) 132px 110px 95px;align-items:center;gap:12px;text-align:right;
+ background:var(--card);color:var(--foreground);padding:13px 16px;border-radius:0;line-height:1.5
+}
+#authModal #accountRows .accountRow+.accountRow{border-top:1px solid var(--line)}
+#authModal #accountRows .accountRow:hover{background:var(--pale)}
+.monogram{display:grid;place-items:center;width:46px;height:46px;font-size:22px;font-weight:800;border-radius:16px;background:#d9f4ed;color:#0f5650}
+.accountRow:nth-child(3n+2) .monogram{color:#284d79;background:#e2ecfa}
+.accountRow:nth-child(3n+3) .monogram{color:#764512;background:#f9e9d0}
+.accountWho{display:flex;flex-direction:column;gap:3px}
+.accountWho strong{font-size:18px}
+.accountWho bdi{font-size:15px;font-weight:500;color:var(--muted-foreground);overflow-wrap:anywhere}
+.accountOpen{background:var(--pale);padding:7px;border-radius:12px;text-align:center;font-weight:700}
+.accountState{justify-self:start;background:#dcf6e9;color:#16513d;border-radius:50px;padding:3px 12px;font-size:15px;font-weight:700}
+[data-status=pending] .accountState{background:#ffedc7;color:#704400}
+[data-status=disabled] .accountState{background:#fce3e3;color:#842a35}
+#authModal #accountEditHead{margin:0 0 12px}
+#authModal :is(.permissionCard,#authCreateUserForm,#authPendingAccountsSection,#myProfileHeroCard,.profileGroup){padding:20px;border-radius:19px;border:1px solid var(--line);background:var(--card)}
+#authModal .permissionCard>div:first-child{display:grid;grid-template-columns:1fr;gap:18px}
+#authModal .permissionCard>div:first-child>div:first-child{padding:14px;border-radius:14px;background:var(--pale)}
+#authModal .permissionCard .font-bold.text-sm{font-size:22px}
+.roleFields label{display:flex;align-items:center;gap:15px;font-weight:700;flex-wrap:wrap}
+.roleHelp{color:var(--muted-foreground);margin:10px 0}
+.accountActions,.treeGrants{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#authModal .accountActions button{background:var(--background);color:var(--foreground);border:1px solid var(--line)}
+#authModal .accountActions [data-user-delete-id]{margin-inline-start:auto;background:#fff0ee;color:#8c2b27}
+#authModal .treeGrants{padding-top:15px;border-top:1px solid var(--line)}
+.treeGrants strong{width:100%}
+#authModal :is(.treeGrants,#authPendingAccountsList,#authCreateUserForm) label:has(input[type=checkbox]){display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:14px;border:1px solid var(--line);min-height:53px;color:var(--foreground)}
+#authModal :is(.treeGrants,#authPendingAccountsList,#authCreateUserForm) label:has(input:checked){background:var(--pale);border-color:#62ad9b}
+#authModal #accountIdentity{padding:20px;background:linear-gradient(130deg,#0f3044,#125853);color:white;border-radius:22px;border:0}
+#authModal #authCurrentUserAvatar{background:var(--sand);color:#193b46;border:3px solid #ffffff55;width:75px;height:75px;border-radius:26px;font-size:34px;font-weight:800}
+#authModal #authCurrentUserName{font-size:24px;white-space:normal}
+#authModal #authCurrentUserRolePill{background:#ffffff14;color:#c3f6e7;font-size:15px;border:1px solid #ffffff32}
+#authModal #authCurrentUserEmail{color:#fff;white-space:normal}
+#authModal #authCurrentUserPersonLineage{color:var(--jade)}
+#authModal #profileSecurity,#authModal #authJumpMyPersonBtn{background:#ffffff15;color:white;border:1px solid #ffffff66}
+#authModal #myProfileHeroCard :is(h3,.text-base){font-weight:800;font-size:23px}
+#authModal #myProfileHeroCard>.grid>div{background:var(--pale);border:0;padding:14px;border-radius:14px}
+#authModal #myProfileHeroCard>.grid>div>div:last-child{font-size:25px;color:var(--foreground)}
+.profileActions{display:flex;gap:9px;flex-wrap:wrap}
+#authModal .profileActions button{flex:auto}
+#authModal #myProfOpenTreeBtn{background:var(--lagoon);color:#fff}
+#authModal #profileCollections,#authModal #myProfileCloseCircleBox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+#authModal .profileGroup{padding:0;overflow:hidden}
+#authModal summary{cursor:pointer;padding:14px;font-size:18px;font-weight:700}
+#authModal summary :is(b,span){color:var(--foreground);padding-inline:8px;background:var(--pale);border-radius:10px}
+.profileGroup>div{padding:14px}
+.profileGroup[open]>summary,.relativeGroup{background:var(--pale)}
+.relativeGroup{border-radius:14px}
+.relativeGroup>div{padding:8px}
+#authModal #profileScope{display:flex;gap:8px;flex-wrap:wrap}
+#profileScope div{background:var(--pale);padding:8px 14px;border-radius:14px}
+@media(max-width:820px){
+ #authModal #accountRows .accountRow{grid-template-columns:43px minmax(0,1fr) auto;gap:5px 10px;padding:12px}
+ .accountWho{grid-column:2/-1}
+ .accountWho strong{font-size:20px}
+ .accountRank{grid-column:2;grid-row:2;align-self:center;font-size:16px}
+ .accountState{grid-area:2/3;justify-self:end}
+ .accountOpen{grid-area:3/2/4/-1}
+ #authModal .accountFilters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .findAccount{grid-column:1/-1}
+ #authModal #accountStates{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-block:10px}
+ #authModal #accountStates button{padding:6px 11px}
+ #authModal .accountPages button{min-width:0;padding:5px}
+ #authModal .accountPages{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:5px}
+ #authModal .accountPages select{padding-inline:2px!important}
+}
+body.ui-mobile #authModal{padding:0!important}
+body.ui-mobile #authModal>div:first-child{height:100dvh!important;max-height:100dvh!important;border-radius:0!important;overflow:hidden!important;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body.ui-mobile #authModal #authAdminTabsBar{position:static;gap:6px!important;padding:8px!important;overflow:visible!important}
+body.ui-mobile #authModal #authAdminTabsBar button:not(.hidden){font-size:19px!important;min-height:55px!important;white-space:normal!important}
+body.ui-mobile:not(.role-admin) #authModal #authTabBtnMyProfile{grid-column:1/-1}
+body.ui-mobile #authModal #authHeaderRoleBadge{display:none}
+body.ui-mobile #authModal>div>div:first-child{padding:9px 12px!important}
+body.ui-mobile #authModal .sessionTools button:not(.hidden){font-size:19px!important;min-height:52px!important}
+body.ui-mobile #authModal #accountScroll{padding:0!important;overflow-y:auto!important}
+body.ui-mobile #authModal [id^=authPane]{padding:12px 10px 40px}
+body.ui-mobile #authModal .accountLead h3,body.ui-mobile #authModal #accountEditTitle{font-size:20px!important}
+body.ui-mobile #authModal #accountBrowser :is(button,select):not(.accountRow){font-size:18px!important;min-height:54px!important;padding-inline:7px}
+body.ui-mobile #authModal #accountBrowser #accountQuery{font-size:19px!important;padding-inline-end:6px}
+body.ui-mobile #authModal #accountBrowser #accountReset{min-height:44px!important}
+body.ui-mobile #authModal #accountBrowser .accountRow{font-size:19px!important}
+body.ui-mobile #authModal .accountWho bdi{font-size:17px}
+body.ui-mobile #authModal .accountOpen{grid-area:2/3;padding:8px 12px;font-size:18px;background:var(--lagoon);color:white}
+body.ui-mobile #authModal .accountRank{grid-column:1/3;justify-self:start}
+body.ui-mobile #authModal .accountState{grid-area:2/2;justify-self:end;font-size:16px;padding:4px 9px}
+body.ui-mobile #authModal :is(.permissionCard,#authCreateUserForm,#authPendingAccountsSection,#myProfileHeroCard,#accountIdentity){padding:13px}
+body.ui-mobile #authModal :is(.permissionCard,.treeGrants,#authCreateUserForm,#authPendingAccountsList) :is(input:not([type=checkbox]),select,label){width:100%}
+body.ui-mobile #authModal .accountActions{display:grid;grid-template-columns:1fr 1fr}
+body.ui-mobile #authModal .accountActions [data-user-delete-id]{grid-column:1/-1;width:100%}
+body.ui-mobile #authModal .accountActions button{padding:6px}
+body.ui-mobile #authModal #accountIdentity>div{width:100%;align-items:flex-start;flex-direction:column}
+body.ui-mobile #authModal #authCurrentUserAvatar{width:58px;height:58px;font-size:28px}
+body.ui-mobile #authModal #profileSecurity{width:100%}
+body.ui-mobile #authModal :is(#myProfileCloseCircleBox,#profileCollections){grid-template-columns:100%}
+body.ui-mobile #authModal #myProfileHeroCard>.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.ui-mobile #authModal #myProfileHeroCard>.grid>div{display:flex;flex-direction:column;justify-content:space-between;padding:10px}
+body.ui-mobile #authModal .profileActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.ui-mobile #authModal .profileActions button{padding:6px}
+body.ui-mobile #authModal .profileActions button:first-child{grid-column:1/-1}
+body.ui-mobile #authModal summary{font-size:20px;min-height:59px}
+@media(max-width:370px){
+ body.ui-mobile #authModal .accountRank{grid-row:2;grid-column:1/3}
+ body.ui-mobile #authModal .accountState{grid-area:2/3}
+ body.ui-mobile #authModal .accountOpen{grid-area:3/1/4/-1}
+ body.ui-mobile #authModal #accountBrowser .accountPages select{font-size:16px!important}
+}
+#authModal #authUsersListContainer[aria-busy=true]{opacity:.6;cursor:progress}
+#authModal .accountPages{scroll-margin-top:82px}
+#authModal .accountPages:focus-within{scroll-margin-bottom:6px}
+#authModal #accountRows:empty{padding:18px}
+#authModal #myProfileHeroCard .profileActions button{box-shadow:none;color:var(--foreground);background:var(--pale);border:1px solid var(--line);font-weight:bold}
+#authModal #myProfileHeroCard #myProfOpenTreeBtn{background:var(--lagoon);color:white}
+#authModal .accountLead{margin:0}
+#authModal #authCurrentUserPersonWrap{gap:8px}
+#authModal #authCurrentUserPersonWrap #authJumpMyPersonBtn{min-height:42px!important;font-size:16px!important}
+#authModal #accountRows .accountWho bdi{unicode-bidi:isolate}
+#authModal #authPendingAccountsSection [data-pend-card]{background:var(--background);border-radius:17px;padding:14px}
+#authModal .accountPages:first-of-type{margin-top:0}
+#authModal .accountPages button:disabled{opacity:.64}
+#authModal #authPaneUsers #accountBrowser .accountMeta{gap:8px}
+@media(min-width:821px){
+ #accountBrowser{display:grid;grid-template-columns:1fr auto;align-items:center}
+ #accountBrowser>*{grid-column:1/-1}
+ #accountBrowser .accountMeta{grid-column:1;padding-inline-end:24px}
+ #accountBrowser .accountPages:first-of-type{grid-column:2;margin-block:10px}
+ #authModal #accountRows .accountRow{padding-block:9px}
+ #authModal #accountStates{margin-block:10px}
+ #authModal #accountStates button{min-height:55px}
+}
+@media(min-width:371px) and (max-width:820px){
+ body.ui-mobile #authModal #accountStates{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.ui-mobile #authModal #accountBrowser #accountStates button{flex-direction:column;justify-content:center;line-height:1.25;gap:2px;padding:8px 0;min-height:68px!important;font-size:17px!important}
+ body.ui-mobile #authModal #accountStates b{font-size:19px}
+}
+body.ui-mobile #authModal #accountBrowser .accountMeta{margin-block:0}
+body.ui-mobile #authModal #accountBrowser .accountRow[data-status=pending] .accountState{padding-inline:5px}
+body.ui-mobile #authModal #authCurrentUserAvatar{font-size:26px;width:54px;height:54px}
+body.ui-mobile #authModal #accountIdentity>div{display:grid;grid-template-columns:auto 1fr}
+body.ui-mobile #authModal #authCurrentUserRolePill{white-space:normal}
+body.ui-mobile #authModal .accountPages{scroll-margin-top:8px}
+body.ui-mobile #authModal #authPendingAccountsSection [data-pend-card]>div:last-child{display:grid;grid-template-columns:1fr 1fr}
+body.ui-mobile #authModal #authPendingAccountsSection [data-pend-card]>div:last-child button{white-space:normal;padding:6px}
+body.ui-mobile #authModal #authCreateUserForm .grid{grid-template-columns:1fr}
+body.ui-mobile #authModal #authCreateUserForm .grid>*{grid-column:1}
+body.ui-mobile #authModal #authCreateUserForm input::placeholder{font-size:16px}
+@media(max-width:360px){
+ body.ui-mobile #authModal #authModalTitle{font-size:18px!important}
+ body.ui-mobile #authModal .sessionTools button:not(.hidden){padding-inline:7px!important;font-size:17px!important}
+ body.ui-mobile #authModal #authAdminTabsBar button:not(.hidden){font-size:18px!important}
+}
+body:has(#diagramView.hidden) #desktopHeader #foldDesktopTools,body:has(#diagramView.hidden) #mobileTopHeader #foldPhoneTools{display:none}
+/* Keep the trunk and the upper branches visible when the controls are folded. */
+body.treeOnly.ui-mobile #diagramView #expandTools{
+ top:auto;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:22px;
+ box-shadow:0 5px 14px #08263740
+}
+body.treeOnly.ui-mobile #expandTools svg{transform:rotate(180deg)}
+@media(min-width:821px){
+ body.ui-mobile #authModal #authAdminTabsBar{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.ui-mobile:not(.role-admin) #authModal #authAdminTabsBar{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.ui-mobile:not(.role-admin) #authModal #authTabBtnMyProfile{grid-column:auto}
+ body.ui-mobile #authModal .accountRow :is(.accountOpen,.accountState,.accountRank){grid-area:auto}
+}
+body.ui-mobile #authModal .accountRow[data-primary=true] .accountRank{font-size:15px}
+body.ui-mobile #authModal #myProfileHeroCard h3{font-size:21px!important}
+#authModal #accountRows .accountRow:focus-visible{outline-offset:-4px}
+#authModal #accountRows .emptyAccounts{padding:20px;text-align:center}
+body.ui-mobile #authModal #accountRows .accountRow{row-gap:9px}
+body.ui-mobile #authModal #accountBrowser .accountRow .accountOpen{padding:10px 12px}
 </style></head>
-<body class="tree-access-locked ui-desktop anim-enabled bg-[var(--background)] text-[var(--foreground)] antialiased h-screen flex flex-col overflow-hidden">
+<body class="treeOnly tree-access-locked ui-desktop anim-enabled bg-[var(--background)] text-[var(--foreground)] antialiased h-screen flex flex-col overflow-hidden">
 
   <!-- Unified Full-Screen Desktop Top Taskbar (شريط المهام العلوي للحاسوب) -->
   <header id="desktopHeader" class="bg-[var(--card)] border-b border-[var(--border)] px-2.5 py-1 shrink-0 z-30 shadow-sm space-y-1">
@@ -1544,6 +1785,7 @@ body.ui-mobile #calendarModal #calMonthGrid button[data-cal-day]:not(.hidden){fo
 
       <!-- Left: UI Mode Switcher + Account + Save + Fullscreen -->
       <div class="flex items-center gap-1.5 shrink-0">
+        <button id="foldDesktopTools" class="foldTools" type="button" title="إخفاء الأدوات وتوسيع الشجرة" aria-label="إخفاء الأدوات وتوسيع الشجرة"><svg width="29" height="29" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
         <button id="toggleUiModeBtn" type="button" class="px-2.5 py-1 rounded-lg border border-sky-600/40 bg-sky-600/10 text-sky-900 hover:bg-sky-600/20 font-semibold whitespace-nowrap" title="التبديل بين واجهة الحاسوب وواجهة الهواتف المحمولة">
           📱 واجهة الهاتف
         </button>
@@ -1729,6 +1971,7 @@ body.ui-mobile #calendarModal #calMonthGrid button[data-cal-day]:not(.hidden){fo
         <div id="mobileSearchResults" class="hidden absolute right-0 left-0 top-full mt-1 bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl overflow-y-auto z-50 divide-y divide-[var(--border)]"></div>
       </div>
       <select id="mobileTreeSwitcher" class="hidden bg-[var(--background)] border border-emerald-700/40 text-emerald-900 rounded-xl px-2 py-2 text-xs font-bold shrink-0 max-w-[130px]" title="تبديل الشجرة"></select>
+        <button id="foldPhoneTools" class="foldTools" type="button" title="إخفاء الأدوات وتوسيع الشجرة" aria-label="إخفاء الأدوات وتوسيع الشجرة"><svg width="29" height="29" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
     </div>
   </div>
 
@@ -1737,6 +1980,7 @@ body.ui-mobile #calendarModal #calMonthGrid button[data-cal-day]:not(.hidden){fo
 
     <!-- 1) Planar Crossing-Free Botanical Upward-Growing SVG Tree Canvas -->
     <main id="diagramView" class="flex-1 relative min-w-0 h-full select-none overflow-hidden bg-[var(--background)]">
+      <button id="expandTools" aria-expanded="false" aria-controls="desktopHeader mobileTopHeader mobileBottomNav mainTreeFilterBar touchZoom touchQuick" type="button" aria-label="إظهار أدوات الشجرة"><svg width="29" height="29" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg><span>الأدوات</span></button>
       <svg id="treeSvg" class="w-full h-full block touch-none">
         <defs>
           <linearGradient id="trunkWoodGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -3744,19 +3988,24 @@ body.ui-mobile #calendarModal #calMonthGrid button[data-cal-day]:not(.hidden){fo
   </div>
 
   <!-- Account Login, Roles/Permissions & Admin Approval Queue Modal -->
-  <div id="authModal" class="hidden fixed inset-0 bg-black/60 z-[80] flex items-center justify-center p-2 sm:p-4">
+  <div role="dialog" aria-labelledby="authModalTitle" aria-modal="true" id="authModal" class="hidden fixed inset-0 bg-black/60 z-[80] flex items-center justify-center p-2 sm:p-4">
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden text-xs">
       <!-- Header -->
       <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-2 min-w-0">
-          <h3 id="authModalTitle" class="font-bold text-sm sm:text-base truncate">🔐 حساب الشجرة والصلاحيات</h3>
+          <h3 id="authModalTitle" class="font-bold text-sm sm:text-base truncate">حسابي</h3>
           <span id="authHeaderRoleBadge" class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] font-bold whitespace-nowrap">زائر / فرد</span>
         </div>
+        <div class="sessionTools">
+            <button id="authLogoutBtn" type="button" class="px-3 py-1.5 rounded-lg border border-red-600/40 bg-red-500/10 text-red-700 hover:bg-red-500/20 font-bold shrink-0">
+              خروج
+            </button>
         <button id="closeAuthModalBtn" type="button" class="px-2.5 py-1 rounded-md hover:bg-[var(--secondary)] font-bold">✕ إغلاق</button>
+        </div>
       </div>
 
       <!-- Scrollable Body -->
-      <div class="flex-1 min-h-0 overflow-y-auto p-4 space-y-4">
+      <div id="accountScroll" class="flex-1 min-h-0 overflow-y-auto p-4 space-y-4">
         <!-- GUEST REDIRECT (Never leaks tree members inside modal!) -->
         <div id="authGuestView" class="space-y-3 text-center py-6">
           <div class="rounded-xl bg-amber-500/10 border border-amber-600/40 px-4 py-3 text-amber-950 font-semibold leading-relaxed">
@@ -3769,8 +4018,32 @@ body.ui-mobile #calendarModal #calMonthGrid button[data-cal-day]:not(.hidden){fo
 
         <!-- LOGGED-IN VIEW -->
         <div id="authLoggedInView" class="hidden space-y-4">
+          <!-- Tabs Bar -->
+          <div id="authAdminTabsBar" class="flex flex-wrap items-center gap-1.5 border-b border-[var(--border)] pb-2">
+            <button id="authTabBtnMyProfile" type="button" data-auth-tab="myprofile" class="px-3 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] flex items-center gap-1.5">
+              <span>ملفي الشخصي</span>
+            </button>
+            <button id="authTabBtnProposals" type="button" data-auth-tab="proposals" class="admin-only-el px-3 py-1.5 rounded-lg font-bold bg-amber-600 text-white flex items-center gap-1.5">
+              <span>طلبات التعديل</span>
+              <span id="authTabProposalsCountBadge" class="hidden px-1.5 py-0.5 rounded-full bg-red-600 text-white text-xs font-extrabold leading-none">0</span>
+            </button>
+            <button id="authTabBtnUsers" type="button" data-auth-tab="users" class="admin-only-el px-3 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] flex items-center gap-1.5">
+              <span>الحسابات</span>
+              <span id="authTabUsersPendingBadge" class="hidden px-1.5 py-0.5 rounded-full bg-red-600 text-white text-xs font-extrabold leading-none">0</span>
+            </button>
+            <button id="authTabBtnMyProposals" type="button" data-auth-tab="myproposals" class="px-3 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] flex items-center gap-1.5">
+              <span>طلباتي</span>
+              <span id="authTabMyProposalsBadge" class="hidden px-1.5 py-0.5 rounded-full bg-red-600 text-white text-xs font-extrabold leading-none">0</span>
+            </button>
+            <button id="authTabBtnSecurity" type="button" data-auth-tab="security" class="px-3 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]">
+              الأمان
+            </button>
+          </div>
+
+          <!-- PANE 0: Personal Family Profile, Close Circle, Favorites, Private Notes & Lineage Card -->
+          <div id="authPaneMyProfile" class="hidden space-y-4">
           <!-- Current User Summary Bar -->
-          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+          <div id="accountIdentity" class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
               <div id="authCurrentUserAvatar" class="w-10 h-10 rounded-full bg-emerald-700/15 border border-emerald-700/40 flex items-center justify-center text-lg shrink-0">👑</div>
               <div class="min-w-0">
@@ -3785,47 +4058,24 @@ body.ui-mobile #calendarModal #calMonthGrid button[data-cal-day]:not(.hidden){fo
                 </div>
               </div>
             </div>
-            <button id="authLogoutBtn" type="button" class="px-3 py-1.5 rounded-lg border border-red-600/40 bg-red-500/10 text-red-700 hover:bg-red-500/20 font-bold shrink-0">
-              🚪 تسجيل الخروج
-            </button>
+            <button type="button" id="profileSecurity">أمان الحساب</button>
           </div>
-
-          <!-- Tabs Bar -->
-          <div id="authAdminTabsBar" class="flex flex-wrap items-center gap-1.5 border-b border-[var(--border)] pb-2">
-            <button id="authTabBtnMyProfile" type="button" data-auth-tab="myprofile" class="px-3 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] flex items-center gap-1.5">
-              <span>🪪 ملفي العائلي</span>
-            </button>
-            <button id="authTabBtnProposals" type="button" data-auth-tab="proposals" class="admin-only-el px-3 py-1.5 rounded-lg font-bold bg-amber-600 text-white flex items-center gap-1.5">
-              <span>📥 طلبات التعديل</span>
-              <span id="authTabProposalsCountBadge" class="hidden px-1.5 py-0.5 rounded-full bg-red-600 text-white text-xs font-extrabold leading-none">0</span>
-            </button>
-            <button id="authTabBtnUsers" type="button" data-auth-tab="users" class="admin-only-el px-3 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] flex items-center gap-1.5">
-              <span>👥 الحسابات والصلاحيات</span>
-              <span id="authTabUsersPendingBadge" class="hidden px-1.5 py-0.5 rounded-full bg-red-600 text-white text-xs font-extrabold leading-none">0</span>
-            </button>
-            <button id="authTabBtnMyProposals" type="button" data-auth-tab="myproposals" class="px-3 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] flex items-center gap-1.5">
-              <span>📨 طلباتي المقدّمة</span>
-              <span id="authTabMyProposalsBadge" class="hidden px-1.5 py-0.5 rounded-full bg-red-600 text-white text-xs font-extrabold leading-none">0</span>
-            </button>
-            <button id="authTabBtnSecurity" type="button" data-auth-tab="security" class="px-3 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]">
-              🔐 الأمان والسياسة
-            </button>
-          </div>
-
-          <!-- PANE 0: Personal Family Profile, Close Circle, Favorites, Private Notes & Lineage Card -->
-          <div id="authPaneMyProfile" class="hidden space-y-4">
             <div id="myProfileHeroCard" class="bg-[var(--background)] border border-emerald-700/40 rounded-xl p-4 space-y-3"></div>
+            <details class="profileGroup" id="circlePanel">
+              <summary>أسرتي وأقاربي</summary>
             <div id="myProfileCloseCircleBox" class="space-y-3"></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="bg-[var(--background)] border border-amber-600/40 rounded-xl p-3 space-y-2">
-                <div class="font-bold text-sm text-amber-950">⭐ مفضّلة حسابي / اختصاراتي</div>
+            </details>
+            <div id="profileCollections">
+              <details class="profileGroup">
+                <summary>مفضّلتي <span id="favoriteCount"></span></summary>
                 <div id="authFavoritesList" class="space-y-1.5"></div>
-              </div>
-              <div class="bg-[var(--background)] border border-sky-600/35 rounded-xl p-3 space-y-2">
-                <div class="font-bold text-sm text-sky-900">🗒️ ملاحظاتي الخاصة (تظهر لي فقط)</div>
+              </details>
+              <details class="profileGroup">
+                <summary>ملاحظاتي الخاصة <span id="noteCount"></span></summary>
                 <div id="authPrivateNotesSummaryList" class="space-y-1.5"></div>
-              </div>
+              </details>
             </div>
+            <details class="profileGroup"><summary>الشجرات المتاحة لي</summary><div id="profileScope"></div></details>
           </div>
 
           <!-- PANE 1: Admin Approval Queue -->
@@ -3846,6 +4096,41 @@ body.ui-mobile #calendarModal #calMonthGrid button[data-cal-day]:not(.hidden){fo
 
           <!-- PANE 2: Admin Users & Permissions Manager -->
           <div id="authPaneUsers" class="hidden space-y-4">
+            <section id="accountBrowser" aria-label="دليل الحسابات">
+              <div class="accountLead">
+                <h3>إدارة الحسابات</h3>
+                <button type="button" id="addAccount">＋ حساب جديد</button>
+              </div>
+              <div id="accountStates" role="group" aria-label="حالة الحساب">
+                <button type="button" data-state="all">الكل <b></b></button>
+                <button type="button" data-state="pending">بالانتظار <b></b></button>
+                <button type="button" data-state="active">نشط <b></b></button>
+                <button type="button" data-state="disabled">معطّل <b></b></button>
+              </div>
+              <div class="accountFilters">
+                <label class="findAccount">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                  <input type="search" id="accountQuery" autocomplete="off" placeholder="ابحث بالاسم أو البريد أو النسب" aria-label="البحث بالاسم أو البريد أو النسب">
+                </label>
+                <select id="accountRole" aria-label="تصفية حسب الصلاحية">
+                  <option value="">كل الصلاحيات</option>
+                  <option value="admin">أدمن</option><option value="editor">محرر</option>
+                  <option value="member">عضو</option><option value="viewer">مشاهد</option>
+                </select>
+                <select id="accountOrder" aria-label="ترتيب الحسابات">
+                  <option value="recent">الأحدث أولًا</option><option value="alpha">حسب الاسم</option>
+                  <option value="old">الأقدم أولًا</option>
+                </select>
+              </div>
+              <div class="accountMeta"><span id="accountMatches" role="status"></span><button id="accountReset" type="button">مسح الفلاتر</button></div>
+              <nav class="accountPages" aria-label="صفحات الحسابات"></nav>
+              <div id="accountRows"></div>
+              <nav class="accountPages" aria-label="صفحات الحسابات أسفل القائمة"></nav>
+            </section>
+            <div id="accountEditHead" hidden>
+              <button type="button" id="accountReturn">→ الحسابات</button>
+              <strong id="accountEditTitle"></strong>
+            </div>
             <div id="authPendingAccountsSection" class="hidden bg-amber-500/10 border border-amber-600/40 rounded-xl p-3.5 space-y-2.5">
               <div class="font-bold text-sm text-amber-950">⏳ طلبات تسجيل ومطالعة بانتظار موافقة الأدمن</div>
               <div id="authPendingAccountsList" class="space-y-2.5"></div>
@@ -3898,10 +4183,7 @@ body.ui-mobile #calendarModal #calMonthGrid button[data-cal-day]:not(.hidden){fo
               </div>
             </form>
 
-            <div class="space-y-2">
-              <div class="font-bold text-sm">قائمة الحسابات والصلاحيات الحالية</div>
               <div id="authUsersListContainer" class="space-y-2"></div>
-            </div>
           </div>
 
           <!-- PANE 3: Member / Non-Admin Submitted Proposals -->
@@ -8976,7 +9258,7 @@ function validFamilyPassword(value) {
         phoneStartTree=activeTreeId;
         const scale=1.12;
         const available=rect.height;
-        animateCameraTo(rect.width/2-root.cx*scale,available*(available<210 ? .54 : .69)-root.cy*scale,scale,0);
+        animateCameraTo(rect.width/2-root.cx*scale,available*(available<210 ? .54 : document.body.classList.contains('treeOnly') ? .62 : .69)-root.cy*scale,scale,0);
         return;
       }
       let k=Math.min(rect.width/w,rect.height/h);
@@ -13195,6 +13477,7 @@ function validFamilyPassword(value) {
     });
 
     function switchTab(tab) {
+      if(tab!=='diagram' && document.body.classList.contains('treeOnly'))showTreeControls(true);
       activeTab = (tab === 'directory' || tab === 'insights') ? tab : 'diagram';
       const isDiag = activeTab === 'diagram';
       const isDir = activeTab === 'directory';
@@ -13256,6 +13539,35 @@ function validFamilyPassword(value) {
     const fileMenuBtn = document.getElementById('fileMenuBtn');
     const fileMenuPanel = document.getElementById('fileMenuPanel');
 
+    function showTreeControls(show){
+      const svg=document.getElementById('treeSvg');
+      const phone=document.body.classList.contains('ui-mobile');
+      const before=svg.getBoundingClientRect();
+      document.body.classList.toggle('treeOnly',!show);
+      document.getElementById('expandTools').setAttribute('aria-expanded',String(show));
+      if(!show){
+        closeTaskbarMenus();
+        document.body.classList.remove('mob-filters-open');
+        document.getElementById('mobToggleFiltersBtn').setAttribute('aria-expanded','false');
+        for(const id of ['searchResults','mobileSearchResults','legendBody'])document.getElementById(id).classList.add('hidden');
+        document.getElementById('legendArrow').textContent='▴';
+      }
+      if(phone)syncMobileFixedBarsGeometry();
+      else if(before.width && layoutPositions.size){
+        const after=svg.getBoundingClientRect();
+        cancelCameraAnimation();
+        if(cam.k<.85)fitTreeToViewport(true);
+        else{
+          cam.x+=(after.width-before.width)/2;
+          cam.y+=(after.height-before.height)/2;
+          applyCameraTransform();
+        }
+      }
+      const focusId=show?(phone?'foldPhoneTools':'foldDesktopTools'):'expandTools';
+      document.getElementById(focusId).focus({preventScroll:true});
+    }
+    document.getElementById('expandTools').addEventListener('click',()=>showTreeControls(true));
+    document.querySelectorAll('.foldTools').forEach(button=>button.addEventListener('click',()=>showTreeControls(false)));
     function closeTaskbarMenus() {
       if (viewMenuPanel) viewMenuPanel.classList.add('hidden');
       if (fileMenuPanel) fileMenuPanel.classList.add('hidden');
@@ -21922,23 +22234,185 @@ function validFamilyPassword(value) {
       `;
     }
 
+    // Keep the list and the selected editor independent of the underlying permissions.
+    const accounts = {page:1, size:20, status:'all', selected:null, creating:false, scroll:0};
+    const accountEl = id => document.getElementById(id);
+    const accountStatusOf = u => u.accountStatus==='pending' ? 'pending' : u.active===false ? 'disabled' : 'active';
+    const accountRoleOf = u => u.accountStatus==='pending' ? (u.requestedType==='viewer'?'viewer':'member') : u.role;
+    const accountSearchKey = value => normalizeArabic(String(value||'')).toLowerCase().replace(/[٠-٩]/g,n=>'٠١٢٣٤٥٦٧٨٩'.indexOf(n));
+    const accountLabels = {pending:'بالانتظار',active:'نشط',disabled:'معطّل'};
+    const accountNumber = n=>n.toLocaleString('ar-BH');
+    const accountSort = new Intl.Collator('ar',{numeric:true,sensitivity:'base'});
+
+    function resetAccountSearch(){
+      accounts.page=1;
+      accounts.status='all';
+      accountEl('accountQuery').value='';
+      accountEl('accountRole').value='';
+      accountEl('accountOrder').value='recent';
+    }
+    function clearAccountScreen(){
+      resetAccountSearch();
+      accounts.selected=null;
+      accounts.creating=false;
+      accounts.scroll=0;
+      pendingApprovalLinks.clear();
+      adminNewUserPersonId=0;
+      adminNewUserTreeId=DEFAULT_TREE_ID;
+      for(const id of ['accountRows','authUsersListContainer','authPendingAccountsList','adminNewUserPersonResults','adminNewUserSelectedBox','myProfileHeroCard','myProfileCloseCircleBox','authFavoritesList','authPrivateNotesSummaryList','profileScope','authCurrentUserName','authCurrentUserEmail','authCurrentUserPersonLineage','accountMatches']){
+        accountEl(id).replaceChildren();
+      }
+      accountEl('authCreateUserForm').reset();
+      accountEl('authPaneMyProfile').querySelectorAll('details').forEach(section=>section.open=false);
+      accountEl('accountEditTitle').textContent='';
+      accountEl('newUserAllowedTreesBox').replaceChildren();
+      accountEl('adminNewUserPersonResults').classList.add('hidden');
+      accountEl('authChangePwdForm').reset();
+    }
+
+    function renderAccountList(){
+      if(!isAdmin())return;
+      const all=authStore.users.filter(Boolean);
+      const query=accountSearchKey(accountEl('accountQuery').value).split(' ').filter(Boolean);
+      const role=accountEl('accountRole').value;
+      const order=accountEl('accountOrder').value;
+      const counts={all:all.length,active:0,disabled:0,pending:0};
+      const result=all.filter(u=>{
+        const status=accountStatusOf(u);
+        counts[status]++;
+        if(accounts.status!=='all' && status!==accounts.status)return false;
+        if(role && accountRoleOf(u)!==role)return false;
+        if(!query.length)return true;
+        const key=accountSearchKey([u.name,u.email,u.personLineage,u.requestedLineage].join(' '));
+        return query.every(word=>key.includes(word));
+      });
+      if(order==='alpha')result.sort((a,b)=>accountSort.compare(a.name,b.name));
+      else{
+        result.sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
+        if(order==='recent')result.reverse();
+      }
+      document.querySelectorAll('#accountStates button').forEach(btn=>{
+        btn.setAttribute('aria-pressed',String(btn.dataset.state===accounts.status));
+        btn.querySelector('b').textContent=accountNumber(counts[btn.dataset.state]);
+      });
+      const total=result.length, pages=Math.max(1,Math.ceil(total/accounts.size));
+      accounts.page=Math.min(pages,Math.max(1,accounts.page));
+      const start=(accounts.page-1)*accounts.size;
+      accountEl('accountMatches').textContent=total ? 'عرض '+accountNumber(start+1)+' إلى '+accountNumber(Math.min(start+accounts.size,total))+' من '+accountNumber(total) : 'لا توجد نتائج';
+      const options=Array.from({length:pages},(_,i)=>'<option value="'+(i+1)+'" '+(accounts.page===i+1?'selected':'')+'>صفحة '+accountNumber(i+1)+' من '+accountNumber(pages)+'</option>').join('');
+      for(const bar of document.querySelectorAll('.accountPages')){
+        bar.hidden=pages<=1;
+        bar.innerHTML='<button type="button" data-step="-1" '+(accounts.page===1?'disabled':'')+'>السابق</button><select aria-label="انتقل إلى صفحة">'+options+'</select><button type="button" data-step="1" '+(accounts.page===pages?'disabled':'')+'>التالي</button>';
+      }
+      const rows=accountEl('accountRows');
+      rows.replaceChildren();
+      if(!total){
+        rows.innerHTML='<p class="emptyAccounts">لا توجد حسابات مطابقة. جرّب اسمًا آخر أو امسح الفلاتر.</p>';
+        return;
+      }
+      for(const user of result.slice(start,start+accounts.size)){
+        const row=document.createElement('button');
+        row.type='button';
+        row.className='accountRow';
+        row.dataset.account=String(user.id);
+        const status=accountStatusOf(user);
+        row.dataset.status=status;
+        row.dataset.primary=String(Boolean(user.isPrimary));
+        const initials=Array.from((user.name||user.email||'؟').trim())[0]||'؟';
+        const roleName=user.isPrimary?'الأدمن الرئيسي':ROLE_META[accountRoleOf(user)]?.short||'عضو';
+        row.innerHTML='<span class="monogram" aria-hidden="true">'+escapeXml(initials)+'</span>'+
+          '<span class="accountWho"><strong>'+escapeXml(user.name||'دون اسم')+'</strong><bdi dir="ltr">'+escapeXml(user.email||'')+'</bdi></span>'+
+          '<span class="accountRank">'+escapeXml(roleName)+'</span><span class="accountState">'+accountLabels[status]+'</span>'+
+          '<span class="accountOpen">'+(status==='pending'?'مراجعة':'إدارة')+' ‹</span>';
+        rows.append(row);
+      }
+    }
+    function accountPage(page){
+      accounts.page=page;
+      renderAccountList();
+      accountEl('accountRows').previousElementSibling.scrollIntoView({block:'nearest'});
+    }
+    function openAccountEditor(id,create=false){
+      accounts.scroll=accountEl('accountScroll').scrollTop;
+      accounts.selected=id;
+      accounts.creating=create;
+      renderAuthModal();
+      accountEl('accountScroll').scrollTop=0;
+      accountEl('accountReturn').focus({preventScroll:true});
+    }
+    function leaveAccountEditor(){
+      const last=accounts.selected;
+      accounts.selected=null;
+      accounts.creating=false;
+      accountEl('newUserPassword').value='';
+      renderAuthModal();
+      accountEl('accountScroll').scrollTop=accounts.scroll;
+      const previous=[...accountEl('accountRows').children].find(el=>el.dataset.account===last);
+      (previous||accountEl('addAccount')).focus({preventScroll:true});
+    }
+    function renderAccountScreen(){
+      const user=accounts.selected!==null ? authStore.users.find(u=>String(u.id)===accounts.selected) : null;
+      if(!user)accounts.selected=null;
+      const editing=Boolean(user||accounts.creating);
+      accountEl('accountBrowser').hidden=editing;
+      accountEl('accountEditHead').hidden=!editing;
+      accountEl('accountEditTitle').textContent=accounts.creating?'حساب جديد':user?.accountStatus==='pending'?'مراجعة الطلب':'صلاحيات الحساب';
+      accountEl('authCreateUserForm').hidden=!accounts.creating;
+      accountEl('authUsersListContainer').hidden=!user || user.accountStatus==='pending';
+      if(!editing)renderAccountList();
+      if(accounts.creating){
+        renderAdminNewUserTreeControls();
+        renderSelectedPersonChip('adminNewUserSelectedBox',adminNewUserPersonId,'adminClearNewUserPersonBtn',adminNewUserTreeId);
+      }
+      return user;
+    }
+    const accountPane=accountEl('authPaneUsers');
+    accountPane.addEventListener('click',e=>{
+      if(!isAdmin())return;
+      const btn=e.target.closest('button');
+      if(!btn)return;
+      if(btn.dataset.account)return openAccountEditor(btn.dataset.account);
+      if(btn.id==='addAccount')return openAccountEditor(null,true);
+      if(btn.id==='accountReturn')return leaveAccountEditor();
+      if(btn.dataset.step)return accountPage(accounts.page+Number(btn.dataset.step));
+      if(btn.dataset.state)accounts.status=btn.dataset.state;
+      else if(btn.id==='accountReset')resetAccountSearch();
+      else return;
+      accounts.page=1;
+      renderAccountList();
+    });
+    accountEl('accountQuery').addEventListener('input',()=>{accounts.page=1;renderAccountList()});
+    accountPane.addEventListener('change',e=>{
+      if(!isAdmin())return;
+      if(e.target.matches('.accountPages select'))return accountPage(Number(e.target.value));
+      if(e.target.matches('#accountRole,#accountOrder')){
+        accounts.page=1;
+        renderAccountList();
+      }
+    });
     function openAuthModal(initialTab = null) {
       if (!getCurrentUser()) {
         enforceActiveTreeAccess();
         return;
       }
       if (initialTab) activeAuthTab = initialTab;
-      else if (isAdmin()) activeAuthTab = getPendingAccountRequestsCount() > 0 ? 'users' : (getPendingProposalsCount() > 0 ? 'proposals' : (isUserLinkedToFamilyTree(getCurrentUser()) ? 'myprofile' : 'users'));
+      else if(isAdmin())activeAuthTab='users';
       else if (typeof getUnreadProposalNotificationsCount === 'function' && getUnreadProposalNotificationsCount(getCurrentUser()) > 0) activeAuthTab = 'myproposals';
-      else activeAuthTab = isUserLinkedToFamilyTree(getCurrentUser()) ? 'myprofile' : 'myproposals';
+      else activeAuthTab='myprofile';
       const pwdMsg = document.getElementById('changePwdMsg');
       if (pwdMsg) pwdMsg.classList.add('hidden');
       cancelPendingCloseTransition('authModal');
       document.getElementById('authModal').classList.remove('hidden');
+      accounts.selected=null;
+      accounts.creating=false;
+
       renderAuthModal();
+      accountEl('accountScroll').scrollTop=0;
     }
 
     function closeAuthModal() {
+      accountEl('newUserPassword').value='';
+      accountEl('authChangePwdForm').reset();
       closeModalWithTransition('authModal');
     }
 
@@ -21980,7 +22454,7 @@ function validFamilyPassword(value) {
       if (!u) return;
 
       // Logged-in view
-      document.getElementById('authCurrentUserAvatar').textContent = meta.icon;
+      document.getElementById('authCurrentUserAvatar').textContent=Array.from((u.name||u.email||'؟').trim())[0]||'؟';
       document.getElementById('authCurrentUserName').textContent = u.name;
       document.getElementById('authCurrentUserEmail').textContent = u.email;
       const pWrap = document.getElementById('authCurrentUserPersonWrap');
@@ -21989,7 +22463,7 @@ function validFamilyPassword(value) {
       const linkedMember = u.personId ? getPersonInTree(homeTid, u.personId) : null;
       if (pWrap && pLinEl) {
         if (linkedMember) {
-          pLinEl.textContent = `🌿 مرتبط في «${getTreeDisplayName(homeTid)}» بـ: ${getTreeLineageText(homeTid, linkedMember.id, 5)} (ج${linkedMember.g})`;
+          pLinEl.textContent=getTreeDisplayName(homeTid);
           pWrap.classList.remove('hidden');
         } else {
           pWrap.classList.add('hidden');
@@ -22003,6 +22477,7 @@ function validFamilyPassword(value) {
       if (!admin && (activeAuthTab === 'proposals' || activeAuthTab === 'users')) {
         activeAuthTab = 'myproposals';
       }
+      accountEl('authModalTitle').textContent=admin?'لوحة الإدارة':'حسابي';
       document.getElementById('authTabBtnMyProposals').classList.toggle('hidden', admin);
 
       const tabCls = (id, active, isAdminTab = false, activeBg = 'bg-emerald-700') => {
@@ -22019,14 +22494,13 @@ function validFamilyPassword(value) {
       tabCls('authTabBtnMyProposals', activeAuthTab === 'myproposals', false, 'bg-sky-700');
       tabCls('authTabBtnSecurity', activeAuthTab === 'security', false, 'bg-emerald-700');
 
-      document.getElementById('authTabBtnMyProfile').classList.toggle('hidden', !isUserLinkedToFamilyTree(u));
-      document.getElementById('authPaneMyProfile').classList.toggle('hidden', activeAuthTab !== 'myprofile' || !isUserLinkedToFamilyTree(u));
+      document.getElementById('authPaneMyProfile').classList.toggle('hidden', activeAuthTab !== 'myprofile');
       document.getElementById('authPaneProposals').classList.toggle('hidden', activeAuthTab !== 'proposals' || !admin);
       document.getElementById('authPaneUsers').classList.toggle('hidden', activeAuthTab !== 'users' || !admin);
       document.getElementById('authPaneMyProposals').classList.toggle('hidden', activeAuthTab !== 'myproposals');
       document.getElementById('authPaneSecurity').classList.toggle('hidden', activeAuthTab !== 'security');
 
-      if (activeAuthTab === 'myprofile' && isUserLinkedToFamilyTree(u) && typeof renderMyProfilePane === 'function') {
+      if(activeAuthTab==='myprofile'){
         renderMyProfilePane(u);
       }
 
@@ -22048,10 +22522,8 @@ function validFamilyPassword(value) {
       }
 
       if (admin && activeAuthTab === 'users') {
-        renderAdminNewUserTreeControls();
-        renderSelectedPersonChip('adminNewUserSelectedBox', adminNewUserPersonId, 'adminClearNewUserPersonBtn', adminNewUserTreeId);
-
-        const pendingUsers = authStore.users.filter(x => x && x.accountStatus === 'pending');
+        const chosen=renderAccountScreen();
+        const pendingUsers=chosen?.accountStatus==='pending'?[chosen]:[];
         const pendSec = document.getElementById('authPendingAccountsSection');
         const pendList = document.getElementById('authPendingAccountsList');
         if (pendSec && pendList) {
@@ -22073,8 +22545,9 @@ function validFamilyPassword(value) {
                     <div dir="ltr" class="text-[var(--muted-foreground)] text-right">${escapeXml(pu.email)}</div>
                     <div class="text-emerald-800 font-semibold">الشجرة المطلوبة: ${escapeXml(reqTreeLabel)}</div>
                     ${pu.requestedNote ? `<div class="text-[var(--muted-foreground)]">ملاحظة: ${escapeXml(pu.requestedNote)}</div>` : ''}
+                    ${pu.requestedLineage ? `<div>النسب المطلوب ${escapeXml(pu.requestedLineage)}</div>` : ''}
                   </div>
-                  <select data-pend-role="${escapeXml(pu.id)}" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1 text-xs font-semibold">
+                  <select aria-label="صلاحية الحساب عند الموافقة" data-pend-role="${escapeXml(pu.id)}" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1 text-xs font-semibold">
                     <option value="member" ${pu.requestedType !== 'viewer' ? 'selected' : ''}>👤 فرد (اقتراحات)</option>
                     <option value="viewer" ${pu.requestedType === 'viewer' ? 'selected' : ''}>👁️ مشاهد (مطالعة فقط)</option>
                     <option value="editor">✏️ محرر مباشر</option>
@@ -22082,7 +22555,7 @@ function validFamilyPassword(value) {
                 </div>
                 <div class="space-y-1.5">
                   <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <select data-pend-tree-sel="${escapeXml(pu.id)}" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1 text-xs font-semibold">
+                    <select aria-label="شجرة الشخص" data-pend-tree-sel="${escapeXml(pu.id)}" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1 text-xs font-semibold">
                       ${treesIndex.trees.map(t => `<option value="${escapeXml(t.id)}" ${t.id === st.treeId ? 'selected' : ''}>🌲 ${escapeXml(t.name)}</option>`).join('')}
                     </select>
                     <input type="text" data-pend-person-search="${escapeXml(pu.id)}" placeholder="ابحث لربطه باسم في الشجرة المختارة..." class="sm:col-span-2 bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1 text-xs" />
@@ -22109,15 +22582,22 @@ function validFamilyPassword(value) {
               </div>
             `;
           }).join('');
+          const card=pendList.querySelector('[data-pend-card]');
+          const draft=card && pendingApprovalLinks.get(card.dataset.pendCard);
+          if(draft?.role){
+            card.querySelector('[data-pend-role]').value=draft.role;
+            card.querySelector('[data-pend-view-all]').checked=draft.all;
+            card.querySelectorAll('[data-pend-allow-tid]').forEach(box=>box.checked=draft.allowed.includes(box.dataset.pendAllowTid));
+          }
         }
 
-        const approvedUsers = authStore.users.filter(x => x && x.accountStatus !== 'pending');
+        const approvedUsers=chosen && chosen.accountStatus!=='pending'?[chosen]:[];
         document.getElementById('authUsersListContainer').innerHTML = approvedUsers.map(usr => {
           const rm = ROLE_META[usr.role] || ROLE_META.member;
           const uHomeTid = getUserHomeTreeId(usr);
           const uHomeLineage = usr.personId ? (getTreeLineageText(uHomeTid, usr.personId, 5) || usr.personLineage || ('فرد رقم ' + usr.personId)) : '';
           return `
-            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+            <div class="permissionCard bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2.5">
                 <div class="min-w-0 space-y-0.5">
                   <div class="flex flex-wrap items-center gap-1.5">
@@ -22133,22 +22613,27 @@ function validFamilyPassword(value) {
                     </div>
                   ` : '<div class="text-amber-800 font-semibold">ℹ️ غير مرتبط بفرد (يعتمد على صلاحيات المطالعة)</div>'}
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  ${usr.isPrimary ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-600/40 text-amber-950 font-bold">👑 أدمن دائم</span>` : `
-                    <select data-user-role-id="${escapeXml(usr.id)}" class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1 text-xs font-semibold">
+                <div class="roleFields">
+                  ${usr.isPrimary ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-600/40 text-amber-950 font-bold">👑 أدمن دائم · جميع الشجرات</span>` : `
+                    <label>دور الحساب
+                    <select aria-label="دور الحساب" data-user-role-id="${escapeXml(usr.id)}" class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1 text-xs font-semibold">
                       <option value="member" ${usr.role === 'member' ? 'selected' : ''}>👤 فرد (اقتراحات)</option>
                       <option value="editor" ${usr.role === 'editor' ? 'selected' : ''}>✏️ محرر مباشر</option>
                       <option value="viewer" ${usr.role === 'viewer' ? 'selected' : ''}>👁️ مشاهد فقط</option>
                       <option value="admin" ${usr.role === 'admin' ? 'selected' : ''}>👑 أدمن</option>
                     </select>
+                    </label>
+                    <p class="roleHelp">${escapeXml(rm.label)}. تُحفظ تغييرات الصلاحيات فورًا.</p>
+                    <div class="accountActions">
                     <button type="button" data-user-toggle-id="${escapeXml(usr.id)}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] font-semibold">${usr.active === false ? 'تفعيل' : 'تعطيل'}</button>
-                    <button type="button" data-user-resetpwd-id="${escapeXml(usr.id)}" class="px-2.5 py-1 rounded-lg border border-sky-600/40 bg-sky-600/10 text-sky-900 hover:bg-sky-600/20 font-semibold">🔑 كلمة المرور</button>
-                    <button type="button" data-user-delete-id="${escapeXml(usr.id)}" class="px-2.5 py-1 rounded-lg border border-red-600/40 bg-red-500/10 text-red-700 hover:bg-red-500/20 font-semibold">🗑 حذف</button>
+                    <button type="button" data-user-resetpwd-id="${escapeXml(usr.id)}" class="px-2.5 py-1 rounded-lg border border-sky-600/40 bg-sky-600/10 text-sky-900 hover:bg-sky-600/20 font-semibold">كلمة المرور</button>
+                    <button type="button" data-user-delete-id="${escapeXml(usr.id)}" class="px-2.5 py-1 rounded-lg border border-red-600/40 bg-red-500/10 text-red-700 hover:bg-red-500/20 font-semibold">حذف الحساب</button>
+                    </div>
                   `}
                 </div>
               </div>
               ${(!usr.isPrimary && usr.role !== 'admin') ? `
-                <div class="border-t border-[var(--border)] pt-2 flex flex-wrap items-center gap-2">
+                <div class="treeGrants"><strong>الشجرات المسموح بمطالعتها</strong>
                   <label class="inline-flex items-center gap-1.5 font-semibold text-sky-900 cursor-pointer">
                     <input type="checkbox" data-user-view-all-id="${escapeXml(usr.id)}" ${usr.canViewAllTrees ? 'checked' : ''} class="accent-emerald-700" />
                     <span>👁️ مطالعة جميع الشجرات</span>
@@ -22314,7 +22799,13 @@ function validFamilyPassword(value) {
     });
 
     document.getElementById('openAuthBtn').addEventListener('click', () => openAuthModal());
-    document.getElementById('openProposalsNavBtn').addEventListener('click', () => openAuthModal(getPendingProposalsCount() > 0 ? 'proposals' : (getPendingAccountRequestsCount() > 0 ? 'users' : 'proposals')));
+    document.getElementById('openProposalsNavBtn').addEventListener('click',()=>{
+      if(!getPendingProposalsCount() && getPendingAccountRequestsCount()){
+        resetAccountSearch();
+        accounts.status='pending';
+        openAuthModal('users');
+      }else openAuthModal('proposals');
+    });
     document.getElementById('closeAuthModalBtn').addEventListener('click', closeAuthModal);
     document.getElementById('authModal').addEventListener('click', (e) => {
       if (e.target.id === 'authModal') closeAuthModal();
@@ -22385,6 +22876,7 @@ function validFamilyPassword(value) {
     });
 
     // Admin create-user tree picker & viewing permissions
+    function bindAccountPicker(){
     document.getElementById('adminNewUserTreeSelect').addEventListener('change', (e) => {
       adminNewUserTreeId = e.target.value || DEFAULT_TREE_ID;
       adminNewUserPersonId = 0;
@@ -22416,6 +22908,8 @@ function validFamilyPassword(value) {
         renderSelectedPersonChip('adminNewUserSelectedBox', 0, 'adminClearNewUserPersonBtn', adminNewUserTreeId);
       }
     });
+    }
+    bindAccountPicker();
 
     // Pending account requests approval / rejection handlers
     document.getElementById('authPendingAccountsList').addEventListener('change', (e) => {
@@ -22505,11 +22999,14 @@ function validFamilyPassword(value) {
     });
 
     document.getElementById('authLogoutBtn').addEventListener('click', logoutCurrentUser);
+    document.getElementById('profileSecurity').addEventListener('click',()=>accountEl('authTabBtnSecurity').click());
 
     document.querySelectorAll('[data-auth-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
         activeAuthTab = btn.getAttribute('data-auth-tab');
+  
         renderAuthModal();
+        accountEl('accountScroll').scrollTop=0;
       });
     });
 
@@ -22914,7 +23411,7 @@ function validFamilyPassword(value) {
 
     // Personal Lineage Card SVG Generator (for download / print / sharing)
     function buildPersonalLineageCardSvg(uid) {
-      const list = getMainFamilyPeopleList();
+      const list = getTreePeopleList(getUserHomeTreeId(getCurrentUser()));
       const map = new Map(list.map(x => [x.id, x]));
       const p = map.get(Number(uid));
       if (!p) return null;
@@ -22954,7 +23451,7 @@ function validFamilyPassword(value) {
   <rect x="38" y="38" width="${cardW - 76}" height="${cardH - 76}" rx="16" fill="none" stroke="#dec681" stroke-width="2.5" />
   <text x="${cx}" y="96" text-anchor="middle" font-size="40" font-weight="800" fill="#3d220f">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</text>
   <line x1="${cx - 220}" y1="122" x2="${cx + 220}" y2="122" stroke="#b8943e" stroke-width="2" />
-  <text x="${cx}" y="172" text-anchor="middle" font-size="24" font-weight="700" fill="#7c5e25">بطاقة النسب العائلية — شجرة عائلة آل محمد أو آل الشيخ سليمان</text>
+  <text x="${cx}" y="172" text-anchor="middle" font-size="24" font-weight="700" fill="#7c5e25">بطاقة النسب العائلية — ${escapeXml(getTreeDisplayName(getUserHomeTreeId(getCurrentUser())))}</text>
   <rect x="${cx - 280}" y="200" width="560" height="82" rx="18" fill="#065f46" stroke="#b8943e" stroke-width="3" />
   <text x="${cx}" y="236" text-anchor="middle" dominant-baseline="central" font-size="34" font-weight="800" fill="#fdf6e3">${escapeXml(p.n)}</text>
   <text x="${cx}" y="264" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="600" fill="#e8c973">الجيل ${p.g} • الأبناء المسجّلون: ${chCount}${p.b ? ' • الميلاد: ' + escapeXml(p.b) : ''}</text>
@@ -22968,7 +23465,7 @@ function validFamilyPassword(value) {
     function downloadPersonalLineageCardSvg(uid) {
       const svg = buildPersonalLineageCardSvg(uid);
       if (!svg) return;
-      const p = getMainFamilyMemberById(uid);
+      const p=getPersonInTree(getUserHomeTreeId(getCurrentUser()),uid);
       const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -22982,12 +23479,22 @@ function validFamilyPassword(value) {
     // Close Circle & My Family Profile Pane inside #authModal
     function renderMyProfilePane(u) {
       const myId = u && u.personId ? Number(u.personId) : 0;
-      const list = getMainFamilyPeopleList();
+      const home=u.personId?getUserHomeTreeId(u):activeTreeId;
+      const list=canUserViewTree(u,home)?getTreePeopleList(home):[];
       const map = new Map(list.map(x => [x.id, x]));
-      const me = map.get(myId);
+      const me=myId ? map.get(myId) : null;
       const hero = document.getElementById('myProfileHeroCard');
       const circleBox = document.getElementById('myProfileCloseCircleBox');
-      if (!me || !hero || !circleBox) return;
+      const allowed=getAccessibleTreeIdsForUser(u);
+      accountEl('profileScope').innerHTML=allowed.map(id=>'<div>'+escapeXml(getTreeDisplayName(id))+'</div>').join('');
+      accountEl('circlePanel').hidden=!me;
+      accountEl('profileCollections').hidden=false;
+      if(!me){
+        hero.innerHTML='<h3>بيانات الحساب</h3><p>هذا الحساب غير مرتبط بشخص في الشجرة. يمكنك تصفّح الشجرات المتاحة حسب صلاحياتك.</p>';
+        circleBox.replaceChildren();
+        renderPersonalLists(u,map,home);
+        return;
+      }
 
       const childrenOf = (pid) => list.filter(x => x.p === pid || x.mo === pid);
       const father = me.p ? map.get(me.p) : null;
@@ -23015,8 +23522,8 @@ function validFamilyPassword(value) {
 
       hero.innerHTML = `
         <div class="space-y-1">
-          <div class="text-base font-extrabold text-emerald-900">🪪 ${escapeXml(me.n)} <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-700/15 border border-emerald-700/35">الجيل ${me.g}</span></div>
-          <div class="text-[var(--muted-foreground)] leading-relaxed">${escapeXml(getMainFamilyLineageText(me.id, 12))}</div>
+          <div class="text-base font-extrabold text-emerald-900">${escapeXml(me.n)} <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-700/15 border border-emerald-700/35">الجيل ${me.g}</span></div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${escapeXml(getTreeLineageText(home, me.id, 12))}</div>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2"><div class="text-[var(--muted-foreground)]">الإخوة والأخوات</div><div class="text-base font-extrabold">${siblings.length}</div></div>
@@ -23024,12 +23531,12 @@ function validFamilyPassword(value) {
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2"><div class="text-[var(--muted-foreground)]">الأحفاد</div><div class="text-base font-extrabold">${grandchildren.length}</div></div>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2"><div class="text-[var(--muted-foreground)]">الأعمام والأخوال</div><div class="text-base font-extrabold">${patUncles.length + matUncles.length}</div></div>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5 pt-1">
-          <button type="button" id="myProfOpenTreeBtn" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 font-bold">👨‍👩‍👧‍👦 شجرتي الخاصة</button>
-          <button type="button" id="myProfOpenKinBtn" class="px-3 py-1.5 rounded-lg border border-pink-600/40 bg-pink-600/10 text-pink-800 hover:bg-pink-600/20 font-bold">🔗 قرابتي مع...</button>
-          <button type="button" id="myProfLocateBtn" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] font-bold">🎯 موقعي بالشجرة</button>
-          <button type="button" id="myProfEditMeBtn" class="proposer-or-editor-el px-3 py-1.5 rounded-lg border border-amber-600/45 bg-amber-500/15 text-amber-950 hover:bg-amber-500/25 font-bold">${canDirectEdit() ? '✎ تعديل بياناتي' : '📝 اقتراح تعديل بياناتي'}</button>
-          <button type="button" id="myProfDownloadCardBtn" class="px-3 py-1.5 rounded-lg border border-sky-600/40 bg-sky-600/10 text-sky-900 hover:bg-sky-600/20 font-bold">🖼️ بطاقة نسبي</button>
+        <div class="profileActions">
+          <button type="button" id="myProfOpenTreeBtn" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 font-bold">شجرتي الخاصة</button>
+          <button type="button" id="myProfOpenKinBtn" class="px-3 py-1.5 rounded-lg border border-pink-600/40 bg-pink-600/10 text-pink-800 hover:bg-pink-600/20 font-bold">صلة القرابة</button>
+          <button type="button" id="myProfLocateBtn" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] font-bold">موقعي بالشجرة</button>
+          <button type="button" id="myProfEditMeBtn" class="proposer-or-editor-el px-3 py-1.5 rounded-lg border border-amber-600/45 bg-amber-500/15 text-amber-950 hover:bg-amber-500/25 font-bold">${canDirectEdit() ? 'تعديل بياناتي' : 'اقتراح تعديل بياناتي'}</button>
+          <button type="button" id="myProfDownloadCardBtn" class="px-3 py-1.5 rounded-lg border border-sky-600/40 bg-sky-600/10 text-sky-900 hover:bg-sky-600/20 font-bold">بطاقة نسبي</button>
         </div>
       `;
 
@@ -23038,35 +23545,41 @@ function validFamilyPassword(value) {
         : '<span class="text-[var(--muted-foreground)]">لا يوجد مسجّل</span>';
 
       const grpHtml = (title, arr) => `
-        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-1.5">
-          <div class="font-bold text-emerald-900">${title} (${arr.length})</div>
+        <details class="relativeGroup">
+          <summary>${title} <b>${arr.length}</b></summary>
           <div class="flex flex-wrap gap-1.5">${chipList(arr)}</div>
-        </div>
+        </details>
       `;
       circleBox.innerHTML =
         grpHtml('الوالدان', parents) +
         grpHtml('الإخوة والأخوات', siblings) +
         grpHtml('الأزواج / الزوجات من العائلة', mySpouses) +
         grpHtml('الأبناء والبنات', myChildren) +
+        grpHtml('الأحفاد', grandchildren) +
         (patUncles.length ? grpHtml('الأعمام والعمات', patUncles) : '') +
         (matUncles.length ? grpHtml('الأخوال والخالات', matUncles) : '') +
-        (cousins.length ? grpHtml('أبناء العمومة والخؤولة', cousins.slice(0, 40)) : '');
+        (cousins.length ? grpHtml('أبناء العمومة والخؤولة', cousins) : '');
 
-      // Favorites & Private Notes
+      renderPersonalLists(u,map,home);
+    }
+
+    function renderPersonalLists(u,map,home){
       const prefs = getUserPrefsObj(u);
       const favBox = document.getElementById('authFavoritesList');
       const favPeople = prefs.favorites.map(id => map.get(Number(id))).filter(Boolean);
+      accountEl('favoriteCount').textContent=accountNumber(favPeople.length);
       favBox.innerHTML = favPeople.length
         ? favPeople.map(fp => `
             <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2 flex items-center justify-between gap-2">
-              <button type="button" data-auth-jump-person="${fp.id}" class="font-bold hover:text-emerald-700 truncate text-right flex-1">⭐ ${escapeXml(getMainFamilyLineageText(fp.id, 3))}</button>
-              <button type="button" data-remove-fav="${fp.id}" class="text-red-500 font-bold px-1 hover:underline" title="إزالة">✕</button>
+              <button type="button" data-auth-jump-person="${fp.id}" class="font-bold hover:text-emerald-700 truncate text-right flex-1">⭐ ${escapeXml(getTreeLineageText(home, fp.id, 3))}</button>
+              <button aria-label="إزالة من المفضلة" type="button" data-remove-fav="${fp.id}" class="text-red-500 font-bold px-1 hover:underline" title="إزالة">✕</button>
             </div>
           `).join('')
         : '<div class="text-[var(--muted-foreground)] text-center py-2">لم تُضف أحداً بعد — افتح بطاقة أي شخص واضغط «☆ مفضّلة».</div>';
 
       const pnBox = document.getElementById('authPrivateNotesSummaryList');
       const pnEntries = Object.entries(prefs.privateNotes).filter(([, v]) => String(v || '').trim());
+      accountEl('noteCount').textContent=accountNumber(pnEntries.length);
       pnBox.innerHTML = pnEntries.length
         ? pnEntries.map(([pid, noteTxt]) => {
             const np = map.get(Number(pid));
@@ -23106,7 +23619,7 @@ function validFamilyPassword(value) {
       }
       if (e.target.closest('#myProfDownloadCardBtn') && myId) { downloadPersonalLineageCardSvg(myId); return; }
       const jmp = e.target.closest('[data-auth-jump-person]');
-      if (jmp) { jumpToFamilyTreePerson(Number(jmp.getAttribute('data-auth-jump-person')), jmp.getAttribute('data-auth-jump-tree') || homeTid); return; }
+      if (jmp) { jumpToFamilyTreePerson(Number(jmp.getAttribute('data-auth-jump-person')), jmp.getAttribute('data-auth-jump-tree') || (myId?homeTid:activeTreeId)); return; }
       const rmFav = e.target.closest('[data-remove-fav]');
       if (rmFav) {
         const fid = Number(rmFav.getAttribute('data-remove-fav'));
@@ -23956,6 +24469,7 @@ function validFamilyPassword(value) {
           }).catch(()=>{});
         }
         document.body.classList.add('tree-access-locked');
+        document.getElementById('authModal').classList.add('hidden');
         document.body.classList.remove('mob-filters-open');
         document.getElementById('treeAccessGate').classList.remove('hidden');
         clearTimeout(cloudTreeSaveTimer); clearTimeout(cloudPrefsSaveTimer);
@@ -24256,6 +24770,11 @@ function validFamilyPassword(value) {
     }
 
     function cloudClearLocalMemoryAndLock(showMsg = false, keepOther=false) {
+      document.body.classList.add('treeOnly');
+      document.getElementById('expandTools').setAttribute('aria-expanded','false');
+      phoneStartTree=null;
+      clearAccountScreen();
+      document.getElementById('authModal').classList.add('hidden');
       cloudWriteSavedJwt(null,keepOther);
       cloudKnownTreeIds.clear();
       cloudKnownSnapIds.clear();
@@ -24442,7 +24961,7 @@ function validFamilyPassword(value) {
           updateProposalsBadgeUI();
           updateCalendarTodayBadge();
           if (typeof updateMyNotificationsBadgeUI === 'function') updateMyNotificationsBadgeUI();
-          if (typeof isElOpen === 'function' && isElOpen('authModal')) renderAuthModal();
+          if(isElOpen('authModal') && !(isAdmin() && activeAuthTab==='users' && (accounts.creating || accounts.selected!==null))) renderAuthModal();
           if (typeof isElOpen === 'function' && isElOpen('calendarModal') && typeof renderCalendarModal === 'function') renderCalendarModal();
           if (cloudTreeSavePendingIds.size === 0 && !cloudSyncInFlight && metaArr.some(t => t.id === activeTreeId)) {
             const rawActive = appStorage.getItem(TREE_DATA_PREFIX + activeTreeId);
@@ -24979,6 +25498,7 @@ function validFamilyPassword(value) {
 
       const createUserForm = cloneReplace(document.getElementById('authCreateUserForm'));
       if (createUserForm) {
+        bindAccountPicker();
         createUserForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           if (!isAdmin()) return;
@@ -25018,7 +25538,8 @@ function validFamilyPassword(value) {
           adminNewUserPersonId = 0;
           renderSelectedPersonChip('adminNewUserSelectedBox', 0, 'adminClearNewUserPersonBtn', adminNewUserTreeId);
           createUserForm.reset();
-          renderAuthModal();
+          resetAccountSearch();
+          leaveAccountEditor();
           showToast(`✅ تمت إضافة حساب «${name}» سحابياً بنجاح`);
         });
       }
@@ -25026,9 +25547,19 @@ function validFamilyPassword(value) {
       const pendList = cloneReplace(document.getElementById('authPendingAccountsList'));
       if (pendList) {
         pendList.addEventListener('change', (e) => {
+          const card=e.target.closest('[data-pend-card]');
+          if(card){
+            const state=pendingApprovalLinks.get(card.dataset.pendCard);
+            if(state){
+              state.role=card.querySelector('[data-pend-role]').value;
+              state.all=card.querySelector('[data-pend-view-all]').checked;
+              state.allowed=[...card.querySelectorAll('[data-pend-allow-tid]:checked')].map(el=>el.dataset.pendAllowTid);
+            }
+          }
           const tSel = e.target.closest('[data-pend-tree-sel]');
           if (!tSel) return;
-          pendingApprovalLinks.set(tSel.getAttribute('data-pend-tree-sel'), { treeId: tSel.value || DEFAULT_TREE_ID, personId: 0 });
+          const previous=pendingApprovalLinks.get(tSel.getAttribute('data-pend-tree-sel'))||{};
+          pendingApprovalLinks.set(tSel.getAttribute('data-pend-tree-sel'),{...previous,treeId:tSel.value||DEFAULT_TREE_ID,personId:0});
           renderAuthModal();
         });
         pendList.addEventListener('input', (e) => {
@@ -25063,12 +25594,13 @@ function validFamilyPassword(value) {
             const uid = rejBtn.getAttribute('data-pend-reject-uid');
             const usr = authStore.users.find(x => x.id === uid);
             if (!usr) return;
+            if(!window.confirm('رفض طلب '+usr.name+' وحذفه؟'))return;
             const res = await cloudCallApi({ action: 'admin_reject_user', userId: uid }, true);
             if (!res || !res.ok) { showToast((res && res.error) || 'تعذّر رفض الطلب', true); return; }
             authStore.users = authStore.users.filter(x => x.id !== uid);
             pendingApprovalLinks.delete(uid);
             updateProposalsBadgeUI();
-            renderAuthModal();
+            leaveAccountEditor();
             showToast(`❌ تم رفض وحذف طلب «${usr.name}»`);
             return;
           }
@@ -25103,7 +25635,7 @@ function validFamilyPassword(value) {
             if (idx >= 0) authStore.users[idx] = res.profile;
             pendingApprovalLinks.delete(uid);
             updateProposalsBadgeUI();
-            renderAuthModal();
+            leaveAccountEditor();
             showToast(`✅ تمت الموافقة وتفعيل حساب «${usr.name}» سحابياً`);
           }
         });
@@ -25112,47 +25644,59 @@ function validFamilyPassword(value) {
       const usersList = cloneReplace(document.getElementById('authUsersListContainer'));
       if (usersList) {
         usersList.addEventListener('change', async (e) => {
-          if (!isAdmin()) return;
-          const sel = e.target.closest('[data-user-role-id]');
-          if (sel) {
-            const usr = authStore.users.find(u => u.id === sel.getAttribute('data-user-role-id'));
-            if (!usr || usr.isPrimary) return;
-            const role = sel.value;
-            const res = await cloudCallApi({ action: 'admin_update_user', userId: usr.id, role }, true);
-            if (!res || !res.ok || !res.profile) { showToast((res && res.error) || 'تعذّر تحديث الصلاحية', true); renderAuthModal(); return; }
-            const idx = authStore.users.findIndex(u => u.id === usr.id);
-            if (idx >= 0) authStore.users[idx] = res.profile;
-            renderAuthModal();
-            showToast(`تم تحديث صلاحية «${usr.name}» إلى ${ROLE_META[role]?.short || role}`);
-            return;
-          }
-          const va = e.target.closest('[data-user-view-all-id]');
-          if (va) {
-            const usr = authStore.users.find(u => u.id === va.getAttribute('data-user-view-all-id'));
-            if (!usr || usr.isPrimary) return;
-            const canAll = Boolean(va.checked);
-            const res = await cloudCallApi({ action: 'admin_update_user', userId: usr.id, canViewAllTrees: canAll }, true);
-            if (!res || !res.ok || !res.profile) { showToast((res && res.error) || 'تعذّر تحديث الصلاحية', true); renderAuthModal(); return; }
-            const idx = authStore.users.findIndex(u => u.id === usr.id);
-            if (idx >= 0) authStore.users[idx] = res.profile;
-            renderAuthModal();
-            showToast(canAll ? `👁️ تم منح «${usr.name}» صلاحية مطالعة جميع الشجرات` : `تم إلغاء مطالعة جميع الشجرات عن «${usr.name}»`);
-            return;
-          }
-          const tp = e.target.closest('[data-user-tree-perm-uid]');
-          if (tp) {
-            const usr = authStore.users.find(u => u.id === tp.getAttribute('data-user-tree-perm-uid'));
-            const tid = tp.getAttribute('data-tree-id');
-            if (!usr || !tid || usr.isPrimary) return;
-            let nextAllowed = Array.isArray(usr.allowedTreeIds) ? usr.allowedTreeIds.slice() : [];
-            if (tp.checked) { if (!nextAllowed.includes(tid)) nextAllowed.push(tid); }
-            else { nextAllowed = nextAllowed.filter(x => x !== tid); }
-            const res = await cloudCallApi({ action: 'admin_update_user', userId: usr.id, allowedTreeIds: nextAllowed }, true);
-            if (!res || !res.ok || !res.profile) { showToast((res && res.error) || 'تعذّر تحديث الصلاحية', true); renderAuthModal(); return; }
-            const idx = authStore.users.findIndex(u => u.id === usr.id);
-            if (idx >= 0) authStore.users[idx] = res.profile;
-            renderAuthModal();
-            showToast(`تم تحديث صلاحية مطالعة «${getTreeDisplayName(tid)}» لحساب «${usr.name}»`);
+          if(usersList.getAttribute('aria-busy')==='true')return;
+          usersList.setAttribute('aria-busy','true');
+          usersList.inert=true;
+          try{
+            if (!isAdmin()) return;
+            const sel = e.target.closest('[data-user-role-id]');
+            if (sel) {
+              const usr = authStore.users.find(u => u.id === sel.getAttribute('data-user-role-id'));
+              if (!usr || usr.isPrimary) return;
+              const role = sel.value;
+            if(role==='admin' && usr.role!=='admin' && !window.confirm('منح '+usr.name+' كامل صلاحيات الإدارة؟')){
+              sel.value=usr.role;
+              return;
+            }
+              const res = await cloudCallApi({ action: 'admin_update_user', userId: usr.id, role }, true);
+              if (!res || !res.ok || !res.profile) { showToast((res && res.error) || 'تعذّر تحديث الصلاحية', true); renderAuthModal(); return; }
+              const idx = authStore.users.findIndex(u => u.id === usr.id);
+              if (idx >= 0) authStore.users[idx] = res.profile;
+              renderAuthModal();
+              showToast(`تم تحديث صلاحية «${usr.name}» إلى ${ROLE_META[role]?.short || role}`);
+              return;
+            }
+            const va = e.target.closest('[data-user-view-all-id]');
+            if (va) {
+              const usr = authStore.users.find(u => u.id === va.getAttribute('data-user-view-all-id'));
+              if (!usr || usr.isPrimary) return;
+              const canAll = Boolean(va.checked);
+              const res = await cloudCallApi({ action: 'admin_update_user', userId: usr.id, canViewAllTrees: canAll }, true);
+              if (!res || !res.ok || !res.profile) { showToast((res && res.error) || 'تعذّر تحديث الصلاحية', true); renderAuthModal(); return; }
+              const idx = authStore.users.findIndex(u => u.id === usr.id);
+              if (idx >= 0) authStore.users[idx] = res.profile;
+              renderAuthModal();
+              showToast(canAll ? `👁️ تم منح «${usr.name}» صلاحية مطالعة جميع الشجرات` : `تم إلغاء مطالعة جميع الشجرات عن «${usr.name}»`);
+              return;
+            }
+            const tp = e.target.closest('[data-user-tree-perm-uid]');
+            if (tp) {
+              const usr = authStore.users.find(u => u.id === tp.getAttribute('data-user-tree-perm-uid'));
+              const tid = tp.getAttribute('data-tree-id');
+              if (!usr || !tid || usr.isPrimary) return;
+              let nextAllowed = Array.isArray(usr.allowedTreeIds) ? usr.allowedTreeIds.slice() : [];
+              if (tp.checked) { if (!nextAllowed.includes(tid)) nextAllowed.push(tid); }
+              else { nextAllowed = nextAllowed.filter(x => x !== tid); }
+              const res = await cloudCallApi({ action: 'admin_update_user', userId: usr.id, allowedTreeIds: nextAllowed }, true);
+              if (!res || !res.ok || !res.profile) { showToast((res && res.error) || 'تعذّر تحديث الصلاحية', true); renderAuthModal(); return; }
+              const idx = authStore.users.findIndex(u => u.id === usr.id);
+              if (idx >= 0) authStore.users[idx] = res.profile;
+              renderAuthModal();
+              showToast(`تم تحديث صلاحية مطالعة «${getTreeDisplayName(tid)}» لحساب «${usr.name}»`);
+            }
+          }finally{
+            usersList.inert=false;
+            usersList.removeAttribute('aria-busy');
           }
         });
 
@@ -25184,7 +25728,7 @@ function validFamilyPassword(value) {
               const res = await cloudCallApi({ action: 'admin_delete_user', userId: usr.id }, true);
               if (!res || !res.ok) { showToast((res && res.error) || 'تعذّر حذف الحساب', true); return; }
               authStore.users = authStore.users.filter(u => u.id !== usr.id);
-              renderAuthModal();
+              leaveAccountEditor();
               showToast(`تم حذف حساب «${usr.name}»`);
             });
             return;
